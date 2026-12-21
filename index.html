@@ -307,10 +307,26 @@ select{
 .card.is-8bit .card-stage canvas{width:64px;height:64px}
 .card.is-mono .card-stage canvas{image-rendering:auto}
 .card-ph{width:28px;height:28px;background:var(--soft);opacity:.7}
+.card-foot{position:relative;width:100%;height:22px;margin-top:4px;display:flex;align-items:center;justify-content:center}
 .card-label{
-  width:100%;margin-top:4px;
-  font-size:11px;font-weight:600;color:var(--ink);
+  width:100%;font-size:11px;font-weight:600;color:var(--ink);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.card-quick{
+  display:none;width:100%;height:22px;gap:4px;align-items:center;justify-content:center;
+}
+.card:hover .card-label{display:none}
+.card:hover .card-quick{display:flex}
+.q-btn{
+  flex:1;height:21px;padding:0 3px;
+  border:1.5px solid var(--edge);background:var(--paper);color:var(--ink);
+  font:400 10px/1 var(--font-jp-px);white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;gap:2px;
+}
+.q-btn:hover{background:var(--accent);color:var(--accent-ink)}
+@media(hover:none){
+  .card:hover .card-label{display:block}
+  .card:hover .card-quick{display:none}
 }
 
 /* 5-Style Compare Mode */
@@ -347,12 +363,22 @@ select{
 :root[data-night] .cmp-chk.on{color:#10121f}
 .cmp-tile{
   height:118px;display:grid;place-items:center;padding:8px;
-  border-left:1px solid var(--line);background:var(--paper);position:relative;overflow:hidden;
+  border-left:1px solid var(--line);background:var(--paper);position:relative;overflow:hidden;cursor:pointer;
 }
-.cmp-tile:hover:not(:disabled){background:var(--cursor-bg)}
+.cmp-tile:hover:not(.disabled){background:var(--cursor-bg)}
+.cmp-tile.selected{background:var(--cursor-bg);box-shadow:inset 0 0 0 2px var(--cursor)}
 .cmp-tile canvas{width:96px;height:96px;object-fit:contain}
 .cmp-tile.is-mono canvas{image-rendering:auto}
-.cmp-tile:disabled{background:var(--soft);color:var(--dim);font-size:11px;cursor:default}
+.cmp-tile.disabled{background:var(--soft);color:var(--dim);font-size:11px;cursor:default}
+.tile-chk{
+  position:absolute;top:5px;right:5px;z-index:2;
+  width:16px;height:16px;border:1.5px solid var(--dim);background:var(--paper);
+  display:grid;place-items:center;font:700 10px/1 var(--font-px);color:transparent;
+  opacity:0;transition:opacity .1s;
+}
+.cmp-tile:hover .tile-chk,.cmp-tile.selected .tile-chk,body.has-selection .tile-chk{opacity:1}
+.tile-chk.on{border-color:var(--cursor);background:var(--cursor);color:#fff}
+:root[data-night] .tile-chk.on{color:#10121f}
 
 #notice{
   text-align:center;color:var(--dim);padding:44px 16px;
@@ -535,16 +561,38 @@ body:has(dialog[open]){overflow:hidden}
 .scope-opt b{font:400 13px/1.25 var(--font-jp-px)}
 .scope-opt small{font-size:11.5px;opacity:.8}
 
+.dl-style-checks{display:flex;gap:5px;flex-wrap:wrap}
+.dl-style-pill{
+  height:30px;padding:0 10px;
+  border:2px solid var(--line);background:var(--paper);color:var(--dim);
+  font:400 11.5px/1 var(--font-jp-px);display:inline-flex;align-items:center;gap:4px;
+}
+.dl-style-pill:hover{border-color:var(--edge);color:var(--ink)}
+.dl-style-pill[aria-pressed=true]{
+  border-color:var(--edge);background:var(--edge);color:var(--paper);
+}
+:root[data-night] .dl-style-pill[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.dl-style-pill.exact-pill[aria-pressed=true]{background:var(--cursor);border-color:var(--cursor);color:#fff}
+:root[data-night] .dl-style-pill.exact-pill[aria-pressed=true]{color:#10121f}
+.dl-fmt-group{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--edge);background:var(--paper)}
+.dl-fmt-group button{
+  height:32px;padding:0 4px;font:400 11.5px/1 var(--font-jp-px);color:var(--dim);
+  border-right:2px solid var(--edge);white-space:nowrap;
+}
+.dl-fmt-group button:last-child{border-right:0}
+.dl-fmt-group button[aria-pressed=true]{background:var(--edge);color:var(--paper)}
+:root[data-night] .dl-fmt-group button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
 .dl-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dl-toggle-group{display:flex;border:2px solid var(--edge);background:var(--paper)}
 .dl-toggle-group button{
-  flex:1;height:32px;padding:0 8px;
+  flex:1;height:30px;padding:0 8px;
   font:400 11.5px/1 var(--font-jp-px);color:var(--dim);
   border-right:2px solid var(--edge);
 }
 .dl-toggle-group button:last-child{border-right:0}
 .dl-toggle-group button[aria-pressed=true]{background:var(--edge);color:var(--paper)}
 :root[data-night] .dl-toggle-group button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.dl-toggle-group button:disabled{opacity:.4;cursor:not-allowed}
 
 .dl-summary{
   padding:10px 12px;background:var(--soft);border:1.5px solid var(--line);
@@ -785,7 +833,7 @@ footer{
   </details>
 </dialog>
 
-<!-- Bulk ZIP Download Dialog -->
+<!-- Bulk Download Dialog -->
 <dialog id="dlDialog" tabindex="-1" aria-labelledby="dlTitle">
   <div class="m-head">
     <strong id="dlTitle" style="font:400 16px/1 var(--font-jp-px);flex:1"></strong>
@@ -797,20 +845,26 @@ footer{
       <div class="dl-scopes" id="dlScopes"></div>
     </div>
 
-    <div class="dl-row-2 dl-section">
-      <div>
-        <span class="dl-section-label" id="dlStyleLabel"></span>
-        <div class="dl-toggle-group" id="dlStyleGroup">
-          <button type="button" data-val="current" aria-pressed="true" id="dlStyleCur"></button>
-          <button type="button" data-val="all" aria-pressed="false" id="dlStyleAll"></button>
-        </div>
+    <div class="dl-section">
+      <span class="dl-section-label" id="dlStyleLabel"></span>
+      <div class="dl-style-checks" id="dlStyleChecks"></div>
+    </div>
+
+    <div class="dl-section">
+      <span class="dl-section-label" id="dlFmtLabel"></span>
+      <div class="dl-fmt-group" id="dlFmtGroup">
+        <button type="button" data-val="js" aria-pressed="true" id="dlFmtJs"></button>
+        <button type="button" data-val="png" aria-pressed="false" id="dlFmtPng"></button>
+        <button type="button" data-val="sheet" aria-pressed="false" id="dlFmtSheet"></button>
+        <button type="button" data-val="gif" aria-pressed="false" id="dlFmtGif"></button>
       </div>
-      <div>
-        <span class="dl-section-label" id="dlFmtLabel"></span>
-        <div class="dl-toggle-group" id="dlFmtGroup">
-          <button type="button" data-val="js" aria-pressed="true" id="dlFmtJs"></button>
-          <button type="button" data-val="png" aria-pressed="false" id="dlFmtPng"></button>
-        </div>
+    </div>
+
+    <div class="dl-section" id="dlPackSection">
+      <span class="dl-section-label" id="dlPackLabel"></span>
+      <div class="dl-toggle-group" id="dlPackGroup">
+        <button type="button" data-val="zip" aria-pressed="true" id="dlPackZip"></button>
+        <button type="button" data-val="direct" aria-pressed="false" id="dlPackDirect"></button>
       </div>
     </div>
 
@@ -847,6 +901,8 @@ const STYLES = [
 const CMP_STYLES = ["8bit", "16bit", "mono", "hi", "iso"];
 const STYLE_MAP = Object.fromEntries(STYLES.map(s => [s.key, s]));
 const PNG_BULK_LIMIT = 300;
+const GIF_BULK_LIMIT = 30;
+const DIRECT_DL_LIMIT = 10;
 
 const GROUPS = [
   { id: "all",     ja: "すべて",     en: "All",          cats: [] },
@@ -894,52 +950,66 @@ const TEXT = {
     pageOpt: (p, all) => `${p} / ${all} ページ`,
     selectPage: "このページを全選択",
     unselectPage: "このページの選択を解除",
-    dockCount: n => `▸ ${n}件を選択中`,
+    dockCount: (n, detail) => detail ? `▸ ${n}点選択中（${detail}）` : `▸ ${n}点選択中`,
     dockSelectPage: "ページ全選択",
     dockClear: "選択解除",
-    dockDownload: n => `選択分をZIP保存 (${n})`,
+    dockDownload: n => `ダウンロード (${n})`,
     addToSelect: "+ 選択に追加",
     selectedMark: "✓ 選択中",
+    qPng: "↓PNG",
+    qCopy: "JSコピー",
     loading: "素材データを読み込み中…",
     empty: "条件に合う素材がありません。キーワードやカテゴリを変えてみてください。",
     loadErr: "素材を読み込めませんでした。",
     comingSoon: "準備中",
     materialCol: "素材",
     copyJs: "JSをコピー",
-    png: "PNG",
-    sheet: "スプライトシート",
-    gif: "動くGIF",
+    png: "↓ PNG",
+    sheet: "↓ スプライトシート",
+    gif: "↓ 動くGIF",
     gifMaking: "GIF作成中…",
-    html: "HTML",
-    js: "JS",
+    html: "↓ HTML",
+    js: "↓ JS",
     codeSummary: "描画コードを見る (HTML/JS)",
     codeHint: id => `使い方: <script> 内に貼るか、AIに「${id}(frame) を使って描画して」と渡すだけで動きます。`,
     toastCopied: "コピーしました！（CC0・商用利用OK）新作告知や使用作品の掲載連絡は 𝕏 @Goemon_Tokyo へ",
     toastSaved: "保存しました！（CC0・商用利用OK）新作告知や使用作品の掲載連絡は 𝕏 @Goemon_Tokyo へ",
     toastFollow: "フォロー →",
-    dlTitle: "まとめてZIPダウンロード",
-    dlScopeLabel: "1. ダウンロードする範囲を選ぶ",
+    dlTitle: "ダウンロード設定",
+    dlScopeLabel: "1. ダウンロードする範囲",
     dlScopes: {
-      selected: { title: "選んだ素材だけ", sub: n => n ? `選択中の ${n} 種類` : "カード右上のチェックで選択" },
+      selected: { title: "選んだ素材だけ", sub: (n, d) => n ? (d ? `${n}点 (${d})` : `選択中の ${n} 点`) : "カード右上のチェックで選択" },
       page:     { title: "表示中のページすべて", sub: n => `現在のページ ${n} 種類` },
       filtered: { title: "絞り込み結果すべて", sub: n => `検索・カテゴリ一致 ${n.toLocaleString("ja-JP")} 種類` },
       all:      { title: "サイト内の全素材", sub: n => `収録されている全 ${n.toLocaleString("ja-JP")} 種類` }
     },
-    dlStyleLabel: "2. 含める画風",
-    dlStyleCur: st => `${st} のみ`,
-    dlStyleAll: "5画風すべて",
-    dlFmtLabel: "3. 保存形式",
+    dlStyleLabel: "2. 含める画風（複数選択OK）",
+    dlStyleExact: "選んだ画風のまま",
+    dlStyleAllBtn: "全5画風",
+    dlFmtLabel: "3. ファイル形式",
     dlFmtJs: "JSコード",
-    dlFmtPng: "透過PNG (2x)",
-    dlSummary: (subjects, files, styleTxt, fmtTxt) =>
-      `<strong>${subjects.toLocaleString("ja-JP")} 種類 ／ 合計 ${files.toLocaleString("ja-JP")} ファイル</strong> をZIPにまとめます<br>対象: ${styleTxt} ・ 形式: ${fmtTxt}`,
-    dlPngWarn: lim => `※透過PNGの一括書き出しはブラウザ負荷防止のため ${lim} ファイルまで対応しています。それ以上は「JSコード」形式を選ぶか、ページ／選択範囲を絞ってください。`,
+    dlFmtPng: "透過PNG",
+    dlFmtSheet: "シートPNG",
+    dlFmtGif: "動くGIF",
+    dlPackLabel: "4. 保存方法",
+    dlPackZip: "1つのZIPにまとめる",
+    dlPackDirect: "1つずつ個別DL（ZIPなし）",
+    dlSummarySingle: (fileTxt, styleTxt, fmtTxt) =>
+      `<strong>1ファイル (${fileTxt})</strong> をZIPにせずそのままダウンロードします<br>画風: ${styleTxt} ・ 形式: ${fmtTxt}`,
+    dlSummaryMulti: (files, styleTxt, fmtTxt, direct) =>
+      direct
+        ? `<strong>合計 ${files} ファイル</strong> をZIPにせず1つずつそのまま保存します<br>画風: ${styleTxt} ・ 形式: ${fmtTxt}`
+        : `<strong>合計 ${files.toLocaleString("ja-JP")} ファイル</strong> を1つのZIPにまとめて保存します<br>画風: ${styleTxt} ・ 形式: ${fmtTxt}`,
+    dlLimitWarn: (fmt, lim) => `※${fmt} の一括作成はブラウザ負荷防止のため ${lim} ファイルまで対応しています。それ以上は「JSコード」を選ぶか範囲を絞ってください。`,
     dlLargeHint: "※ファイル数が多いため、作成に10〜20秒ほどかかる場合があります。",
+    dlNoStyleHint: "※画風を1つ以上選んでください。",
     dlCancel: "閉じる",
-    dlGo: "ZIPを作成して保存",
+    dlGoSingle: "ダウンロード",
+    dlGoDirect: n => `${n}件を1つずつ保存`,
+    dlGoZip: "ZIPを作成して保存",
     dlWorking: (cur, tot) => `準備中… ${cur} / ${tot}`,
-    dlDone: n => `${n.toLocaleString("ja-JP")} ファイルのZIPを保存しました！`,
-    dlErr: "ZIPの作成に失敗しました。",
+    dlDone: n => n === 1 ? "ファイルを保存しました！" : `${n.toLocaleString("ja-JP")} ファイルを保存しました！`,
+    dlErr: "保存に失敗しました。",
     backCatalog: "← 図鑑にもどる",
     scTitle: "Pixel Grove 使用作品ギャラリー（Showcase）",
     scLead: "連絡不要・商用利用OKで使えますが、「このゲームやサイトで使ったよ！」と教えていただければ、このページへ無料掲載＆Xでもご紹介します。",
@@ -983,52 +1053,66 @@ const TEXT = {
     pageOpt: (p, all) => `Page ${p} / ${all}`,
     selectPage: "Select all on page",
     unselectPage: "Unselect page",
-    dockCount: n => `▸ ${n} selected`,
+    dockCount: (n, detail) => detail ? `▸ ${n} selected (${detail})` : `▸ ${n} selected`,
     dockSelectPage: "Select page",
     dockClear: "Clear",
-    dockDownload: n => `Download ZIP (${n})`,
+    dockDownload: n => `Download (${n})`,
     addToSelect: "+ Select",
     selectedMark: "✓ Selected",
+    qPng: "↓PNG",
+    qCopy: "Copy JS",
     loading: "Loading sprites…",
     empty: "No matching sprites found.",
     loadErr: "Failed to load sprite catalog.",
     comingSoon: "Soon",
     materialCol: "Subject",
     copyJs: "Copy JS",
-    png: "PNG",
-    sheet: "Sprite Sheet",
-    gif: "Animated GIF",
+    png: "↓ PNG",
+    sheet: "↓ Sprite Sheet",
+    gif: "↓ Animated GIF",
     gifMaking: "Encoding…",
-    html: "HTML",
-    js: "JS",
+    html: "↓ HTML",
+    js: "↓ JS",
     codeSummary: "View Drawing Code (HTML/JS)",
     codeHint: id => `Paste into a <script> tag or pass ${id}(frame) directly to your AI coding tool.`,
     toastCopied: "Copied! (CC0 · Commercial OK) Follow @Goemon_Tokyo on X for new drops & showcase!",
     toastSaved: "Downloaded! (CC0 · Commercial OK) Share your project with @Goemon_Tokyo to get featured!",
     toastFollow: "Follow →",
-    dlTitle: "Bulk ZIP Download",
-    dlScopeLabel: "1. Choose what to download",
+    dlTitle: "Download Sprites",
+    dlScopeLabel: "1. Scope",
     dlScopes: {
-      selected: { title: "Selected only", sub: n => n ? `${n} checked subjects` : "Check cards to select" },
+      selected: { title: "Selected only", sub: (n, d) => n ? (d ? `${n} (${d})` : `${n} picked`) : "Check cards to select" },
       page:     { title: "Current page", sub: n => `${n} visible subjects` },
       filtered: { title: "All filtered results", sub: n => `${n.toLocaleString("en-US")} matching subjects` },
       all:      { title: "Entire library", sub: n => `All ${n.toLocaleString("en-US")} subjects` }
     },
-    dlStyleLabel: "2. Styles to include",
-    dlStyleCur: st => `${st} only`,
-    dlStyleAll: "All 5 styles",
+    dlStyleLabel: "2. Art styles (pick any)",
+    dlStyleExact: "Exact picked styles",
+    dlStyleAllBtn: "All 5",
     dlFmtLabel: "3. File format",
     dlFmtJs: "JS Code",
     dlFmtPng: "PNG (2x)",
-    dlSummary: (subjects, files, styleTxt, fmtTxt) =>
-      `<strong>${subjects.toLocaleString("en-US")} subjects / ${files.toLocaleString("en-US")} files</strong> will be packed into one ZIP.<br>Styles: ${styleTxt} · Format: ${fmtTxt}`,
-    dlPngWarn: lim => `Bulk PNG export is limited to ${lim} files to keep the browser responsive. Pick "JS Code" or a smaller range for larger packs.`,
+    dlFmtSheet: "Sheet PNG",
+    dlFmtGif: "Anim GIF",
+    dlPackLabel: "4. Delivery",
+    dlPackZip: "Single ZIP archive",
+    dlPackDirect: "Individual files (no ZIP)",
+    dlSummarySingle: (fileTxt, styleTxt, fmtTxt) =>
+      `<strong>1 file (${fileTxt})</strong> will download directly (no ZIP).<br>Style: ${styleTxt} · Format: ${fmtTxt}`,
+    dlSummaryMulti: (files, styleTxt, fmtTxt, direct) =>
+      direct
+        ? `<strong>${files} files</strong> will download individually without ZIP.<br>Styles: ${styleTxt} · Format: ${fmtTxt}`
+        : `<strong>${files.toLocaleString("en-US")} files</strong> will be packed into one ZIP.<br>Styles: ${styleTxt} · Format: ${fmtTxt}`,
+    dlLimitWarn: (fmt, lim) => `Bulk ${fmt} export is limited to ${lim} files for browser performance. Choose "JS Code" or a smaller range.`,
     dlLargeHint: "Large pack — generating the ZIP may take 10–20 seconds.",
+    dlNoStyleHint: "Please select at least one art style.",
     dlCancel: "Cancel",
-    dlGo: "Build & Download ZIP",
-    dlWorking: (cur, tot) => `Packing… ${cur} / ${tot}`,
-    dlDone: n => `Saved ZIP (${n.toLocaleString("en-US")} files)!`,
-    dlErr: "Failed to build ZIP.",
+    dlGoSingle: "Download File",
+    dlGoDirect: n => `Download ${n} Files`,
+    dlGoZip: "Build & Download ZIP",
+    dlWorking: (cur, tot) => `Preparing… ${cur} / ${tot}`,
+    dlDone: n => n === 1 ? "Downloaded!" : `Saved ${n.toLocaleString("en-US")} files!`,
+    dlErr: "Download failed.",
     backCatalog: "← Back to Sprites",
     scTitle: "Made with Pixel Grove (Showcase)",
     scLead: "No attribution or notice required. Share the game, app, or site you built with Pixel Grove and we'll feature it here for free + shout it out on X!",
@@ -1119,14 +1203,17 @@ let totalSprites = 0;
 let lastUpdated = 0;
 let painted = [];
 let showcaseItems = [];
-let selectedIds = new Set();
+let selectedItems = new Map(); // key "n:style" -> { n, style }
+let rowByNum = new Map();
 let activeRow = null;
 let activeVariant = "16bit";
 let activePart = null;
 let modalStyleParts = {};
 let dlScope = "page";
-let dlStyleMode = "current";
+let dlExactSelected = true;
+let dlSelectedStyles = new Set(["16bit"]);
 let dlFormat = "js";
+let dlPack = "zip";
 const batchCache = new Map();
 
 const t = () => TEXT[lang];
@@ -1222,10 +1309,31 @@ async function loadSpritePart(row, styleKey) {
 }
 
 /* =========================================================
-   Selection Helpers
+   Selection Helpers (Exact Subject × Style Cart!)
    ========================================================= */
+const selKey = (n, sk) => `${n}:${sk}`;
+
+function selectionBreakdown() {
+  const counts = {};
+  for (const { style } of selectedItems.values()) counts[style] = (counts[style] || 0) + 1;
+  return CMP_STYLES.filter(sk => counts[sk]).map(sk => `${STYLE_MAP[sk][lang]}×${counts[sk]}`).join(", ");
+}
+
+function pageTargetPairs() {
+  const sub = currentSubset();
+  const pairs = [];
+  for (const r of sub) {
+    if (compareMode) {
+      for (const sk of CMP_STYLES) if (r.group.ready[sk]) pairs.push([r.n, sk]);
+    } else if (r.group.ready[activeStyle]) {
+      pairs.push([r.n, activeStyle]);
+    }
+  }
+  return pairs;
+}
+
 function syncSelectionUI() {
-  const n = selectedIds.size;
+  const n = selectedItems.size;
   const L = t();
   document.body.classList.toggle("has-selection", n > 0);
   $("#bulkDlBtn").innerHTML = svg(ICONS.dl) + `<span>${L.bulkDlBtn(n)}</span>`;
@@ -1233,53 +1341,88 @@ function syncSelectionUI() {
   const dock = $("#selectDock");
   dock.hidden = n === 0 || location.hash === "#showcase";
   if (n > 0) {
-    $("#dockCount").textContent = L.dockCount(n);
+    $("#dockCount").textContent = L.dockCount(n, selectionBreakdown());
     $("#dockSelectPage").textContent = L.dockSelectPage;
     $("#dockClear").textContent = L.dockClear;
     $("#dockDownload").textContent = L.dockDownload(n);
   }
 
-  // Update page select button label
-  const sub = currentSubset();
-  const allOnPage = sub.length > 0 && sub.every(r => selectedIds.has(r.n));
+  const pairs = pageTargetPairs();
+  const allOnPage = pairs.length > 0 && pairs.every(([rn, sk]) => selectedItems.has(selKey(rn, sk)));
   $("#selectPageBtn").textContent = allOnPage ? L.unselectPage : L.selectPage;
-  $("#selectPageBtn").hidden = !sub.length;
+  $("#selectPageBtn").hidden = !pairs.length;
 
-  // Sync modal button if open
+  // Sync visible grid cards / compare tiles
+  document.querySelectorAll("[data-sel-key]").forEach(el => {
+    const on = selectedItems.has(el.dataset.selKey);
+    el.classList.toggle("selected", on);
+    const chk = el.querySelector(".card-chk, .tile-chk");
+    if (chk) { chk.classList.toggle("on", on); chk.textContent = on ? "✓" : ""; }
+  });
+  document.querySelectorAll(".cmp-row[data-row-n]").forEach(line => {
+    const rn = Number(line.dataset.rowN);
+    const r = rowByNum.get(rn);
+    if (!r) return;
+    const avail = CMP_STYLES.filter(sk => r.group.ready[sk]);
+    const allRow = avail.length > 0 && avail.every(sk => selectedItems.has(selKey(rn, sk)));
+    const chk = line.querySelector(".cmp-chk");
+    if (chk) { chk.classList.toggle("on", allRow); chk.textContent = allRow ? "✓" : ""; }
+  });
+
   if (activeRow && $("#detailDialog").open) {
-    const isSel = selectedIds.has(activeRow.n);
+    const isSel = selectedItems.has(selKey(activeRow.n, activeVariant));
     $("#mSelectBtn").textContent = isSel ? L.selectedMark : L.addToSelect;
     $("#mSelectBtn").classList.toggle("primary", isSel);
   }
 }
 
-function toggleSelect(rowN, elCard, elChk) {
-  if (selectedIds.has(rowN)) selectedIds.delete(rowN);
-  else selectedIds.add(rowN);
-  const on = selectedIds.has(rowN);
-  if (elCard) elCard.classList.toggle("selected", on);
-  if (elChk) {
-    elChk.classList.toggle("on", on);
-    elChk.textContent = on ? "✓" : "";
+function toggleSelectPair(rowN, styleKey) {
+  const k = selKey(rowN, styleKey);
+  if (selectedItems.has(k)) selectedItems.delete(k);
+  else selectedItems.set(k, { n: rowN, style: styleKey });
+  syncSelectionUI();
+}
+
+function toggleSelectRowAllStyles(row) {
+  const avail = CMP_STYLES.filter(sk => row.group.ready[sk]);
+  const allOn = avail.every(sk => selectedItems.has(selKey(row.n, sk)));
+  for (const sk of avail) {
+    const k = selKey(row.n, sk);
+    if (allOn) selectedItems.delete(k);
+    else selectedItems.set(k, { n: row.n, style: sk });
   }
   syncSelectionUI();
 }
 
 function toggleSelectCurrentPage() {
-  const sub = currentSubset();
-  if (!sub.length) return;
-  const allOnPage = sub.every(r => selectedIds.has(r.n));
-  for (const r of sub) {
-    if (allOnPage) selectedIds.delete(r.n);
-    else selectedIds.add(r.n);
+  const pairs = pageTargetPairs();
+  if (!pairs.length) return;
+  const allOnPage = pairs.every(([rn, sk]) => selectedItems.has(selKey(rn, sk)));
+  for (const [rn, sk] of pairs) {
+    const k = selKey(rn, sk);
+    if (allOnPage) selectedItems.delete(k);
+    else selectedItems.set(k, { n: rn, style: sk });
   }
-  document.querySelectorAll("[data-row-n]").forEach(el => {
-    const on = selectedIds.has(Number(el.dataset.rowN));
-    el.classList.toggle("selected", on);
-    const chk = el.querySelector(".card-chk, .cmp-chk");
-    if (chk) { chk.classList.toggle("on", on); chk.textContent = on ? "✓" : ""; }
-  });
   syncSelectionUI();
+}
+
+async function quickDownloadPng(row, styleKey) {
+  const part = await loadSpritePart(row, styleKey);
+  const cv = part.make()(0);
+  const bytes = await canvasToPngBytes(cv, 2);
+  triggerDownload(`${part.id}_2x.png`, new Blob([bytes], { type: "image/png" }));
+  showToast(t().toastSaved);
+}
+
+async function quickCopyJs(row, styleKey) {
+  const part = await loadSpritePart(row, styleKey);
+  const js = buildJsHeader(row, part);
+  try { await navigator.clipboard.writeText(js); }
+  catch {
+    const ta = document.createElement("textarea"); ta.value = js;
+    document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  showToast(t().toastCopied);
 }
 
 /* =========================================================
@@ -1402,8 +1545,13 @@ function renderStaticText() {
   $("#dlFmtLabel").textContent = L.dlFmtLabel;
   $("#dlFmtJs").textContent = L.dlFmtJs;
   $("#dlFmtPng").textContent = L.dlFmtPng;
+  $("#dlFmtSheet").textContent = L.dlFmtSheet;
+  $("#dlFmtGif").textContent = L.dlFmtGif;
+  $("#dlPackLabel").textContent = L.dlPackLabel;
+  $("#dlPackZip").textContent = L.dlPackZip;
+  $("#dlPackDirect").textContent = L.dlPackDirect;
   $("#dlCancel").textContent = L.dlCancel;
-  $("#dlGo").textContent = L.dlGo;
+  if ($("#dlDialog").open) renderBulkModal();
 
   // Showcase
   $("#backToCatalog").textContent = L.backCatalog;
@@ -1513,10 +1661,11 @@ function renderPage() {
   if (!compareMode) {
     const frag = document.createDocumentFragment();
     for (const row of subset) {
-      const isSel = selectedIds.has(row.n);
+      const k = selKey(row.n, activeStyle);
+      const isSel = selectedItems.has(k);
       const card = document.createElement("div");
       card.className = `card is-${activeStyle}` + (isSel ? " selected" : "");
-      card.dataset.rowN = row.n;
+      card.dataset.selKey = k;
       card.tabIndex = 0;
       card.role = "button";
       card.title = `${displayName(row)} (${STYLE_MAP[activeStyle][lang]})`;
@@ -1526,17 +1675,29 @@ function renderPage() {
       chk.className = "card-chk" + (isSel ? " on" : "");
       chk.textContent = isSel ? "✓" : "";
       chk.ariaLabel = "Select " + displayName(row);
-      chk.onclick = e => { e.stopPropagation(); toggleSelect(row.n, card, chk); };
+      chk.onclick = e => { e.stopPropagation(); toggleSelectPair(row.n, activeStyle); };
 
       const stage = document.createElement("div");
       stage.className = "card-stage";
       stage.innerHTML = `<div class="card-ph"></div>`;
 
+      const foot = document.createElement("div");
+      foot.className = "card-foot";
       const label = document.createElement("div");
       label.className = "card-label";
       label.textContent = displayName(row);
+      const quick = document.createElement("div");
+      quick.className = "card-quick";
+      const qPng = document.createElement("button");
+      qPng.type = "button"; qPng.className = "q-btn"; qPng.textContent = L.qPng;
+      qPng.onclick = e => { e.stopPropagation(); quickDownloadPng(row, activeStyle); };
+      const qCopy = document.createElement("button");
+      qCopy.type = "button"; qCopy.className = "q-btn"; qCopy.textContent = L.qCopy;
+      qCopy.onclick = e => { e.stopPropagation(); quickCopyJs(row, activeStyle); };
+      quick.append(qPng, qCopy);
+      foot.append(label, quick);
 
-      card.append(chk, stage, label);
+      card.append(chk, stage, foot);
       card.onclick = () => openModal(row, activeStyle);
       card.onkeydown = e => {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(row, activeStyle); }
@@ -1566,9 +1727,10 @@ function renderPage() {
     const cmpRows = $("#cmpRows");
     const frag = document.createDocumentFragment();
     for (const row of subset) {
-      const isSel = selectedIds.has(row.n);
+      const availStyles = CMP_STYLES.filter(sk => row.group.ready[sk]);
+      const allRowSel = availStyles.length > 0 && availStyles.every(sk => selectedItems.has(selKey(row.n, sk)));
       const line = document.createElement("div");
-      line.className = "cmp-row" + (isSel ? " selected" : "");
+      line.className = "cmp-row";
       line.dataset.rowN = row.n;
 
       const info = document.createElement("div");
@@ -1577,9 +1739,9 @@ function renderPage() {
       top.className = "cmp-info-top";
       const chk = document.createElement("button");
       chk.type = "button";
-      chk.className = "cmp-chk" + (isSel ? " on" : "");
-      chk.textContent = isSel ? "✓" : "";
-      chk.onclick = () => toggleSelect(row.n, line, chk);
+      chk.className = "cmp-chk" + (allRowSel ? " on" : "");
+      chk.textContent = allRowSel ? "✓" : "";
+      chk.onclick = () => toggleSelectRowAllStyles(row);
       const idEl = document.createElement("span");
       idEl.className = "id";
       idEl.textContent = `#${num(row.n)}`;
@@ -1592,16 +1754,30 @@ function renderPage() {
       line.append(info);
 
       for (const sk of CMP_STYLES) {
-        const tile = document.createElement("button");
-        tile.className = `cmp-tile is-${sk}`;
+        const tile = document.createElement("div");
+        const k = selKey(row.n, sk);
+        const isTileSel = selectedItems.has(k);
+        tile.className = `cmp-tile is-${sk}` + (isTileSel ? " selected" : "");
         if (!row.group.ready[sk]) {
-          tile.disabled = true;
+          tile.classList.add("disabled");
           tile.textContent = L.comingSoon;
           line.append(tile);
           continue;
         }
-        tile.innerHTML = `<div class="card-ph"></div>`;
+        tile.dataset.selKey = k;
+        tile.tabIndex = 0;
+        tile.role = "button";
+        const tChk = document.createElement("button");
+        tChk.type = "button";
+        tChk.className = "tile-chk" + (isTileSel ? " on" : "");
+        tChk.textContent = isTileSel ? "✓" : "";
+        tChk.ariaLabel = `Select ${displayName(row)} (${sk})`;
+        tChk.onclick = e => { e.stopPropagation(); toggleSelectPair(row.n, sk); };
+        const ph = document.createElement("div");
+        ph.className = "card-ph";
+        tile.append(tChk, ph);
         tile.onclick = () => openModal(row, sk);
+        tile.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(row, sk); } };
         tile._loadSprite = async () => {
           try {
             const part = await loadSpritePart(row, sk);
@@ -1609,7 +1785,7 @@ function renderPage() {
             const draw = part.make();
             const cv = draw(tick);
             cv.inView = true;
-            tile.replaceChildren(cv);
+            ph.replaceWith(cv);
             painted.push({ draw, cv });
             animObserver.observe(cv);
           } catch {}
@@ -1952,26 +2128,76 @@ function makeZip(entries) {
   return new Blob([...parts, dir, u32(0x06054b50), u32(0), u16(entries.length), u16(entries.length), u32(dir.size), u32(offset), u16(0)], { type: "application/zip" });
 }
 
+function partToSheetBytes(part, scale) {
+  const draw = part.make();
+  const frames = Math.min(Math.max(part.frames, 1), 72);
+  const sample = draw(0);
+  const w = sample.width * scale, h = sample.height * scale;
+  const out = document.createElement("canvas");
+  out.width = w * frames;
+  out.height = h;
+  const ctx = out.getContext("2d");
+  ctx.imageSmoothingEnabled = false;
+  for (let f = 0; f < frames; f++) ctx.drawImage(draw(f), f * w, 0, w, h);
+  return new Promise(resolve => out.toBlob(b => b.arrayBuffer().then(buf => resolve({ bytes: new Uint8Array(buf), frames })), "image/png"));
+}
+
+async function partToGifBlob(part, scale) {
+  const draw = part.make();
+  const frames = Math.min(Math.max(part.frames, 1), 72);
+  const sample = draw(0), w = sample.width * scale, h = sample.height * scale;
+  const scratch = document.createElement("canvas");
+  scratch.width = w; scratch.height = h;
+  const ctx = scratch.getContext("2d", { willReadFrequently: true });
+  ctx.imageSmoothingEnabled = false;
+  const framesData = [];
+  for (let f = 0; f < frames; f++) {
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(draw(f), 0, 0, w, h);
+    framesData.push(ctx.getImageData(0, 0, w, h).data);
+  }
+  return encodeAnimatedGif(framesData, w, h, 8);
+}
+
 /* =========================================================
-   Bulk Download Modal Logic (Selected / Page / Filtered / All)
+   Flexible Download Modal (Single Direct / Multi Direct / ZIP + Any Style Mix!)
    ========================================================= */
 const dlDialog = $("#dlDialog");
 
-function getScopeRows(scope) {
-  if (scope === "selected") return allItems.filter(r => selectedIds.has(r.n));
-  if (scope === "page") return currentSubset();
-  if (scope === "filtered") return filtered;
-  return allItems;
-}
-
-function getBulkStyles() {
-  return dlStyleMode === "all" ? CMP_STYLES : [activeStyle];
+function computeDownloadTasks() {
+  if (dlScope === "selected" && dlExactSelected) {
+    const tasks = [];
+    for (const { n, style } of selectedItems.values()) {
+      const r = rowByNum.get(n);
+      if (r && r.group.ready[style]) tasks.push([r, style]);
+    }
+    return tasks;
+  }
+  let rows;
+  if (dlScope === "selected") {
+    const nums = new Set([...selectedItems.values()].map(x => x.n));
+    rows = allItems.filter(r => nums.has(r.n));
+  } else if (dlScope === "page") {
+    rows = currentSubset();
+  } else if (dlScope === "filtered") {
+    rows = filtered;
+  } else {
+    rows = allItems;
+  }
+  const styles = CMP_STYLES.filter(sk => dlSelectedStyles.has(sk));
+  const tasks = [];
+  for (const row of rows) {
+    for (const sk of styles) {
+      if (row.group.ready[sk]) tasks.push([row, sk]);
+    }
+  }
+  return tasks;
 }
 
 function renderBulkModal() {
   const L = t();
   const counts = {
-    selected: selectedIds.size,
+    selected: selectedItems.size,
     page: currentSubset().length,
     filtered: filtered.length,
     all: allItems.length
@@ -1979,41 +2205,119 @@ function renderBulkModal() {
   if (dlScope === "selected" && !counts.selected) dlScope = "page";
   if (dlScope === "page" && !counts.page) dlScope = "all";
 
+  // 1. Scope Cards
   const scopesEl = $("#dlScopes");
   scopesEl.innerHTML = "";
+  const selDetail = selectionBreakdown();
   for (const key of ["selected", "page", "filtered", "all"]) {
     const disabled = counts[key] === 0;
     const label = document.createElement("label");
     label.className = "scope-opt" + (dlScope === key ? " active" : "") + (disabled ? " disabled" : "");
-    label.innerHTML = `<input type="radio" name="dlScope" value="${key}" ${dlScope === key ? "checked" : ""} ${disabled ? "disabled" : ""}><b>${L.dlScopes[key].title}</b><small>${L.dlScopes[key].sub(counts[key])}</small>`;
+    const subTxt = key === "selected" ? L.dlScopes.selected.sub(counts[key], selDetail) : L.dlScopes[key].sub(counts[key]);
+    label.innerHTML = `<input type="radio" name="dlScope" value="${key}" ${dlScope === key ? "checked" : ""} ${disabled ? "disabled" : ""}><b>${L.dlScopes[key].title}</b><small>${subTxt}</small>`;
     if (!disabled) {
-      label.onclick = () => { dlScope = key; renderBulkModal(); };
+      label.onclick = () => {
+        dlScope = key;
+        if (key === "selected") dlExactSelected = true;
+        renderBulkModal();
+      };
     }
     scopesEl.append(label);
   }
 
-  $("#dlStyleCur").textContent = L.dlStyleCur(STYLE_MAP[activeStyle][lang]);
-  $("#dlStyleAll").textContent = L.dlStyleAll;
-  $("#dlStyleGroup").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.val === dlStyleMode));
+  // 2. Style Check Pills (Exact Picked OR Any Combination of 5 Styles!)
+  const styleBox = $("#dlStyleChecks");
+  styleBox.innerHTML = "";
+  if (dlScope === "selected") {
+    const exactBtn = document.createElement("button");
+    exactBtn.type = "button";
+    exactBtn.className = "dl-style-pill exact-pill";
+    exactBtn.setAttribute("aria-pressed", dlExactSelected);
+    exactBtn.textContent = (dlExactSelected ? "✓ " : "") + L.dlStyleExact;
+    exactBtn.onclick = () => { dlExactSelected = true; renderBulkModal(); };
+    styleBox.append(exactBtn);
+  }
+  for (const sk of CMP_STYLES) {
+    const on = !(dlScope === "selected" && dlExactSelected) && dlSelectedStyles.has(sk);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "dl-style-pill";
+    b.setAttribute("aria-pressed", on);
+    b.textContent = (on ? "✓ " : "") + STYLE_MAP[sk][lang];
+    b.onclick = () => {
+      if (dlScope === "selected" && dlExactSelected) {
+        dlExactSelected = false;
+        dlSelectedStyles = new Set([sk]);
+      } else {
+        if (dlSelectedStyles.has(sk)) dlSelectedStyles.delete(sk);
+        else dlSelectedStyles.add(sk);
+      }
+      renderBulkModal();
+    };
+    styleBox.append(b);
+  }
+  const allBtn = document.createElement("button");
+  allBtn.type = "button";
+  allBtn.className = "dl-style-pill";
+  const isAll5 = !(dlScope === "selected" && dlExactSelected) && dlSelectedStyles.size === 5;
+  allBtn.setAttribute("aria-pressed", isAll5);
+  allBtn.textContent = L.dlStyleAllBtn;
+  allBtn.onclick = () => {
+    dlExactSelected = false;
+    dlSelectedStyles = new Set(CMP_STYLES);
+    renderBulkModal();
+  };
+  styleBox.append(allBtn);
+
+  // 3. Format group
   $("#dlFmtGroup").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.val === dlFormat));
 
-  const rows = getScopeRows(dlScope);
-  const styles = getBulkStyles();
-  const fileCount = rows.reduce((sum, r) => sum + styles.filter(s => r.group.ready[s]).length, 0);
-  const styleTxt = dlStyleMode === "all" ? L.dlStyleAll : STYLE_MAP[activeStyle][lang];
-  const fmtTxt = dlFormat === "png" ? L.dlFmtPng : L.dlFmtJs;
-  const pngTooMany = dlFormat === "png" && fileCount > PNG_BULK_LIMIT;
+  // 4. Tasks & Delivery (Single Direct / Multi Direct / ZIP)
+  const tasks = computeDownloadTasks();
+  const fileCount = tasks.length;
 
-  let html = L.dlSummary(rows.length, fileCount, styleTxt, fmtTxt);
-  if (pngTooMany) html += `<span class="dl-warn">${L.dlPngWarn(PNG_BULK_LIMIT)}</span>`;
-  else if (fileCount >= 1000) html += `<span class="dl-warn" style="color:var(--dim)">${L.dlLargeHint}</span>`;
+  const packSec = $("#dlPackSection");
+  if (fileCount <= 1) {
+    packSec.hidden = true;
+  } else {
+    packSec.hidden = false;
+    const canDirect = fileCount <= DIRECT_DL_LIMIT;
+    if (!canDirect && dlPack === "direct") dlPack = "zip";
+    $("#dlPackDirect").disabled = !canDirect;
+    $("#dlPackGroup").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.val === dlPack));
+  }
+
+  const fmtName = { js: L.dlFmtJs, png: L.dlFmtPng, sheet: L.dlFmtSheet, gif: L.dlFmtGif }[dlFormat];
+  const styleTxt = (dlScope === "selected" && dlExactSelected)
+    ? (selDetail || L.dlStyleExact)
+    : (CMP_STYLES.filter(sk => dlSelectedStyles.has(sk)).map(sk => STYLE_MAP[sk][lang]).join(" / ") || "—");
+
+  const limit = dlFormat === "gif" ? GIF_BULK_LIMIT : (dlFormat === "png" || dlFormat === "sheet") ? PNG_BULK_LIMIT : Infinity;
+  const overLimit = fileCount > limit;
+  const noStyle = !(dlScope === "selected" && dlExactSelected) && dlSelectedStyles.size === 0;
+
+  let html = "";
+  if (noStyle) {
+    html = `<span class="dl-warn">${L.dlNoStyleHint}</span>`;
+  } else if (fileCount === 1) {
+    const [r0, sk0] = tasks[0];
+    html = L.dlSummarySingle(`${displayName(r0)}`, STYLE_MAP[sk0][lang], fmtName);
+  } else {
+    html = L.dlSummaryMulti(fileCount, styleTxt, fmtName, dlPack === "direct");
+  }
+  if (overLimit) html += `<span class="dl-warn">${L.dlLimitWarn(fmtName, limit)}</span>`;
+  else if (fileCount >= 800 || (dlFormat === "gif" && fileCount >= 10)) html += `<span class="dl-warn" style="color:var(--dim)">${L.dlLargeHint}</span>`;
+
   $("#dlSummary").innerHTML = html;
-  $("#dlGo").disabled = fileCount === 0 || pngTooMany;
+  $("#dlGo").disabled = fileCount === 0 || overLimit || noStyle;
+  $("#dlGo").textContent = fileCount === 1 ? L.dlGoSingle : (dlPack === "direct" ? L.dlGoDirect(fileCount) : L.dlGoZip);
 }
 
 function openBulkModal(preferScope) {
-  dlScope = preferScope || (selectedIds.size > 0 ? "selected" : "page");
-  dlStyleMode = compareMode ? "all" : "current";
+  dlScope = preferScope || (selectedItems.size > 0 ? "selected" : "page");
+  dlExactSelected = dlScope === "selected";
+  dlSelectedStyles = compareMode ? new Set(CMP_STYLES) : new Set([activeStyle]);
+  dlPack = "zip";
   $("#dlProgWrap").hidden = true;
   $("#dlProgBar").style.width = "0%";
   $("#dlStatus").textContent = "";
@@ -2022,44 +2326,67 @@ function openBulkModal(preferScope) {
   dlDialog.focus({ preventScroll: true });
 }
 
-async function runBulkDownload() {
-  const rows = getScopeRows(dlScope);
-  const styles = getBulkStyles();
-  const tasks = [];
-  for (const row of rows) {
-    for (const sk of styles) {
-      if (row.group.ready[sk]) tasks.push([row, sk]);
-    }
+async function buildSingleFilePayload(row, part) {
+  if (dlFormat === "png") {
+    const bytes = await canvasToPngBytes(part.make()(0), 2);
+    return { filename: `${part.id}_2x.png`, raw: bytes, mime: "image/png" };
   }
+  if (dlFormat === "sheet") {
+    const { bytes, frames } = await partToSheetBytes(part, 2);
+    return { filename: `${part.id}_sheet_${frames}f_2x.png`, raw: bytes, mime: "image/png" };
+  }
+  if (dlFormat === "gif") {
+    const blob = await partToGifBlob(part, 2);
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    return { filename: `${part.id}_2x.gif`, raw: bytes, mime: "image/gif" };
+  }
+  return { filename: `${part.id}.js`, raw: buildJsHeader(row, part), mime: "text/javascript;charset=UTF-8" };
+}
+
+async function runBulkDownload() {
+  const tasks = computeDownloadTasks();
   if (!tasks.length) return;
 
   const btnGo = $("#dlGo"), btnCancel = $("#dlCancel"), status = $("#dlStatus");
   const progWrap = $("#dlProgWrap"), progBar = $("#dlProgBar");
   btnGo.disabled = true; btnCancel.disabled = true;
-  progWrap.hidden = false; progBar.style.width = "0%";
+  progWrap.hidden = tasks.length === 1;
+  progBar.style.width = "0%";
 
   try {
+    // Direct single or multi individual download (no ZIP!)
+    if (tasks.length === 1 || (dlPack === "direct" && tasks.length <= DIRECT_DL_LIMIT)) {
+      let done = 0;
+      for (const [row, sk] of tasks) {
+        const part = await loadSpritePart(row, sk);
+        const { filename, raw, mime } = await buildSingleFilePayload(row, part);
+        triggerDownload(filename, new Blob([raw], { type: mime }));
+        done++;
+        progBar.style.width = Math.round((done / tasks.length) * 100) + "%";
+        status.textContent = t().dlWorking(done, tasks.length);
+        if (tasks.length > 1) await new Promise(r => setTimeout(r, 140));
+      }
+      status.textContent = t().dlDone(done);
+      showToast(t().toastSaved);
+      return;
+    }
+
+    // ZIP archive download
     const entries = [];
     let done = 0;
     for (const [row, sk] of tasks) {
       const part = await loadSpritePart(row, sk);
-      const folder = `${num(row.n)}_${row.key}`;
-      if (dlFormat === "png") {
-        const cv = part.make()(0);
-        const bytes = await canvasToPngBytes(cv, 2);
-        entries.push([`${folder}/${part.id}_2x.png`, bytes]);
-      } else {
-        entries.push([`${folder}/${part.id}.js`, buildJsHeader(row, part)]);
-      }
+      const { filename, raw } = await buildSingleFilePayload(row, part);
+      entries.push([`${num(row.n)}_${row.key}/${filename}`, raw]);
       done++;
-      if (done % 15 === 0 || done === tasks.length) {
+      if (done % 10 === 0 || done === tasks.length) {
         progBar.style.width = Math.round((done / tasks.length) * 100) + "%";
         status.textContent = t().dlWorking(done, tasks.length);
         await new Promise(r => setTimeout(r, 0));
       }
     }
     const zip = makeZip(entries);
-    const styleTag = dlStyleMode === "all" ? "all5" : activeStyle;
+    const styleTag = (dlScope === "selected" && dlExactSelected) ? "picked" : (dlSelectedStyles.size === 5 ? "all5" : [...dlSelectedStyles].join("-"));
     triggerDownload(`pixel-grove-${dlScope}-${styleTag}-${dlFormat}.zip`, zip);
     status.textContent = t().dlDone(entries.length);
     showToast(t().toastSaved);
@@ -2172,9 +2499,7 @@ $("#clearSearch").onclick = () => { $("#searchInput").value = ""; page = 0; appl
 $("#selectPageBtn").onclick = toggleSelectCurrentPage;
 $("#dockSelectPage").onclick = toggleSelectCurrentPage;
 $("#dockClear").onclick = () => {
-  selectedIds.clear();
-  document.querySelectorAll(".selected").forEach(el => el.classList.remove("selected"));
-  document.querySelectorAll(".card-chk.on, .cmp-chk.on").forEach(el => { el.classList.remove("on"); el.textContent = ""; });
+  selectedItems.clear();
   syncSelectionUI();
 };
 $("#bulkDlBtn").onclick = () => openBulkModal();
@@ -2195,9 +2520,7 @@ $("#mNext").onclick = () => moveModal(1);
 $("#mStep").onclick = () => { if (!paused) togglePlay(); tick++; drawModalFrame(); };
 $("#mSelectBtn").onclick = () => {
   if (!activeRow) return;
-  const el = document.querySelector(`[data-row-n="${activeRow.n}"]`);
-  const chk = el ? el.querySelector(".card-chk, .cmp-chk") : null;
-  toggleSelect(activeRow.n, el, chk);
+  toggleSelectPair(activeRow.n, activeVariant);
 };
 document.querySelectorAll(".bg-dot").forEach(btn => {
   btn.onclick = () => {
@@ -2216,11 +2539,11 @@ $("#btnJs").onclick = () => exportCodeFile(false);
 $("#dlClose").onclick = () => dlDialog.close();
 $("#dlCancel").onclick = () => dlDialog.close();
 dlDialog.onclick = e => { if (e.target === dlDialog) dlDialog.close(); };
-$("#dlStyleGroup").querySelectorAll("button").forEach(b => {
-  b.onclick = () => { dlStyleMode = b.dataset.val; renderBulkModal(); };
-});
 $("#dlFmtGroup").querySelectorAll("button").forEach(b => {
   b.onclick = () => { dlFormat = b.dataset.val; renderBulkModal(); };
+});
+$("#dlPackGroup").querySelectorAll("button").forEach(b => {
+  b.onclick = () => { if (!b.disabled) { dlPack = b.dataset.val; renderBulkModal(); } };
 });
 $("#dlGo").onclick = runBulkDownload;
 
@@ -2280,6 +2603,7 @@ window.pixelCatalog = data => {
       };
     });
   });
+  rowByNum = new Map(allItems.map(r => [r.n, r]));
   totalSprites = allItems.reduce((sum, r) => sum + Object.keys(r.group.ready).length, 0);
   renderStaticText();
   applyFilter();
