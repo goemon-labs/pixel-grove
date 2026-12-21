@@ -7,7 +7,7 @@
 - Creator: https://x.com/Goemon_Tokyo
 - License: CC0 1.0 Universal (Free & Commercial Use OK, No Attribution Required)
 - Last Updated: 2026-12-21
-- Totals: 2000 subjects, 10000 sprites across 5 styles (8bit, 16bit, mono, hi, iso)
+- Totals: 3000 subjects, 15000 sprites across 5 styles (8bit, 16bit, mono, hi, iso)
 
 ## How to Use a Sprite in Code
 Each batch file `collection/{batch}-{style}.js` registers 10 sprites via `window.pixelBatch(key, [fn0..fn9])`.
@@ -2019,3 +2019,1003 @@ ctx.drawImage(fox_16bit(frame), x, y);
 1998 | pinch | ピンチ操作 | Web UI | batch:1991 | styles:8bit,16bit,mono,hi,iso
 1999 | guidesnap | ガイドに吸着 | Web UI | batch:1991 | styles:8bit,16bit,mono,hi,iso
 2000 | sidebar | サイドバー | Web UI | batch:1991 | styles:8bit,16bit,mono,hi,iso
+2001 | giraffe_plain | キリン | 動物 | batch:2001 | styles:8bit,16bit,mono,hi,iso
+2002 | zebra_plain | シマウマ | 動物 | batch:2001 | styles:8bit,16bit,mono,hi,iso
+2003 | seaotter | ラッコ | 動物 | batch:2001 | styles:8bit,16bit,mono,hi,iso
+2004 | prairiedog | プレーリードッグ | 動物 | batch:2001 | styles:8bit,16bit,mono,hi,iso
+2005 | bushwarbler | ウグイス | 動物 | batch:2001 | styles:8bit,16bit,mono,hi,iso
+2006 | manta_plain | マンタ | 動物 | batch:2001 | styles:8bit,16bit,mono,hi,iso
+2007 | guppy | グッピー | 動物 | batch:2001 | styles:8bit,16bit,mono,hi,iso
+2008 | asari | アサリ | 動物 | batch:2001 | styles:8bit,16bit,mono,hi,iso
+2009 | stinkbug | カメムシ | 動物 | batch:2001 | styles:8bit,16bit,mono,hi,iso
+2010 | earwig | ハサミムシ | 動物 | batch:2001 | styles:8bit,16bit,mono,hi,iso
+2011 | stalactite | 鍾乳石 | 地形 | batch:2011 | styles:8bit,16bit,mono,hi,iso
+2012 | pitfall | 落とし穴 | 地形 | batch:2011 | styles:8bit,16bit,mono,hi,iso
+2013 | icefloe | 浮氷 | 地形 | batch:2011 | styles:8bit,16bit,mono,hi,iso
+2014 | tumbleweed | 回転草 | 自然 | batch:2011 | styles:8bit,16bit,mono,hi,iso
+2015 | cattail_plain | ガマの穂 | 自然 | batch:2011 | styles:8bit,16bit,mono,hi,iso
+2016 | stonearch | 石のアーチ | 建物 | batch:2011 | styles:8bit,16bit,mono,hi,iso
+2017 | chimney | 煙突 | 建物 | batch:2011 | styles:8bit,16bit,mono,hi,iso
+2018 | doghouse | 犬小屋 | 建物 | batch:2011 | styles:8bit,16bit,mono,hi,iso
+2019 | pyramid | ピラミッド | 建物 | batch:2011 | styles:8bit,16bit,mono,hi,iso
+2020 | gazebo | あずまや | 建物 | batch:2011 | styles:8bit,16bit,mono,hi,iso
+2021 | workbench | 作業台 | 家具 | batch:2021 | styles:8bit,16bit,mono,hi,iso
+2022 | smelter | 溶鉱炉 | 建物 | batch:2021 | styles:8bit,16bit,mono,hi,iso
+2023 | cauldron | 大釜 | 道具 | batch:2021 | styles:8bit,16bit,mono,hi,iso
+2024 | crystalball | 水晶玉 | 道具 | batch:2021 | styles:8bit,16bit,mono,hi,iso
+2025 | cranehook | 吊りフック | 道具 | batch:2021 | styles:8bit,16bit,mono,hi,iso
+2026 | winch | ウインチ | 道具 | batch:2021 | styles:8bit,16bit,mono,hi,iso
+2027 | shippingcontainer | 貨物コンテナ | 素材 | batch:2021 | styles:8bit,16bit,mono,hi,iso
+2028 | handcart | 荷車 | 乗り物 | batch:2021 | styles:8bit,16bit,mono,hi,iso
+2029 | golfcart | ゴルフカート | 乗り物 | batch:2021 | styles:8bit,16bit,mono,hi,iso
+2030 | spaceshuttle | スペースシャトル | 乗り物 | batch:2021 | styles:8bit,16bit,mono,hi,iso
+2031 | walkietalkie | トランシーバー | 機器 | batch:2031 | styles:8bit,16bit,mono,hi,iso
+2032 | flipphone | 折りたたみ携帯電話 | 機器 | batch:2031 | styles:8bit,16bit,mono,hi,iso
+2033 | simcard | SIMカード | 機器 | batch:2031 | styles:8bit,16bit,mono,hi,iso
+2034 | rammodule | メモリーモジュール | 機器 | batch:2031 | styles:8bit,16bit,mono,hi,iso
+2035 | motherboard | マザーボード | 機器 | batch:2031 | styles:8bit,16bit,mono,hi,iso
+2036 | networkswitch | スイッチングハブ | 機器 | batch:2031 | styles:8bit,16bit,mono,hi,iso
+2037 | poweradapter | ACアダプター | 機器 | batch:2031 | styles:8bit,16bit,mono,hi,iso
+2038 | wirelesscharger | ワイヤレス充電器 | 機器 | batch:2031 | styles:8bit,16bit,mono,hi,iso
+2039 | flatbedscanner | スキャナー | 機器 | batch:2031 | styles:8bit,16bit,mono,hi,iso
+2040 | filamentprinter | 3Dプリンター | 機器 | batch:2031 | styles:8bit,16bit,mono,hi,iso
+2041 | shredder | シュレッダー | 機器 | batch:2041 | styles:8bit,16bit,mono,hi,iso
+2042 | cashregister | レジスター | 機器 | batch:2041 | styles:8bit,16bit,mono,hi,iso
+2043 | tripod | 三脚 | 機器 | batch:2041 | styles:8bit,16bit,mono,hi,iso
+2044 | cameralens | カメラレンズ | 機器 | batch:2041 | styles:8bit,16bit,mono,hi,iso
+2045 | pentablet | ペンタブレット | 機器 | batch:2041 | styles:8bit,16bit,mono,hi,iso
+2046 | robotvacuum | ロボット掃除機 | 家電 | batch:2041 | styles:8bit,16bit,mono,hi,iso
+2047 | airpurifier | 空気清浄機 | 家電 | batch:2041 | styles:8bit,16bit,mono,hi,iso
+2048 | pressurecooker | 圧力鍋 | 生活用品 | batch:2041 | styles:8bit,16bit,mono,hi,iso
+2049 | ceilingfan | シーリングファン | 家電 | batch:2041 | styles:8bit,16bit,mono,hi,iso
+2050 | hairclipper | バリカン | 家電 | batch:2041 | styles:8bit,16bit,mono,hi,iso
+2051 | vanity | ドレッサー | 家具 | batch:2051 | styles:8bit,16bit,mono,hi,iso
+2052 | shoji | 障子 | 家具 | batch:2051 | styles:8bit,16bit,mono,hi,iso
+2053 | floorcushion | 座布団 | 家具 | batch:2051 | styles:8bit,16bit,mono,hi,iso
+2054 | roundfan | うちわ | 生活用品 | batch:2051 | styles:8bit,16bit,mono,hi,iso
+2055 | shoehorn | 靴べら | 生活用品 | batch:2051 | styles:8bit,16bit,mono,hi,iso
+2056 | contactcase | コンタクトレンズケース | 生活用品 | batch:2051 | styles:8bit,16bit,mono,hi,iso
+2057 | lashcurler | ビューラー | 生活用品 | batch:2051 | styles:8bit,16bit,mono,hi,iso
+2058 | mascara | マスカラ | 生活用品 | batch:2051 | styles:8bit,16bit,mono,hi,iso
+2059 | corkscrew | コルク抜き | 道具 | batch:2051 | styles:8bit,16bit,mono,hi,iso
+2060 | pipingbag | 絞り袋 | 道具 | batch:2051 | styles:8bit,16bit,mono,hi,iso
+2061 | icetray | 製氷皿 | 生活用品 | batch:2061 | styles:8bit,16bit,mono,hi,iso
+2062 | drinkingstraw | ストロー | 生活用品 | batch:2061 | styles:8bit,16bit,mono,hi,iso
+2063 | sakeflask | 徳利 | 生活用品 | batch:2061 | styles:8bit,16bit,mono,hi,iso
+2064 | asianpear | 和梨 | 食べ物 | batch:2061 | styles:8bit,16bit,mono,hi,iso
+2065 | peppercorns | 黒こしょう | 食べ物 | batch:2061 | styles:8bit,16bit,mono,hi,iso
+2066 | cinnamon | シナモンスティック | 食べ物 | batch:2061 | styles:8bit,16bit,mono,hi,iso
+2067 | basil | バジル | 食べ物 | batch:2061 | styles:8bit,16bit,mono,hi,iso
+2068 | maitake | マイタケ | 食べ物 | batch:2061 | styles:8bit,16bit,mono,hi,iso
+2069 | salad | グリーンサラダ | 食べ物 | batch:2061 | styles:8bit,16bit,mono,hi,iso
+2070 | lemonade | レモネード | 飲み物 | batch:2061 | styles:8bit,16bit,mono,hi,iso
+2071 | mahjongtile | 麻雀牌 | 遊び | batch:2071 | styles:8bit,16bit,mono,hi,iso
+2072 | chessboard | チェス盤 | 遊び | batch:2071 | styles:8bit,16bit,mono,hi,iso
+2073 | puzzlecube | 立体パズル | おもちゃ | batch:2071 | styles:8bit,16bit,mono,hi,iso
+2074 | bamboocopter | 竹とんぼ | おもちゃ | batch:2071 | styles:8bit,16bit,mono,hi,iso
+2075 | papercrane | 折り鶴 | おもちゃ | batch:2071 | styles:8bit,16bit,mono,hi,iso
+2076 | nestingdoll | マトリョーシカ | おもちゃ | batch:2071 | styles:8bit,16bit,mono,hi,iso
+2077 | ringtoss | 輪投げ | おもちゃ | batch:2071 | styles:8bit,16bit,mono,hi,iso
+2078 | tuba | チューバ | 楽器 | batch:2071 | styles:8bit,16bit,mono,hi,iso
+2079 | cello | チェロ | 楽器 | batch:2071 | styles:8bit,16bit,mono,hi,iso
+2080 | melodica | 鍵盤ハーモニカ | 楽器 | batch:2071 | styles:8bit,16bit,mono,hi,iso
+2081 | kalimba | カリンバ | 楽器 | batch:2081 | styles:8bit,16bit,mono,hi,iso
+2082 | conga | コンガ | 楽器 | batch:2081 | styles:8bit,16bit,mono,hi,iso
+2083 | bassclef | ヘ音記号 | 楽器 | batch:2081 | styles:8bit,16bit,mono,hi,iso
+2084 | shinai | 竹刀 | スポーツ | batch:2081 | styles:8bit,16bit,mono,hi,iso
+2085 | barbell | バーベル | スポーツ | batch:2081 | styles:8bit,16bit,mono,hi,iso
+2086 | exercisebike | フィットネスバイク | スポーツ | batch:2081 | styles:8bit,16bit,mono,hi,iso
+2087 | treadmill | ランニングマシン | スポーツ | batch:2081 | styles:8bit,16bit,mono,hi,iso
+2088 | poolcue | ビリヤードのキュー | スポーツ | batch:2081 | styles:8bit,16bit,mono,hi,iso
+2089 | balancebeam | 平均台 | スポーツ | batch:2081 | styles:8bit,16bit,mono,hi,iso
+2090 | lacrossestick | ラクロスのクロス | スポーツ | batch:2081 | styles:8bit,16bit,mono,hi,iso
+2091 | recycle | リサイクル | Web UI | batch:2091 | styles:8bit,16bit,mono,hi,iso
+2092 | infinity | 無限大 | Web UI | batch:2091 | styles:8bit,16bit,mono,hi,iso
+2093 | percent | パーセント | Web UI | batch:2091 | styles:8bit,16bit,mono,hi,iso
+2094 | dislike | 低評価 | Web UI | batch:2091 | styles:8bit,16bit,mono,hi,iso
+2095 | terminal | コマンド画面 | Web UI | batch:2091 | styles:8bit,16bit,mono,hi,iso
+2096 | playlist | 再生リスト | Web UI | batch:2091 | styles:8bit,16bit,mono,hi,iso
+2097 | bezier | ベジェ曲線 | Web UI | batch:2091 | styles:8bit,16bit,mono,hi,iso
+2098 | opacity | 不透明度 | Web UI | batch:2091 | styles:8bit,16bit,mono,hi,iso
+2099 | boldtext | 太字 | Web UI | batch:2091 | styles:8bit,16bit,mono,hi,iso
+2100 | yensign | 円記号 | Web UI | batch:2091 | styles:8bit,16bit,mono,hi,iso
+2101 | chainmail | 鎖かたびら | 装備 | batch:2101 | styles:8bit,16bit,mono,hi,iso
+2102 | morningstar | モーニングスター | 装備 | batch:2101 | styles:8bit,16bit,mono,hi,iso
+2103 | knuckleduster | メリケンサック | 装備 | batch:2101 | styles:8bit,16bit,mono,hi,iso
+2104 | huntingrifle | 猟銃 | 装備 | batch:2101 | styles:8bit,16bit,mono,hi,iso
+2105 | cartridge | 銃弾 | 素材 | batch:2101 | styles:8bit,16bit,mono,hi,iso
+2106 | chalice | 聖杯 | 道具 | batch:2101 | styles:8bit,16bit,mono,hi,iso
+2107 | emerald | エメラルド | 素材 | batch:2101 | styles:8bit,16bit,mono,hi,iso
+2108 | keyhole | 鍵穴 | 道具 | batch:2101 | styles:8bit,16bit,mono,hi,iso
+2109 | woodenstake | 木の杭 | 素材 | batch:2101 | styles:8bit,16bit,mono,hi,iso
+2110 | twentysideddie | 二十面ダイス | 遊び | batch:2101 | styles:8bit,16bit,mono,hi,iso
+2111 | templehall | 寺の本堂 | 建物 | batch:2111 | styles:8bit,16bit,mono,hi,iso
+2112 | restaurant | レストラン | 建物 | batch:2111 | styles:8bit,16bit,mono,hi,iso
+2113 | barberpole | 理髪店のサインポール | 街の設備 | batch:2111 | styles:8bit,16bit,mono,hi,iso
+2114 | clawmachine | クレーンゲーム機 | 遊び | batch:2111 | styles:8bit,16bit,mono,hi,iso
+2115 | capsulemachine | カプセルトイ販売機 | 遊び | batch:2111 | styles:8bit,16bit,mono,hi,iso
+2116 | noren | のれん | 生活用品 | batch:2111 | styles:8bit,16bit,mono,hi,iso
+2117 | paperlantern | ちょうちん | 生活用品 | batch:2111 | styles:8bit,16bit,mono,hi,iso
+2118 | tatami | 畳 | 家具 | batch:2111 | styles:8bit,16bit,mono,hi,iso
+2119 | hibachi | 火鉢 | 家具 | batch:2111 | styles:8bit,16bit,mono,hi,iso
+2120 | stonelantern | 石灯籠 | 街の設備 | batch:2111 | styles:8bit,16bit,mono,hi,iso
+2121 | schoolbag | ランドセル | 生活用品 | batch:2121 | styles:8bit,16bit,mono,hi,iso
+2122 | boarderaser | 黒板消し | 文房具 | batch:2121 | styles:8bit,16bit,mono,hi,iso
+2123 | inkstone | 硯 | 文房具 | batch:2121 | styles:8bit,16bit,mono,hi,iso
+2124 | calligraphybrush | 毛筆 | 文房具 | batch:2121 | styles:8bit,16bit,mono,hi,iso
+2125 | easel | イーゼル | 道具 | batch:2121 | styles:8bit,16bit,mono,hi,iso
+2126 | paletteknife | ペインティングナイフ | 道具 | batch:2121 | styles:8bit,16bit,mono,hi,iso
+2127 | sketchbook | スケッチブック | 文房具 | batch:2121 | styles:8bit,16bit,mono,hi,iso
+2128 | stampinkpad | スタンプ台 | 文房具 | batch:2121 | styles:8bit,16bit,mono,hi,iso
+2129 | filingbinder | リングファイル | 文房具 | batch:2121 | styles:8bit,16bit,mono,hi,iso
+2130 | postcard | はがき | 文房具 | batch:2121 | styles:8bit,16bit,mono,hi,iso
+2131 | waterdispenser | ウォーターサーバー | 家電 | batch:2131 | styles:8bit,16bit,mono,hi,iso
+2132 | condenserunit | エアコンの室外機 | 家電 | batch:2131 | styles:8bit,16bit,mono,hi,iso
+2133 | soupspoon | れんげ | 生活用品 | batch:2131 | styles:8bit,16bit,mono,hi,iso
+2134 | floursieve | 粉ふるい | 道具 | batch:2131 | styles:8bit,16bit,mono,hi,iso
+2135 | earthenpot | 土鍋 | 生活用品 | batch:2131 | styles:8bit,16bit,mono,hi,iso
+2136 | tableknife | テーブルナイフ | 生活用品 | batch:2131 | styles:8bit,16bit,mono,hi,iso
+2137 | embroideryhoop | 刺繍枠 | 道具 | batch:2131 | styles:8bit,16bit,mono,hi,iso
+2138 | threadsnips | 糸切りばさみ | 道具 | batch:2131 | styles:8bit,16bit,mono,hi,iso
+2139 | gluegun | グルーガン | 道具 | batch:2131 | styles:8bit,16bit,mono,hi,iso
+2140 | weldingmask | 溶接面 | 道具 | batch:2131 | styles:8bit,16bit,mono,hi,iso
+2141 | sailplane | グライダー | 乗り物 | batch:2141 | styles:8bit,16bit,mono,hi,iso
+2142 | paddlesteamer | 外輪船 | 乗り物 | batch:2141 | styles:8bit,16bit,mono,hi,iso
+2143 | bumpercar | バンパーカー | 乗り物 | batch:2141 | styles:8bit,16bit,mono,hi,iso
+2144 | palletjack | ハンドリフト | 乗り物 | batch:2141 | styles:8bit,16bit,mono,hi,iso
+2145 | planetaryrover | 惑星探査車 | 乗り物 | batch:2141 | styles:8bit,16bit,mono,hi,iso
+2146 | glassprism | 三角プリズム | 理科 | batch:2141 | styles:8bit,16bit,mono,hi,iso
+2147 | graduatedcylinder | メスシリンダー | 理科 | batch:2141 | styles:8bit,16bit,mono,hi,iso
+2148 | eyedropper | スポイト | 理科 | batch:2141 | styles:8bit,16bit,mono,hi,iso
+2149 | watermolecule | 水分子 | 理科 | batch:2141 | styles:8bit,16bit,mono,hi,iso
+2150 | resistor | 抵抗器 | 機器 | batch:2141 | styles:8bit,16bit,mono,hi,iso
+2151 | shisoleaf | シソ | 食べ物 | batch:2151 | styles:8bit,16bit,mono,hi,iso
+2152 | chives | ニラ | 食べ物 | batch:2151 | styles:8bit,16bit,mono,hi,iso
+2153 | radishsprouts | かいわれ大根 | 食べ物 | batch:2151 | styles:8bit,16bit,mono,hi,iso
+2154 | staranise | 八角 | 食べ物 | batch:2151 | styles:8bit,16bit,mono,hi,iso
+2155 | hazelnut | ヘーゼルナッツ | 食べ物 | batch:2151 | styles:8bit,16bit,mono,hi,iso
+2156 | guava | グアバ | 食べ物 | batch:2151 | styles:8bit,16bit,mono,hi,iso
+2157 | datefruit | デーツ | 食べ物 | batch:2151 | styles:8bit,16bit,mono,hi,iso
+2158 | ginkgonut | ぎんなん | 食べ物 | batch:2151 | styles:8bit,16bit,mono,hi,iso
+2159 | misopaste | みそ | 食べ物 | batch:2151 | styles:8bit,16bit,mono,hi,iso
+2160 | pickledradish | たくあん | 食べ物 | batch:2151 | styles:8bit,16bit,mono,hi,iso
+2161 | beefbowl | 牛丼 | 食べ物 | batch:2161 | styles:8bit,16bit,mono,hi,iso
+2162 | ochazuke | お茶漬け | 食べ物 | batch:2161 | styles:8bit,16bit,mono,hi,iso
+2163 | yakisoba | 焼きそば | 食べ物 | batch:2161 | styles:8bit,16bit,mono,hi,iso
+2164 | sashimi | 刺身 | 食べ物 | batch:2161 | styles:8bit,16bit,mono,hi,iso
+2165 | cornsoup | コーンポタージュ | 食べ物 | batch:2161 | styles:8bit,16bit,mono,hi,iso
+2166 | currypan | カレーパン | 食べ物 | batch:2161 | styles:8bit,16bit,mono,hi,iso
+2167 | scone | スコーン | 食べ物 | batch:2161 | styles:8bit,16bit,mono,hi,iso
+2168 | brownie | ブラウニー | 食べ物 | batch:2161 | styles:8bit,16bit,mono,hi,iso
+2169 | icecreamcup | カップアイス | 食べ物 | batch:2161 | styles:8bit,16bit,mono,hi,iso
+2170 | ohagi | おはぎ | 食べ物 | batch:2161 | styles:8bit,16bit,mono,hi,iso
+2171 | beluga | シロイルカ | 動物 | batch:2171 | styles:8bit,16bit,mono,hi,iso
+2172 | aardvark | ツチブタ | 動物 | batch:2171 | styles:8bit,16bit,mono,hi,iso
+2173 | palmcivet | ハクビシン | 動物 | batch:2171 | styles:8bit,16bit,mono,hi,iso
+2174 | magpie | カササギ | 動物 | batch:2171 | styles:8bit,16bit,mono,hi,iso
+2175 | canary | カナリア | 動物 | batch:2171 | styles:8bit,16bit,mono,hi,iso
+2176 | arowana | アロワナ | 動物 | batch:2171 | styles:8bit,16bit,mono,hi,iso
+2177 | bettafish | ベタ | 動物 | batch:2171 | styles:8bit,16bit,mono,hi,iso
+2178 | nudibranch | ウミウシ | 動物 | batch:2171 | styles:8bit,16bit,mono,hi,iso
+2179 | seacucumber | ナマコ | 動物 | batch:2171 | styles:8bit,16bit,mono,hi,iso
+2180 | waterbug | タガメ | 動物 | batch:2171 | styles:8bit,16bit,mono,hi,iso
+2181 | lotusleaf | ハスの葉 | 自然 | batch:2181 | styles:8bit,16bit,mono,hi,iso
+2182 | eucalyptus | ユーカリ | 自然 | batch:2181 | styles:8bit,16bit,mono,hi,iso
+2183 | chameleonplant | ドクダミ | 自然 | batch:2181 | styles:8bit,16bit,mono,hi,iso
+2184 | foxtailgrass | エノコログサ | 自然 | batch:2181 | styles:8bit,16bit,mono,hi,iso
+2185 | mapleseed | カエデの種 | 自然 | batch:2181 | styles:8bit,16bit,mono,hi,iso
+2186 | stunstatus | 気絶状態 | ゲームUI | batch:2181 | styles:8bit,16bit,mono,hi,iso
+2187 | silencestatus | 沈黙状態 | ゲームUI | batch:2181 | styles:8bit,16bit,mono,hi,iso
+2188 | confusionstatus | 混乱状態 | ゲームUI | batch:2181 | styles:8bit,16bit,mono,hi,iso
+2189 | flee | 逃走 | ゲームUI | batch:2181 | styles:8bit,16bit,mono,hi,iso
+2190 | extralife | 残機追加 | ゲームUI | batch:2181 | styles:8bit,16bit,mono,hi,iso
+2191 | frameskip | コマ送り | Web UI | batch:2191 | styles:8bit,16bit,mono,hi,iso
+2192 | slowmotion | スロー再生 | Web UI | batch:2191 | styles:8bit,16bit,mono,hi,iso
+2193 | audiowave | 音声波形 | Web UI | batch:2191 | styles:8bit,16bit,mono,hi,iso
+2194 | switchcamera | カメラ切り替え | Web UI | batch:2191 | styles:8bit,16bit,mono,hi,iso
+2195 | mirrorhorizontal | 左右反転 | Web UI | batch:2191 | styles:8bit,16bit,mono,hi,iso
+2196 | distribute | 均等に配置 | Web UI | batch:2191 | styles:8bit,16bit,mono,hi,iso
+2197 | bringfront | 最前面に移動 | Web UI | batch:2191 | styles:8bit,16bit,mono,hi,iso
+2198 | handpan | 手のひらツール | Web UI | batch:2191 | styles:8bit,16bit,mono,hi,iso
+2199 | cornerradius | 角の丸み | Web UI | batch:2191 | styles:8bit,16bit,mono,hi,iso
+2200 | passwordkeypad | 暗証番号入力 | Web UI | batch:2191 | styles:8bit,16bit,mono,hi,iso
+2201 | thunderstrike | 雷撃 | 効果 | batch:2201 | styles:8bit,16bit,mono,hi,iso
+2202 | icepillar | 氷柱の出現 | 効果 | batch:2201 | styles:8bit,16bit,mono,hi,iso
+2203 | poisonmist | 毒霧 | 効果 | batch:2201 | styles:8bit,16bit,mono,hi,iso
+2204 | holylight | 聖光 | 効果 | batch:2201 | styles:8bit,16bit,mono,hi,iso
+2205 | darkvortex | 闇の渦 | 効果 | batch:2201 | styles:8bit,16bit,mono,hi,iso
+2206 | magiccircle | 魔法陣 | 効果 | batch:2201 | styles:8bit,16bit,mono,hi,iso
+2207 | multislash | 連続斬撃 | 効果 | batch:2201 | styles:8bit,16bit,mono,hi,iso
+2208 | blastwave | 爆発衝撃 | 効果 | batch:2201 | styles:8bit,16bit,mono,hi,iso
+2209 | healaura | 回復オーラ | 効果 | batch:2201 | styles:8bit,16bit,mono,hi,iso
+2210 | levelupglow | レベルアップ光 | 効果 | batch:2201 | styles:8bit,16bit,mono,hi,iso
+2211 | warpbeam | ワープ光 | 効果 | batch:2211 | styles:8bit,16bit,mono,hi,iso
+2212 | focuslines | 集中線 | 効果 | batch:2211 | styles:8bit,16bit,mono,hi,iso
+2213 | hitspark | ヒットスパーク | 効果 | batch:2211 | styles:8bit,16bit,mono,hi,iso
+2214 | shieldshatter | シールド破砕 | 効果 | batch:2211 | styles:8bit,16bit,mono,hi,iso
+2215 | flamepillar | 炎の柱 | 効果 | batch:2211 | styles:8bit,16bit,mono,hi,iso
+2216 | windvortex | 風の竜巻 | 効果 | batch:2211 | styles:8bit,16bit,mono,hi,iso
+2217 | meteorcrater | 隕石落下跡 | 効果 | batch:2211 | styles:8bit,16bit,mono,hi,iso
+2218 | waterpillar | 水柱 | 効果 | batch:2211 | styles:8bit,16bit,mono,hi,iso
+2219 | petalswirl | 花吹雪 | 効果 | batch:2211 | styles:8bit,16bit,mono,hi,iso
+2220 | lightningchain | 電撃鎖 | 効果 | batch:2211 | styles:8bit,16bit,mono,hi,iso
+2221 | crossslash | 十字斬撃 | 効果 | batch:2221 | styles:8bit,16bit,mono,hi,iso
+2222 | crescentwave | 三日月斬波 | 効果 | batch:2221 | styles:8bit,16bit,mono,hi,iso
+2223 | piercethrust | 貫通突き | 効果 | batch:2221 | styles:8bit,16bit,mono,hi,iso
+2224 | shockring | 地面衝撃波 | 効果 | batch:2221 | styles:8bit,16bit,mono,hi,iso
+2225 | groundcrack | 地割れ衝撃 | 効果 | batch:2221 | styles:8bit,16bit,mono,hi,iso
+2226 | iceshatter | 氷結粉砕 | 効果 | batch:2221 | styles:8bit,16bit,mono,hi,iso
+2227 | blizzardswirl | 吹雪の渦 | 効果 | batch:2221 | styles:8bit,16bit,mono,hi,iso
+2228 | firenova | 火炎放射輪 | 効果 | batch:2221 | styles:8bit,16bit,mono,hi,iso
+2229 | emberburst | 火の粉の飛散 | 効果 | batch:2221 | styles:8bit,16bit,mono,hi,iso
+2230 | magmasplash | 溶岩噴出 | 効果 | batch:2221 | styles:8bit,16bit,mono,hi,iso
+2231 | waterblade | 水流斬波 | 効果 | batch:2231 | styles:8bit,16bit,mono,hi,iso
+2232 | bubbleburst | 泡の破裂 | 効果 | batch:2231 | styles:8bit,16bit,mono,hi,iso
+2233 | tsunamisurge | 大波のうねり | 効果 | batch:2231 | styles:8bit,16bit,mono,hi,iso
+2234 | windblades | かまいたち | 効果 | batch:2231 | styles:8bit,16bit,mono,hi,iso
+2235 | featherflurry | 羽根吹雪 | 効果 | batch:2231 | styles:8bit,16bit,mono,hi,iso
+2236 | leafstorm | 木の葉の嵐 | 効果 | batch:2231 | styles:8bit,16bit,mono,hi,iso
+2237 | rockeruption | 岩石隆起 | 効果 | batch:2231 | styles:8bit,16bit,mono,hi,iso
+2238 | sandstorm | 砂嵐の渦 | 効果 | batch:2231 | styles:8bit,16bit,mono,hi,iso
+2239 | thornbind | 茨の拘束 | 効果 | batch:2231 | styles:8bit,16bit,mono,hi,iso
+2240 | sunbeam | 閃光照射 | 効果 | batch:2231 | styles:8bit,16bit,mono,hi,iso
+2241 | starfall | 星屑の雨 | 効果 | batch:2241 | styles:8bit,16bit,mono,hi,iso
+2242 | moonblade | 月光の刃 | 効果 | batch:2241 | styles:8bit,16bit,mono,hi,iso
+2243 | shadowclaw | 闇の爪痕 | 効果 | batch:2241 | styles:8bit,16bit,mono,hi,iso
+2244 | curseseal | 呪印の輪 | 効果 | batch:2241 | styles:8bit,16bit,mono,hi,iso
+2245 | soulwisp | 魂の浮遊火 | 効果 | batch:2241 | styles:8bit,16bit,mono,hi,iso
+2246 | bloodsplash | 紅の飛沫 | 効果 | batch:2241 | styles:8bit,16bit,mono,hi,iso
+2247 | sonicwave | 音波の輪 | 効果 | batch:2241 | styles:8bit,16bit,mono,hi,iso
+2248 | gravityring | 重力波紋 | 効果 | batch:2241 | styles:8bit,16bit,mono,hi,iso
+2249 | timewarp | 時間停止波 | 効果 | batch:2241 | styles:8bit,16bit,mono,hi,iso
+2250 | beamcharge | 光線収束 | 効果 | batch:2241 | styles:8bit,16bit,mono,hi,iso
+2251 | auraflare | 闘気オーラ | 効果 | batch:2251 | styles:8bit,16bit,mono,hi,iso
+2252 | manacharge | 魔力充填 | 効果 | batch:2251 | styles:8bit,16bit,mono,hi,iso
+2253 | buffup | 強化の光輪 | 効果 | batch:2251 | styles:8bit,16bit,mono,hi,iso
+2254 | debuffdown | 弱体の暗雲 | 効果 | batch:2251 | styles:8bit,16bit,mono,hi,iso
+2255 | reviveglow | 蘇生の光 | 効果 | batch:2251 | styles:8bit,16bit,mono,hi,iso
+2256 | smokebomb | 煙幕の爆発 | 効果 | batch:2251 | styles:8bit,16bit,mono,hi,iso
+2257 | guardspark | 防御の火花 | 効果 | batch:2251 | styles:8bit,16bit,mono,hi,iso
+2258 | parryflash | パリィ閃光 | 効果 | batch:2251 | styles:8bit,16bit,mono,hi,iso
+2259 | critflash | 会心の閃光 | 効果 | batch:2251 | styles:8bit,16bit,mono,hi,iso
+2260 | vanishpoof | 消失の煙輪 | 効果 | batch:2251 | styles:8bit,16bit,mono,hi,iso
+2261 | elemfire | 火属性マーク | ゲームUI | batch:2261 | styles:8bit,16bit,mono,hi,iso
+2262 | elemwater | 水属性マーク | ゲームUI | batch:2261 | styles:8bit,16bit,mono,hi,iso
+2263 | elemice | 氷属性マーク | ゲームUI | batch:2261 | styles:8bit,16bit,mono,hi,iso
+2264 | elemthunder | 雷属性マーク | ゲームUI | batch:2261 | styles:8bit,16bit,mono,hi,iso
+2265 | elemwind | 風属性マーク | ゲームUI | batch:2261 | styles:8bit,16bit,mono,hi,iso
+2266 | elemearth | 土属性マーク | ゲームUI | batch:2261 | styles:8bit,16bit,mono,hi,iso
+2267 | elemlight | 光属性マーク | ゲームUI | batch:2261 | styles:8bit,16bit,mono,hi,iso
+2268 | elemdark | 闇属性マーク | ゲームUI | batch:2261 | styles:8bit,16bit,mono,hi,iso
+2269 | atkup | 攻撃力上昇 | ゲームUI | batch:2261 | styles:8bit,16bit,mono,hi,iso
+2270 | defup | 防御力上昇 | ゲームUI | batch:2261 | styles:8bit,16bit,mono,hi,iso
+2271 | spdup | 速度上昇 | ゲームUI | batch:2271 | styles:8bit,16bit,mono,hi,iso
+2272 | atkdown | 攻撃力低下 | ゲームUI | batch:2271 | styles:8bit,16bit,mono,hi,iso
+2273 | defdown | 防御力低下 | ゲームUI | batch:2271 | styles:8bit,16bit,mono,hi,iso
+2274 | burnstatus | 燃焼状態 | ゲームUI | batch:2271 | styles:8bit,16bit,mono,hi,iso
+2275 | freezestatus | 凍結状態 | ゲームUI | batch:2271 | styles:8bit,16bit,mono,hi,iso
+2276 | bleedstatus | 出血状態 | ゲームUI | batch:2271 | styles:8bit,16bit,mono,hi,iso
+2277 | cursestatus | 呪い状態 | ゲームUI | batch:2271 | styles:8bit,16bit,mono,hi,iso
+2278 | toxicstatus | 猛毒状態 | ゲームUI | batch:2271 | styles:8bit,16bit,mono,hi,iso
+2279 | invincible | 無敵状態 | ゲームUI | batch:2271 | styles:8bit,16bit,mono,hi,iso
+2280 | invisiblestatus | 透明化状態 | ゲームUI | batch:2271 | styles:8bit,16bit,mono,hi,iso
+2281 | paralysisstatus | 麻痺状態 | ゲームUI | batch:2281 | styles:8bit,16bit,mono,hi,iso
+2282 | regenstatus | 継続回復 | ゲームUI | batch:2281 | styles:8bit,16bit,mono,hi,iso
+2283 | criticon | クリティカル印 | ゲームUI | batch:2281 | styles:8bit,16bit,mono,hi,iso
+2284 | comboicon | コンボ連鎖印 | ゲームUI | batch:2281 | styles:8bit,16bit,mono,hi,iso
+2285 | gachasummon | ガチャ召喚 | ゲームUI | batch:2281 | styles:8bit,16bit,mono,hi,iso
+2286 | achievementcup | 実績トロフィー | ゲームUI | batch:2281 | styles:8bit,16bit,mono,hi,iso
+2287 | skilltree | スキルツリー | ゲームUI | batch:2281 | styles:8bit,16bit,mono,hi,iso
+2288 | upgradehammer | 強化ハンマー | ゲームUI | batch:2281 | styles:8bit,16bit,mono,hi,iso
+2289 | reroll | 引き直しボタン | ゲームUI | batch:2281 | styles:8bit,16bit,mono,hi,iso
+2290 | battletimer | 制限タイマー | ゲームUI | batch:2281 | styles:8bit,16bit,mono,hi,iso
+2291 | bossmark | ボスマーク | ゲームUI | batch:2291 | styles:8bit,16bit,mono,hi,iso
+2292 | minimapplayer | ミニマップ現在地 | ゲームUI | batch:2291 | styles:8bit,16bit,mono,hi,iso
+2293 | minimapchest | ミニマップ宝箱印 | ゲームUI | batch:2291 | styles:8bit,16bit,mono,hi,iso
+2294 | minimapquest | クエスト目標印 | ゲームUI | batch:2291 | styles:8bit,16bit,mono,hi,iso
+2295 | minimapshop | ミニマップ商店印 | ゲームUI | batch:2291 | styles:8bit,16bit,mono,hi,iso
+2296 | minimapboss | ミニマップ強敵印 | ゲームUI | batch:2291 | styles:8bit,16bit,mono,hi,iso
+2297 | deckcards | 手札デッキ | ゲームUI | batch:2291 | styles:8bit,16bit,mono,hi,iso
+2298 | equipslot | 装備スロット | ゲームUI | batch:2291 | styles:8bit,16bit,mono,hi,iso
+2299 | levelupbadge | レベルアップ印 | ゲームUI | batch:2291 | styles:8bit,16bit,mono,hi,iso
+2300 | questcomplete | クエスト達成印 | ゲームUI | batch:2291 | styles:8bit,16bit,mono,hi,iso
+2301 | aisparkle | AIスパークル | Web UI | batch:2301 | styles:8bit,16bit,mono,hi,iso
+2302 | aiagent | AIエージェント | Web UI | batch:2301 | styles:8bit,16bit,mono,hi,iso
+2303 | chatbot | チャットボット | Web UI | batch:2301 | styles:8bit,16bit,mono,hi,iso
+2304 | promptbox | プロンプト入力 | Web UI | batch:2301 | styles:8bit,16bit,mono,hi,iso
+2305 | workflowbranch | ワークフロー分岐 | Web UI | batch:2301 | styles:8bit,16bit,mono,hi,iso
+2306 | workflowloop | 自動ループ処理 | Web UI | batch:2301 | styles:8bit,16bit,mono,hi,iso
+2307 | apiconnect | API接続 | Web UI | batch:2301 | styles:8bit,16bit,mono,hi,iso
+2308 | pluginmodule | プラグイン拡張 | Web UI | batch:2301 | styles:8bit,16bit,mono,hi,iso
+2309 | toolbridge | ツール連携 | Web UI | batch:2301 | styles:8bit,16bit,mono,hi,iso
+2310 | eventhook | イベント通知連携 | Web UI | batch:2301 | styles:8bit,16bit,mono,hi,iso
+2311 | promptmagic | AI自動生成 | Web UI | batch:2311 | styles:8bit,16bit,mono,hi,iso
+2312 | aibrain | 学習モデル | Web UI | batch:2311 | styles:8bit,16bit,mono,hi,iso
+2313 | voiceprompt | 音声入力指示 | Web UI | batch:2311 | styles:8bit,16bit,mono,hi,iso
+2314 | contextmemory | 記憶コンテキスト | Web UI | batch:2311 | styles:8bit,16bit,mono,hi,iso
+2315 | tokenmeter | 使用量メーター | Web UI | batch:2311 | styles:8bit,16bit,mono,hi,iso
+2316 | branchfork | ブランチ分岐 | Web UI | batch:2311 | styles:8bit,16bit,mono,hi,iso
+2317 | branchmerge | ブランチ合流 | Web UI | batch:2311 | styles:8bit,16bit,mono,hi,iso
+2318 | mergerequest | 変更統合リクエスト | Web UI | batch:2311 | styles:8bit,16bit,mono,hi,iso
+2319 | commitnode | 変更コミット | Web UI | batch:2311 | styles:8bit,16bit,mono,hi,iso
+2320 | codediff | コード差分 | Web UI | batch:2311 | styles:8bit,16bit,mono,hi,iso
+2321 | terminalrun | コマンド実行 | Web UI | batch:2321 | styles:8bit,16bit,mono,hi,iso
+2322 | containerbox | コンテナ箱 | Web UI | batch:2321 | styles:8bit,16bit,mono,hi,iso
+2323 | deployrocket | 本番デプロイ | Web UI | batch:2321 | styles:8bit,16bit,mono,hi,iso
+2324 | dbsync | データベース同期 | Web UI | batch:2321 | styles:8bit,16bit,mono,hi,iso
+2325 | cachebolt | キャッシュ高速化 | Web UI | batch:2321 | styles:8bit,16bit,mono,hi,iso
+2326 | buildpipeline | ビルド工程 | Web UI | batch:2321 | styles:8bit,16bit,mono,hi,iso
+2327 | logstream | ログ出力 | Web UI | batch:2321 | styles:8bit,16bit,mono,hi,iso
+2328 | healthcheck | 稼働ヘルスチェック | Web UI | batch:2321 | styles:8bit,16bit,mono,hi,iso
+2329 | loadbalancer | 負荷分散 | Web UI | batch:2321 | styles:8bit,16bit,mono,hi,iso
+2330 | envconfig | 環境変数設定 | Web UI | batch:2321 | styles:8bit,16bit,mono,hi,iso
+2331 | rollback | バージョン戻し | Web UI | batch:2331 | styles:8bit,16bit,mono,hi,iso
+2332 | sandboxenv | 検証サンドボックス | Web UI | batch:2331 | styles:8bit,16bit,mono,hi,iso
+2333 | apitest | 疎通テスト | Web UI | batch:2331 | styles:8bit,16bit,mono,hi,iso
+2334 | schematable | データ構造図 | Web UI | batch:2331 | styles:8bit,16bit,mono,hi,iso
+2335 | ratethrottle | 通信制限 | Web UI | batch:2331 | styles:8bit,16bit,mono,hi,iso
+2336 | apikey | 認証キー | Web UI | batch:2331 | styles:8bit,16bit,mono,hi,iso
+2337 | twofactorauth | 二段階認証 | Web UI | batch:2331 | styles:8bit,16bit,mono,hi,iso
+2338 | ssopass | 統合ログイン | Web UI | batch:2331 | styles:8bit,16bit,mono,hi,iso
+2339 | encryptionlock | 通信暗号化 | Web UI | batch:2331 | styles:8bit,16bit,mono,hi,iso
+2340 | permissionrole | 権限管理 | Web UI | batch:2331 | styles:8bit,16bit,mono,hi,iso
+2341 | subscription | 定期課金 | Web UI | batch:2341 | styles:8bit,16bit,mono,hi,iso
+2342 | invoicebill | 請求書発行 | Web UI | batch:2341 | styles:8bit,16bit,mono,hi,iso
+2343 | planupgrade | プラン上位変更 | Web UI | batch:2341 | styles:8bit,16bit,mono,hi,iso
+2344 | freetrial | 無料お試し | Web UI | batch:2341 | styles:8bit,16bit,mono,hi,iso
+2345 | teamworkspace | チーム空間 | Web UI | batch:2341 | styles:8bit,16bit,mono,hi,iso
+2346 | auditlog | 操作履歴確認 | Web UI | batch:2341 | styles:8bit,16bit,mono,hi,iso
+2347 | shieldalert | 不正検知警告 | Web UI | batch:2341 | styles:8bit,16bit,mono,hi,iso
+2348 | kpigrowth | KPI上昇グラフ | Web UI | batch:2341 | styles:8bit,16bit,mono,hi,iso
+2349 | donutchart | ドーナツグラフ | Web UI | batch:2341 | styles:8bit,16bit,mono,hi,iso
+2350 | funnelchart | ファネル分析 | Web UI | batch:2341 | styles:8bit,16bit,mono,hi,iso
+2351 | abtesting | AB比較テスト | Web UI | batch:2351 | styles:8bit,16bit,mono,hi,iso
+2352 | kanbanboard | カンバンボード | Web UI | batch:2351 | styles:8bit,16bit,mono,hi,iso
+2353 | timelineview | タイムライン表示 | Web UI | batch:2351 | styles:8bit,16bit,mono,hi,iso
+2354 | ganttbars | スケジュール帯 | Web UI | batch:2351 | styles:8bit,16bit,mono,hi,iso
+2355 | heatmapgrid | ヒートマップ | Web UI | batch:2351 | styles:8bit,16bit,mono,hi,iso
+2356 | areachart | 推移エリアグラフ | Web UI | batch:2351 | styles:8bit,16bit,mono,hi,iso
+2357 | scatterchart | 散布図グラフ | Web UI | batch:2351 | styles:8bit,16bit,mono,hi,iso
+2358 | roadmapflag | ロードマップ | Web UI | batch:2351 | styles:8bit,16bit,mono,hi,iso
+2359 | sprintcycle | スプリント反復 | Web UI | batch:2351 | styles:8bit,16bit,mono,hi,iso
+2360 | milestonegem | マイルストーン | Web UI | batch:2351 | styles:8bit,16bit,mono,hi,iso
+2361 | themetoggle | 明暗テーマ切替 | Web UI | batch:2361 | styles:8bit,16bit,mono,hi,iso
+2362 | toastnotice | トースト通知 | Web UI | batch:2361 | styles:8bit,16bit,mono,hi,iso
+2363 | spinnerdots | ドット読み込み | Web UI | batch:2361 | styles:8bit,16bit,mono,hi,iso
+2364 | spinnerorbit | 軌道スピナー | Web UI | batch:2361 | styles:8bit,16bit,mono,hi,iso
+2365 | spinnerbars | バー読み込み | Web UI | batch:2361 | styles:8bit,16bit,mono,hi,iso
+2366 | spinnerpulse | パルス待機 | Web UI | batch:2361 | styles:8bit,16bit,mono,hi,iso
+2367 | skeletonui | 骨格プレビュー | Web UI | batch:2361 | styles:8bit,16bit,mono,hi,iso
+2368 | commandpalette | コマンド検索窓 | Web UI | batch:2361 | styles:8bit,16bit,mono,hi,iso
+2369 | breadcrumb | パンくず階層 | Web UI | batch:2361 | styles:8bit,16bit,mono,hi,iso
+2370 | tabgroup | タブ見出し群 | Web UI | batch:2361 | styles:8bit,16bit,mono,hi,iso
+2371 | modalpopup | ポップアップ窓 | Web UI | batch:2371 | styles:8bit,16bit,mono,hi,iso
+2372 | tooltipbubble | 補足ツールチップ | Web UI | batch:2371 | styles:8bit,16bit,mono,hi,iso
+2373 | chipbadge | タグチップ | Web UI | batch:2371 | styles:8bit,16bit,mono,hi,iso
+2374 | stepperbar | ステップ進行 | Web UI | batch:2371 | styles:8bit,16bit,mono,hi,iso
+2375 | dragcard | カード移動 | Web UI | batch:2371 | styles:8bit,16bit,mono,hi,iso
+2376 | minipc | ミニPC | 機器 | batch:2371 | styles:8bit,16bit,mono,hi,iso
+2377 | dualmonitor | デュアルモニター | 機器 | batch:2371 | styles:8bit,16bit,mono,hi,iso
+2378 | mechkeyboard | メカニカルキーボード | 機器 | batch:2371 | styles:8bit,16bit,mono,hi,iso
+2379 | trackball | トラックボール | 機器 | batch:2371 | styles:8bit,16bit,mono,hi,iso
+2380 | macropad | ショートカットパッド | 機器 | batch:2371 | styles:8bit,16bit,mono,hi,iso
+2381 | serverrack | サーバーラック | 機器 | batch:2381 | styles:8bit,16bit,mono,hi,iso
+2382 | nasbox | NAS装置 | 機器 | batch:2381 | styles:8bit,16bit,mono,hi,iso
+2383 | ultrawidemonitor | ウルトラワイドモニター | 機器 | batch:2381 | styles:8bit,16bit,mono,hi,iso
+2384 | usbhub | USBドッキングハブ | 機器 | batch:2381 | styles:8bit,16bit,mono,hi,iso
+2385 | audiomixer | オーディオインターフェース | 機器 | batch:2381 | styles:8bit,16bit,mono,hi,iso
+2386 | condensermic | 卓上コンデンサーマイク | 機器 | batch:2381 | styles:8bit,16bit,mono,hi,iso
+2387 | ringlight | 卓上リングライト | 機器 | batch:2381 | styles:8bit,16bit,mono,hi,iso
+2388 | ssddrive | 外付けSSD | 機器 | batch:2381 | styles:8bit,16bit,mono,hi,iso
+2389 | devboard | シングルボード計算機 | 機器 | batch:2381 | styles:8bit,16bit,mono,hi,iso
+2390 | ergomouse | 縦型エルゴマウス | 機器 | batch:2381 | styles:8bit,16bit,mono,hi,iso
+2391 | dotpattern | ドットパターンパネル | 背景 | batch:2391 | styles:8bit,16bit,mono,hi,iso
+2392 | gridspace | グリッド空間パネル | 背景 | batch:2391 | styles:8bit,16bit,mono,hi,iso
+2393 | cybercircuit | サイバー回路パネル | 背景 | batch:2391 | styles:8bit,16bit,mono,hi,iso
+2394 | starrypanel | 星空パネル | 背景 | batch:2391 | styles:8bit,16bit,mono,hi,iso
+2395 | hexmesh | 六角格子パネル | 背景 | batch:2391 | styles:8bit,16bit,mono,hi,iso
+2396 | datarain | データ光流パネル | 背景 | batch:2391 | styles:8bit,16bit,mono,hi,iso
+2397 | neonhorizon | ネオン地平線パネル | 背景 | batch:2391 | styles:8bit,16bit,mono,hi,iso
+2398 | radargrid | レーダー網パネル | 背景 | batch:2391 | styles:8bit,16bit,mono,hi,iso
+2399 | pixelclouds | 青空雲パネル | 背景 | batch:2391 | styles:8bit,16bit,mono,hi,iso
+2400 | prismwave | 光波グラデパネル | 背景 | batch:2391 | styles:8bit,16bit,mono,hi,iso
+2401 | minotaur | ミノタウロス | 魔物 | batch:2401 | styles:8bit,16bit,mono,hi,iso
+2402 | centaur | ケンタウロス | 魔物 | batch:2401 | styles:8bit,16bit,mono,hi,iso
+2403 | griffin | グリフォン | 魔物 | batch:2401 | styles:8bit,16bit,mono,hi,iso
+2404 | pegasus | ペガサス | 魔物 | batch:2401 | styles:8bit,16bit,mono,hi,iso
+2405 | cerberus | ケルベロス | 魔物 | batch:2401 | styles:8bit,16bit,mono,hi,iso
+2406 | hydra | ヒュドラ | 魔物 | batch:2401 | styles:8bit,16bit,mono,hi,iso
+2407 | medusa | メデューサ | 魔物 | batch:2401 | styles:8bit,16bit,mono,hi,iso
+2408 | vampire | ヴァンパイア | 魔物 | batch:2401 | styles:8bit,16bit,mono,hi,iso
+2409 | lich | リッチ | 魔物 | batch:2401 | styles:8bit,16bit,mono,hi,iso
+2410 | deathknight | デスナイト | 魔物 | batch:2401 | styles:8bit,16bit,mono,hi,iso
+2411 | dullahan | デュラハン | 魔物 | batch:2411 | styles:8bit,16bit,mono,hi,iso
+2412 | harpy | ハーピー | 魔物 | batch:2411 | styles:8bit,16bit,mono,hi,iso
+2413 | cyclops | サイクロプス | 魔物 | batch:2411 | styles:8bit,16bit,mono,hi,iso
+2414 | troll | トロール | 魔物 | batch:2411 | styles:8bit,16bit,mono,hi,iso
+2415 | imp | インプ | 魔物 | batch:2411 | styles:8bit,16bit,mono,hi,iso
+2416 | kobold | コボルト | 魔物 | batch:2411 | styles:8bit,16bit,mono,hi,iso
+2417 | lizardman | リザードマン | 魔物 | batch:2411 | styles:8bit,16bit,mono,hi,iso
+2418 | ogre | オーガ | 魔物 | batch:2411 | styles:8bit,16bit,mono,hi,iso
+2419 | darkelf | ダークエルフ | 魔物 | batch:2411 | styles:8bit,16bit,mono,hi,iso
+2420 | chimera | キメラ | 魔物 | batch:2411 | styles:8bit,16bit,mono,hi,iso
+2421 | manticore | マンティコア | 魔物 | batch:2421 | styles:8bit,16bit,mono,hi,iso
+2422 | sphinx | スフィンクス | 魔物 | batch:2421 | styles:8bit,16bit,mono,hi,iso
+2423 | cockatrice | コカトリス | 魔物 | batch:2421 | styles:8bit,16bit,mono,hi,iso
+2424 | behemoth | ベヒーモス | 魔物 | batch:2421 | styles:8bit,16bit,mono,hi,iso
+2425 | leviathan | リヴァイアサン | 魔物 | batch:2421 | styles:8bit,16bit,mono,hi,iso
+2426 | fenrir | フェンリル | 魔物 | batch:2421 | styles:8bit,16bit,mono,hi,iso
+2427 | fireslime | 炎スライム | 魔物 | batch:2421 | styles:8bit,16bit,mono,hi,iso
+2428 | iceslime | 氷スライム | 魔物 | batch:2421 | styles:8bit,16bit,mono,hi,iso
+2429 | poisonslime | 毒スライム | 魔物 | batch:2421 | styles:8bit,16bit,mono,hi,iso
+2430 | silverslime | 銀スライム | 魔物 | batch:2421 | styles:8bit,16bit,mono,hi,iso
+2431 | goldslime | 黄金スライム | 魔物 | batch:2431 | styles:8bit,16bit,mono,hi,iso
+2432 | mimicbox | ミミック | 魔物 | batch:2431 | styles:8bit,16bit,mono,hi,iso
+2433 | gazer | 浮遊魔眼 | 魔物 | batch:2431 | styles:8bit,16bit,mono,hi,iso
+2434 | wraith | レイス | 魔物 | batch:2431 | styles:8bit,16bit,mono,hi,iso
+2435 | banshee | バンシー | 魔物 | batch:2431 | styles:8bit,16bit,mono,hi,iso
+2436 | ghoul | グール | 魔物 | batch:2431 | styles:8bit,16bit,mono,hi,iso
+2437 | skeletonarcher | 骸骨弓兵 | 魔物 | batch:2431 | styles:8bit,16bit,mono,hi,iso
+2438 | skeletonknight | 骸骨騎士 | 魔物 | batch:2431 | styles:8bit,16bit,mono,hi,iso
+2439 | goblinsentry | ゴブリン斥候 | 魔物 | batch:2431 | styles:8bit,16bit,mono,hi,iso
+2440 | goblinshaman | ゴブリン呪術師 | 魔物 | batch:2431 | styles:8bit,16bit,mono,hi,iso
+2441 | orcwarrior | オーク戦士 | 魔物 | batch:2441 | styles:8bit,16bit,mono,hi,iso
+2442 | darkmage | 闇魔導士 | 魔物 | batch:2441 | styles:8bit,16bit,mono,hi,iso
+2443 | hellhound | ヘルハウンド | 魔物 | batch:2441 | styles:8bit,16bit,mono,hi,iso
+2444 | bonedragon | ボーンドラゴン | 魔物 | batch:2441 | styles:8bit,16bit,mono,hi,iso
+2445 | irongolem | 鉄のゴーレム | 魔物 | batch:2441 | styles:8bit,16bit,mono,hi,iso
+2446 | crystalgolem | 水晶ゴーレム | 魔物 | batch:2441 | styles:8bit,16bit,mono,hi,iso
+2447 | livingarmor | 動く鎧 | 魔物 | batch:2441 | styles:8bit,16bit,mono,hi,iso
+2448 | shadowstalker | 影の魔物 | 魔物 | batch:2441 | styles:8bit,16bit,mono,hi,iso
+2449 | giantspider | 大クモ | 魔物 | batch:2441 | styles:8bit,16bit,mono,hi,iso
+2450 | carnivorousplant | 人食い花 | 魔物 | batch:2441 | styles:8bit,16bit,mono,hi,iso
+2451 | succubus | サキュバス | 魔物 | batch:2451 | styles:8bit,16bit,mono,hi,iso
+2452 | mechdrone | メカドローン | 魔物 | batch:2451 | styles:8bit,16bit,mono,hi,iso
+2453 | autoturret | 砲台タレット | 魔物 | batch:2451 | styles:8bit,16bit,mono,hi,iso
+2454 | cyberhound | サイバー番犬 | 魔物 | batch:2451 | styles:8bit,16bit,mono,hi,iso
+2455 | combatmech | 戦闘メカ | 魔物 | batch:2451 | styles:8bit,16bit,mono,hi,iso
+2456 | securitybot | 警備ロボット | 魔物 | batch:2451 | styles:8bit,16bit,mono,hi,iso
+2457 | spacejelly | 宇宙クラゲ | 魔物 | batch:2451 | styles:8bit,16bit,mono,hi,iso
+2458 | voidparasite | 宇宙寄生体 | 魔物 | batch:2451 | styles:8bit,16bit,mono,hi,iso
+2459 | plasmawisp | プラズマ球体 | 魔物 | batch:2451 | styles:8bit,16bit,mono,hi,iso
+2460 | mutantblob | 変異アメーバ | 魔物 | batch:2451 | styles:8bit,16bit,mono,hi,iso
+2461 | demonlord | 魔王 | 魔物 | batch:2461 | styles:8bit,16bit,mono,hi,iso
+2462 | archdemon | 大悪魔 | 魔物 | batch:2461 | styles:8bit,16bit,mono,hi,iso
+2463 | elderdragon | 古竜 | 魔物 | batch:2461 | styles:8bit,16bit,mono,hi,iso
+2464 | fallenangel | 堕天使 | 魔物 | batch:2461 | styles:8bit,16bit,mono,hi,iso
+2465 | voidboss | 虚空の覇者 | 魔物 | batch:2461 | styles:8bit,16bit,mono,hi,iso
+2466 | paladin | 聖騎士 | 人物 | batch:2461 | styles:8bit,16bit,mono,hi,iso
+2467 | assassin | 暗殺者 | 人物 | batch:2461 | styles:8bit,16bit,mono,hi,iso
+2468 | summoner | 召喚士 | 人物 | batch:2461 | styles:8bit,16bit,mono,hi,iso
+2469 | necromancer | ネクロマンサー | 人物 | batch:2461 | styles:8bit,16bit,mono,hi,iso
+2470 | dancer | 踊り子 | 人物 | batch:2461 | styles:8bit,16bit,mono,hi,iso
+2471 | samuraigeneral | 侍大将 | 人物 | batch:2471 | styles:8bit,16bit,mono,hi,iso
+2472 | martialartist | 格闘家 | 人物 | batch:2471 | styles:8bit,16bit,mono,hi,iso
+2473 | musketeer | 銃士 | 人物 | batch:2471 | styles:8bit,16bit,mono,hi,iso
+2474 | pirateapprentice | 海賊見習い | 人物 | batch:2471 | styles:8bit,16bit,mono,hi,iso
+2475 | travelsage | 旅の賢者 | 人物 | batch:2471 | styles:8bit,16bit,mono,hi,iso
+2476 | innkeeper | 宿屋の主人 | 人物 | batch:2471 | styles:8bit,16bit,mono,hi,iso
+2477 | weaponshopkeeper | 武器屋の店主 | 人物 | batch:2471 | styles:8bit,16bit,mono,hi,iso
+2478 | princess | お姫様 | 人物 | batch:2471 | styles:8bit,16bit,mono,hi,iso
+2479 | prince | 王子 | 人物 | batch:2471 | styles:8bit,16bit,mono,hi,iso
+2480 | cleric | 僧侶 | 人物 | batch:2471 | styles:8bit,16bit,mono,hi,iso
+2481 | berserker | 狂戦士 | 人物 | batch:2481 | styles:8bit,16bit,mono,hi,iso
+2482 | druid | ドルイド | 人物 | batch:2481 | styles:8bit,16bit,mono,hi,iso
+2483 | blackmage | 黒魔導士 | 人物 | batch:2481 | styles:8bit,16bit,mono,hi,iso
+2484 | adventurer | 冒険者 | 人物 | batch:2481 | styles:8bit,16bit,mono,hi,iso
+2485 | guildclerk | ギルド受付嬢 | 人物 | batch:2481 | styles:8bit,16bit,mono,hi,iso
+2486 | bartender | 酒場のマスター | 人物 | batch:2481 | styles:8bit,16bit,mono,hi,iso
+2487 | robotassistant | ロボット助手 | 人物 | batch:2481 | styles:8bit,16bit,mono,hi,iso
+2488 | cyberhacker | サイバーハッカー | 人物 | batch:2481 | styles:8bit,16bit,mono,hi,iso
+2489 | programmer | プログラマー | 人物 | batch:2481 | styles:8bit,16bit,mono,hi,iso
+2490 | streamer | 配信者 | 人物 | batch:2481 | styles:8bit,16bit,mono,hi,iso
+2491 | deliveryrider | 配達ライダー | 人物 | batch:2491 | styles:8bit,16bit,mono,hi,iso
+2492 | nurse | 看護師 | 人物 | batch:2491 | styles:8bit,16bit,mono,hi,iso
+2493 | securityguard | 警備員 | 人物 | batch:2491 | styles:8bit,16bit,mono,hi,iso
+2494 | spacecaptain | 宇宙船長 | 人物 | batch:2491 | styles:8bit,16bit,mono,hi,iso
+2495 | android | アンドロイド | 人物 | batch:2491 | styles:8bit,16bit,mono,hi,iso
+2496 | highschooler | 高校生 | 人物 | batch:2491 | styles:8bit,16bit,mono,hi,iso
+2497 | professor | 大学教授 | 人物 | batch:2491 | styles:8bit,16bit,mono,hi,iso
+2498 | pilot | パイロット | 人物 | batch:2491 | styles:8bit,16bit,mono,hi,iso
+2499 | designer | デザイナー | 人物 | batch:2491 | styles:8bit,16bit,mono,hi,iso
+2500 | pharmacist | 薬剤師 | 人物 | batch:2491 | styles:8bit,16bit,mono,hi,iso
+2501 | greatsword | 大剣 | 装備 | batch:2501 | styles:8bit,16bit,mono,hi,iso
+2502 | scimitar | シミター | 装備 | batch:2501 | styles:8bit,16bit,mono,hi,iso
+2503 | claymore | クレイモア | 装備 | batch:2501 | styles:8bit,16bit,mono,hi,iso
+2504 | broadsword | ブロードソード | 装備 | batch:2501 | styles:8bit,16bit,mono,hi,iso
+2505 | holysword | 聖剣 | 装備 | batch:2501 | styles:8bit,16bit,mono,hi,iso
+2506 | darkblade | 魔剣 | 装備 | batch:2501 | styles:8bit,16bit,mono,hi,iso
+2507 | odachi | 大太刀 | 装備 | batch:2501 | styles:8bit,16bit,mono,hi,iso
+2508 | halberd | ハルバード | 装備 | batch:2501 | styles:8bit,16bit,mono,hi,iso
+2509 | battleaxe | 戦斧 | 装備 | batch:2501 | styles:8bit,16bit,mono,hi,iso
+2510 | greataxe | 両手大斧 | 装備 | batch:2501 | styles:8bit,16bit,mono,hi,iso
+2511 | mace | メイス | 装備 | batch:2511 | styles:8bit,16bit,mono,hi,iso
+2512 | warhammer | ウォーハンマー | 装備 | batch:2511 | styles:8bit,16bit,mono,hi,iso
+2513 | ironscythe | 死神の大鎌 | 装備 | batch:2511 | styles:8bit,16bit,mono,hi,iso
+2514 | lance | 騎士槍 | 装備 | batch:2511 | styles:8bit,16bit,mono,hi,iso
+2515 | ironclaws | 鉄の鉤爪 | 装備 | batch:2511 | styles:8bit,16bit,mono,hi,iso
+2516 | steelknuckles | 鋼の拳甲 | 装備 | batch:2511 | styles:8bit,16bit,mono,hi,iso
+2517 | silverdagger | 銀の短剣 | 装備 | batch:2511 | styles:8bit,16bit,mono,hi,iso
+2518 | sabre | サーベル | 装備 | batch:2511 | styles:8bit,16bit,mono,hi,iso
+2519 | flamberge | フランベルジュ | 装備 | batch:2511 | styles:8bit,16bit,mono,hi,iso
+2520 | runeblade | ルーンブレード | 装備 | batch:2511 | styles:8bit,16bit,mono,hi,iso
+2521 | steelchakram | 鋼のチャクラム | 装備 | batch:2521 | styles:8bit,16bit,mono,hi,iso
+2522 | woodboomerang | 木のブーメラン | 装備 | batch:2521 | styles:8bit,16bit,mono,hi,iso
+2523 | ironflail | 鉄のフレイル | 装備 | batch:2521 | styles:8bit,16bit,mono,hi,iso
+2524 | foilrapier | 細身のレイピア | 装備 | batch:2521 | styles:8bit,16bit,mono,hi,iso
+2525 | handcrossbow | 片手クロスボウ | 装備 | batch:2521 | styles:8bit,16bit,mono,hi,iso
+2526 | compositebow | 合成弓 | 装備 | batch:2521 | styles:8bit,16bit,mono,hi,iso
+2527 | magestaff | 魔導士の杖 | 装備 | batch:2521 | styles:8bit,16bit,mono,hi,iso
+2528 | magicwand | 魔法のワンド | 装備 | batch:2521 | styles:8bit,16bit,mono,hi,iso
+2529 | grimoire | 魔法書 | 装備 | batch:2521 | styles:8bit,16bit,mono,hi,iso
+2530 | magicorb | 魔導オーブ | 装備 | batch:2521 | styles:8bit,16bit,mono,hi,iso
+2531 | magicgun | 魔導銃 | 装備 | batch:2531 | styles:8bit,16bit,mono,hi,iso
+2532 | beamblade | ビームブレード | 装備 | batch:2531 | styles:8bit,16bit,mono,hi,iso
+2533 | plasmarifle | プラズマライフル | 装備 | batch:2531 | styles:8bit,16bit,mono,hi,iso
+2534 | laserpistol | レーザーピストル | 装備 | batch:2531 | styles:8bit,16bit,mono,hi,iso
+2535 | railgun | レールガン | 装備 | batch:2531 | styles:8bit,16bit,mono,hi,iso
+2536 | stunbaton | スタンバトン | 装備 | batch:2531 | styles:8bit,16bit,mono,hi,iso
+2537 | energyshield | エネルギーシールド | 装備 | batch:2531 | styles:8bit,16bit,mono,hi,iso
+2538 | flamethrower | 火炎放射器 | 装備 | batch:2531 | styles:8bit,16bit,mono,hi,iso
+2539 | rocketlauncher | ロケットランチャー | 装備 | batch:2531 | styles:8bit,16bit,mono,hi,iso
+2540 | throwingknife | 投げナイフ | 装備 | batch:2531 | styles:8bit,16bit,mono,hi,iso
+2541 | towershield | タワーシールド | 装備 | batch:2541 | styles:8bit,16bit,mono,hi,iso
+2542 | buckler | バックラー | 装備 | batch:2541 | styles:8bit,16bit,mono,hi,iso
+2543 | kiteshield | カイトシールド | 装備 | batch:2541 | styles:8bit,16bit,mono,hi,iso
+2544 | knighthelm | 騎士兜 | 装備 | batch:2541 | styles:8bit,16bit,mono,hi,iso
+2545 | wizardhat | 魔法帽 | 装備 | batch:2541 | styles:8bit,16bit,mono,hi,iso
+2546 | vikinghelm | 角付き兜 | 装備 | batch:2541 | styles:8bit,16bit,mono,hi,iso
+2547 | hoodedcloak | 旅人のフードマント | 装備 | batch:2541 | styles:8bit,16bit,mono,hi,iso
+2548 | platearmor | プレートアーマー | 装備 | batch:2541 | styles:8bit,16bit,mono,hi,iso
+2549 | magerobe | 魔法使いのローブ | 装備 | batch:2541 | styles:8bit,16bit,mono,hi,iso
+2550 | whiterobe | 白魔のローブ | 装備 | batch:2541 | styles:8bit,16bit,mono,hi,iso
+2551 | ninjagarb | 忍び装束 | 装備 | batch:2551 | styles:8bit,16bit,mono,hi,iso
+2552 | cybervisor | サイバーバイザー | 装備 | batch:2551 | styles:8bit,16bit,mono,hi,iso
+2553 | spacehelmet | 宇宙ヘルメット | 装備 | batch:2551 | styles:8bit,16bit,mono,hi,iso
+2554 | irongauntlets | 鉄のガントレット | 装備 | batch:2551 | styles:8bit,16bit,mono,hi,iso
+2555 | ironboots | 鉄のブーツ | 装備 | batch:2551 | styles:8bit,16bit,mono,hi,iso
+2556 | wingedshoes | 翼の靴 | 装備 | batch:2551 | styles:8bit,16bit,mono,hi,iso
+2557 | powerarmor | パワードスーツ | 装備 | batch:2551 | styles:8bit,16bit,mono,hi,iso
+2558 | jetpack | ジェットパック | 装備 | batch:2551 | styles:8bit,16bit,mono,hi,iso
+2559 | leathergloves | 弓手の革手袋 | 装備 | batch:2551 | styles:8bit,16bit,mono,hi,iso
+2560 | redcape | 勇者のマント | 装備 | batch:2551 | styles:8bit,16bit,mono,hi,iso
+2561 | dragonscale | 竜の鱗 | 素材 | batch:2561 | styles:8bit,16bit,mono,hi,iso
+2562 | phoenixfeather | 不死鳥の羽 | 素材 | batch:2561 | styles:8bit,16bit,mono,hi,iso
+2563 | mithrilore | ミスリル鉱石 | 素材 | batch:2561 | styles:8bit,16bit,mono,hi,iso
+2564 | orichalcum | オリハルコン塊 | 素材 | batch:2561 | styles:8bit,16bit,mono,hi,iso
+2565 | magicstone | 魔石 | 素材 | batch:2561 | styles:8bit,16bit,mono,hi,iso
+2566 | starfragment | 星のかけら | 素材 | batch:2561 | styles:8bit,16bit,mono,hi,iso
+2567 | magicdust | 魔法の粉 | 素材 | batch:2561 | styles:8bit,16bit,mono,hi,iso
+2568 | ethercrystal | エーテル結晶 | 素材 | batch:2561 | styles:8bit,16bit,mono,hi,iso
+2569 | darkcrystal | 闇の結晶 | 素材 | batch:2561 | styles:8bit,16bit,mono,hi,iso
+2570 | holybranch | 聖なる枝 | 素材 | batch:2561 | styles:8bit,16bit,mono,hi,iso
+2571 | ancientgear | 古代の歯車 | 素材 | batch:2571 | styles:8bit,16bit,mono,hi,iso
+2572 | energycore | エネルギーコア | 素材 | batch:2571 | styles:8bit,16bit,mono,hi,iso
+2573 | silveringot | 銀の延べ棒 | 素材 | batch:2571 | styles:8bit,16bit,mono,hi,iso
+2574 | ruby | ルビー | 素材 | batch:2571 | styles:8bit,16bit,mono,hi,iso
+2575 | sapphire | サファイア | 素材 | batch:2571 | styles:8bit,16bit,mono,hi,iso
+2576 | amethyst | アメジスト | 素材 | batch:2571 | styles:8bit,16bit,mono,hi,iso
+2577 | demonhorn | 魔族の角 | 素材 | batch:2571 | styles:8bit,16bit,mono,hi,iso
+2578 | slimegel | スライムゼリー | 素材 | batch:2571 | styles:8bit,16bit,mono,hi,iso
+2579 | griffinclaw | 怪鳥の鉤爪 | 素材 | batch:2571 | styles:8bit,16bit,mono,hi,iso
+2580 | silkthread | 魔法の絹糸 | 素材 | batch:2571 | styles:8bit,16bit,mono,hi,iso
+2581 | worldtreeleaf | 世界樹の葉 | 素材 | batch:2581 | styles:8bit,16bit,mono,hi,iso
+2582 | moonstone | 月長石 | 素材 | batch:2581 | styles:8bit,16bit,mono,hi,iso
+2583 | sunstone | 太陽石 | 素材 | batch:2581 | styles:8bit,16bit,mono,hi,iso
+2584 | circuitcell | 量子チップ | 素材 | batch:2581 | styles:8bit,16bit,mono,hi,iso
+2585 | titaniumalloy | チタン合金板 | 素材 | batch:2581 | styles:8bit,16bit,mono,hi,iso
+2586 | rubyring | ルビーの指輪 | 装飾 | batch:2581 | styles:8bit,16bit,mono,hi,iso
+2587 | sapphirering | サファイアの指輪 | 装飾 | batch:2581 | styles:8bit,16bit,mono,hi,iso
+2588 | emeraldring | エメラルドの指輪 | 装飾 | batch:2581 | styles:8bit,16bit,mono,hi,iso
+2589 | guardamulet | 守護のアミュレット | 装飾 | batch:2581 | styles:8bit,16bit,mono,hi,iso
+2590 | magicpendant | 魔法のペンダント | 装飾 | batch:2581 | styles:8bit,16bit,mono,hi,iso
+2591 | goldtiara | 黄金のティアラ | 装飾 | batch:2591 | styles:8bit,16bit,mono,hi,iso
+2592 | royalcrown | 宝石の王冠 | 装飾 | batch:2591 | styles:8bit,16bit,mono,hi,iso
+2593 | pearlearring | 真珠のイヤリング | 装飾 | batch:2591 | styles:8bit,16bit,mono,hi,iso
+2594 | crystalbrooch | 水晶のブローチ | 装飾 | batch:2591 | styles:8bit,16bit,mono,hi,iso
+2595 | arcanewatch | 懐中時計型魔具 | 装飾 | batch:2591 | styles:8bit,16bit,mono,hi,iso
+2596 | guildbadge | 冒険者バッジ | 装飾 | batch:2591 | styles:8bit,16bit,mono,hi,iso
+2597 | goldbracelet | 黄金の腕輪 | 装飾 | batch:2591 | styles:8bit,16bit,mono,hi,iso
+2598 | anklet | 鈴のアンクレット | 装飾 | batch:2591 | styles:8bit,16bit,mono,hi,iso
+2599 | hairpin | 蝶のかんざし | 装飾 | batch:2591 | styles:8bit,16bit,mono,hi,iso
+2600 | royalchalice | 黄金の秘宝杯 | 装飾 | batch:2591 | styles:8bit,16bit,mono,hi,iso
+2601 | fortress_citadel | 石造りの城塞 | 建物 | batch:2601 | styles:8bit,16bit,mono,hi,iso
+2602 | wizard_tower | 魔導師の尖塔 | 建物 | batch:2601 | styles:8bit,16bit,mono,hi,iso
+2603 | guild_hall | 冒険者ギルド会館 | 建物 | batch:2601 | styles:8bit,16bit,mono,hi,iso
+2604 | blacksmith_shop | 鍛冶屋の工房 | 建物 | batch:2601 | styles:8bit,16bit,mono,hi,iso
+2605 | tavern_inn | 酒場兼宿屋 | 建物 | batch:2601 | styles:8bit,16bit,mono,hi,iso
+2606 | alchemy_shop | 魔法薬屋 | 建物 | batch:2601 | styles:8bit,16bit,mono,hi,iso
+2607 | weapon_shop | 武器屋 | 建物 | batch:2601 | styles:8bit,16bit,mono,hi,iso
+2608 | armor_shop | 防具屋 | 建物 | batch:2601 | styles:8bit,16bit,mono,hi,iso
+2609 | ancient_shrine_ruin | 古代神殿の遺跡 | 建物 | batch:2601 | styles:8bit,16bit,mono,hi,iso
+2610 | dungeon_gate | ダンジョンの石門 | 建物 | batch:2601 | styles:8bit,16bit,mono,hi,iso
+2611 | cathedral_spire | 大聖堂 | 建物 | batch:2611 | styles:8bit,16bit,mono,hi,iso
+2612 | colosseum_arena | 円形闘技場 | 建物 | batch:2611 | styles:8bit,16bit,mono,hi,iso
+2613 | bell_tower | 鐘楼 | 建物 | batch:2611 | styles:8bit,16bit,mono,hi,iso
+2614 | royal_palace | 王宮 | 建物 | batch:2611 | styles:8bit,16bit,mono,hi,iso
+2615 | witch_cottage | 魔女の隠れ家 | 建物 | batch:2611 | styles:8bit,16bit,mono,hi,iso
+2616 | bandit_camp | 山賊の砦 | 建物 | batch:2611 | styles:8bit,16bit,mono,hi,iso
+2617 | stable_barn | 馬小屋 | 建物 | batch:2611 | styles:8bit,16bit,mono,hi,iso
+2618 | stone_crypt | 地下墓所の入口 | 建物 | batch:2611 | styles:8bit,16bit,mono,hi,iso
+2619 | five_story_pagoda | 五重塔 | 建物 | batch:2611 | styles:8bit,16bit,mono,hi,iso
+2620 | onsen_ryokan | 温泉旅館 | 建物 | batch:2611 | styles:8bit,16bit,mono,hi,iso
+2621 | tea_house | 茶室 | 建物 | batch:2621 | styles:8bit,16bit,mono,hi,iso
+2622 | castle_gatehouse | 城の大手門 | 建物 | batch:2621 | styles:8bit,16bit,mono,hi,iso
+2623 | machiya_townhouse | 京町家 | 建物 | batch:2621 | styles:8bit,16bit,mono,hi,iso
+2624 | ramen_shop | ラーメン屋 | 建物 | batch:2621 | styles:8bit,16bit,mono,hi,iso
+2625 | sushi_shop | 寿司屋 | 建物 | batch:2621 | styles:8bit,16bit,mono,hi,iso
+2626 | izakaya_pub | 居酒屋 | 建物 | batch:2621 | styles:8bit,16bit,mono,hi,iso
+2627 | kura_storehouse | 土蔵 | 建物 | batch:2621 | styles:8bit,16bit,mono,hi,iso
+2628 | water_shrine | 水上の社 | 建物 | batch:2621 | styles:8bit,16bit,mono,hi,iso
+2629 | art_museum | 美術館 | 建物 | batch:2621 | styles:8bit,16bit,mono,hi,iso
+2630 | aquarium_building | 水族館 | 建物 | batch:2621 | styles:8bit,16bit,mono,hi,iso
+2631 | flower_shop | 花屋 | 建物 | batch:2631 | styles:8bit,16bit,mono,hi,iso
+2632 | cafe_bistro | 街角のカフェ | 建物 | batch:2631 | styles:8bit,16bit,mono,hi,iso
+2633 | used_bookstore | 古書店 | 建物 | batch:2631 | styles:8bit,16bit,mono,hi,iso
+2634 | convenience_store | コンビニエンスストア | 建物 | batch:2631 | styles:8bit,16bit,mono,hi,iso
+2635 | train_station_building | 木造駅舎 | 建物 | batch:2631 | styles:8bit,16bit,mono,hi,iso
+2636 | airport_terminal | 空港ターミナル | 建物 | batch:2631 | styles:8bit,16bit,mono,hi,iso
+2637 | power_plant | 火力発電所 | 建物 | batch:2631 | styles:8bit,16bit,mono,hi,iso
+2638 | solar_power_station | 太陽光発電所 | 建物 | batch:2631 | styles:8bit,16bit,mono,hi,iso
+2639 | zoo_entrance | 動物園の正門 | 建物 | batch:2631 | styles:8bit,16bit,mono,hi,iso
+2640 | concert_hall | コンサートホール | 建物 | batch:2631 | styles:8bit,16bit,mono,hi,iso
+2641 | spaceport_base | 宇宙基地 | 建物 | batch:2641 | styles:8bit,16bit,mono,hi,iso
+2642 | cyber_skyscraper | サイバー高層ビル | 建物 | batch:2641 | styles:8bit,16bit,mono,hi,iso
+2643 | orbital_elevator_base | 軌道エレベーター基地 | 建物 | batch:2641 | styles:8bit,16bit,mono,hi,iso
+2644 | fusion_reactor | 核融合炉施設 | 建物 | batch:2641 | styles:8bit,16bit,mono,hi,iso
+2645 | bio_dome | バイオドーム | 建物 | batch:2641 | styles:8bit,16bit,mono,hi,iso
+2646 | desert_oasis_house | 日干しれんがの家 | 建物 | batch:2641 | styles:8bit,16bit,mono,hi,iso
+2647 | nomad_yurt | 遊牧民のゲル | 建物 | batch:2641 | styles:8bit,16bit,mono,hi,iso
+2648 | stilt_house | 高床式住居 | 建物 | batch:2641 | styles:8bit,16bit,mono,hi,iso
+2649 | alpine_chalet | アルプスの山小屋 | 建物 | batch:2641 | styles:8bit,16bit,mono,hi,iso
+2650 | lighthouse_outpost | 浮遊灯台基地 | 建物 | batch:2641 | styles:8bit,16bit,mono,hi,iso
+2651 | lava_floor | 溶岩の床 | 地形 | batch:2651 | styles:8bit,16bit,mono,hi,iso
+2652 | poison_swamp | 毒沼の床 | 地形 | batch:2651 | styles:8bit,16bit,mono,hi,iso
+2653 | ice_floor | 氷の床 | 地形 | batch:2651 | styles:8bit,16bit,mono,hi,iso
+2654 | snowfield_tile | 雪原のタイル | 地形 | batch:2651 | styles:8bit,16bit,mono,hi,iso
+2655 | cobblestone_tile | 石畳のタイル | 地形 | batch:2651 | styles:8bit,16bit,mono,hi,iso
+2656 | sand_ripple_tile | 砂紋の砂地 | 地形 | batch:2651 | styles:8bit,16bit,mono,hi,iso
+2657 | oasis_spring | 砂漠のオアシス | 地形 | batch:2651 | styles:8bit,16bit,mono,hi,iso
+2658 | crystal_cave | 水晶の洞窟 | 地形 | batch:2651 | styles:8bit,16bit,mono,hi,iso
+2659 | dungeon_stairs_down | ダンジョンの下り階段 | 地形 | batch:2651 | styles:8bit,16bit,mono,hi,iso
+2660 | dungeon_stairs_up | ダンジョンの上り階段 | 地形 | batch:2651 | styles:8bit,16bit,mono,hi,iso
+2661 | warp_floor | ワープの魔法床 | 地形 | batch:2661 | styles:8bit,16bit,mono,hi,iso
+2662 | ancient_ruin_floor | 古代遺跡の床 | 地形 | batch:2661 | styles:8bit,16bit,mono,hi,iso
+2663 | coral_reef_bed | サンゴ礁の海底 | 地形 | batch:2661 | styles:8bit,16bit,mono,hi,iso
+2664 | waterfall_basin | 滝つぼ | 地形 | batch:2661 | styles:8bit,16bit,mono,hi,iso
+2665 | hot_spring_pool | 露天の岩湯 | 地形 | batch:2661 | styles:8bit,16bit,mono,hi,iso
+2666 | spike_floor | とげの罠床 | 地形 | batch:2661 | styles:8bit,16bit,mono,hi,iso
+2667 | crumbling_floor | 崩れる石床 | 地形 | batch:2661 | styles:8bit,16bit,mono,hi,iso
+2668 | mossy_brick_wall | 苔むす石レンガ壁 | 地形 | batch:2661 | styles:8bit,16bit,mono,hi,iso
+2669 | wooden_floor_tile | 木の板張り床 | 地形 | batch:2661 | styles:8bit,16bit,mono,hi,iso
+2670 | checker_tile_floor | 市松模様の床 | 地形 | batch:2661 | styles:8bit,16bit,mono,hi,iso
+2671 | bamboo_bridge | 竹の丸木橋 | 地形 | batch:2671 | styles:8bit,16bit,mono,hi,iso
+2672 | stone_arch_bridge | 石の太鼓橋 | 地形 | batch:2671 | styles:8bit,16bit,mono,hi,iso
+2673 | volcanic_crater | 火山の火口 | 地形 | batch:2671 | styles:8bit,16bit,mono,hi,iso
+2674 | floating_island | 浮遊島 | 地形 | batch:2671 | styles:8bit,16bit,mono,hi,iso
+2675 | cyber_grid_floor | 電脳グリッド床 | 地形 | batch:2671 | styles:8bit,16bit,mono,hi,iso
+2676 | gas_lamp | レトロなガス灯 | 街の設備 | batch:2671 | styles:8bit,16bit,mono,hi,iso
+2677 | bulletin_board | 街の掲示板 | 街の設備 | batch:2671 | styles:8bit,16bit,mono,hi,iso
+2678 | bronze_statue | 広場の銅像 | 街の設備 | batch:2671 | styles:8bit,16bit,mono,hi,iso
+2679 | brick_flowerbed | レンガの花壇 | 街の設備 | batch:2671 | styles:8bit,16bit,mono,hi,iso
+2680 | iron_arch_gate | 鉄のアーチ門 | 街の設備 | batch:2671 | styles:8bit,16bit,mono,hi,iso
+2681 | pedestrian_signal | 歩行者用信号機 | 街の設備 | batch:2681 | styles:8bit,16bit,mono,hi,iso
+2682 | festival_stall | 縁日の露店 | 街の設備 | batch:2681 | styles:8bit,16bit,mono,hi,iso
+2683 | ev_charger | EV充電スタンド | 街の設備 | batch:2681 | styles:8bit,16bit,mono,hi,iso
+2684 | ticket_machine | 券売機 | 街の設備 | batch:2681 | styles:8bit,16bit,mono,hi,iso
+2685 | neon_signboard | ネオン看板 | 街の設備 | batch:2681 | styles:8bit,16bit,mono,hi,iso
+2686 | bicycle_rack | 駐輪ラック | 街の設備 | batch:2681 | styles:8bit,16bit,mono,hi,iso
+2687 | coin_locker | コインロッカー | 街の設備 | batch:2681 | styles:8bit,16bit,mono,hi,iso
+2688 | information_kiosk | 街角の案内板 | 街の設備 | batch:2681 | styles:8bit,16bit,mono,hi,iso
+2689 | park_clock | 公園の柱時計 | 街の設備 | batch:2681 | styles:8bit,16bit,mono,hi,iso
+2690 | drain_grate | 側溝のグレーチング | 街の設備 | batch:2681 | styles:8bit,16bit,mono,hi,iso
+2691 | starry_night_sky | 満天の星空 | 背景 | batch:2691 | styles:8bit,16bit,mono,hi,iso
+2692 | sunset_sky | 茜色の夕焼け空 | 背景 | batch:2691 | styles:8bit,16bit,mono,hi,iso
+2693 | full_moon_night | 満月の夜空 | 背景 | batch:2691 | styles:8bit,16bit,mono,hi,iso
+2694 | cyber_city_skyline | サイバー都市の遠景 | 背景 | batch:2691 | styles:8bit,16bit,mono,hi,iso
+2695 | sea_of_clouds | 朝焼けの雲海 | 背景 | batch:2691 | styles:8bit,16bit,mono,hi,iso
+2696 | deep_sea_rays | 深海の光線 | 背景 | batch:2691 | styles:8bit,16bit,mono,hi,iso
+2697 | meteor_shower_sky | 流星群の夜空 | 背景 | batch:2691 | styles:8bit,16bit,mono,hi,iso
+2698 | sakura_sky_breeze | 桜吹雪の春空 | 背景 | batch:2691 | styles:8bit,16bit,mono,hi,iso
+2699 | dawn_ocean_horizon | 朝焼けの水平線 | 背景 | batch:2691 | styles:8bit,16bit,mono,hi,iso
+2700 | misty_forest_depth | 霧の森の奥行き | 背景 | batch:2691 | styles:8bit,16bit,mono,hi,iso
+2701 | espresso_shot | エスプレッソ | 飲み物 | batch:2701 | styles:8bit,16bit,mono,hi,iso
+2702 | latte_art_cup | ラテアート | 飲み物 | batch:2701 | styles:8bit,16bit,mono,hi,iso
+2703 | matcha_latte | 抹茶ラテ | 飲み物 | batch:2701 | styles:8bit,16bit,mono,hi,iso
+2704 | iced_coffee | アイスコーヒー | 飲み物 | batch:2701 | styles:8bit,16bit,mono,hi,iso
+2705 | cold_brew_bottle | コールドブリュー | 飲み物 | batch:2701 | styles:8bit,16bit,mono,hi,iso
+2706 | cafe_mocha | カフェモカ | 飲み物 | batch:2701 | styles:8bit,16bit,mono,hi,iso
+2707 | iced_chai_latte | アイスチャイ | 飲み物 | batch:2701 | styles:8bit,16bit,mono,hi,iso
+2708 | hot_cocoa_mug | ホットココア | 飲み物 | batch:2701 | styles:8bit,16bit,mono,hi,iso
+2709 | marshmallow_cocoa | マシュマロココア | 飲み物 | batch:2701 | styles:8bit,16bit,mono,hi,iso
+2710 | genmaicha_cup | 玄米茶 | 飲み物 | batch:2701 | styles:8bit,16bit,mono,hi,iso
+2711 | kyusu_green_tea | 急須の緑茶 | 飲み物 | batch:2711 | styles:8bit,16bit,mono,hi,iso
+2712 | roasted_hojicha | ほうじ茶 | 飲み物 | batch:2711 | styles:8bit,16bit,mono,hi,iso
+2713 | barley_tea | 麦茶 | 飲み物 | batch:2711 | styles:8bit,16bit,mono,hi,iso
+2714 | matcha_bowl | 立てた抹茶 | 飲み物 | batch:2711 | styles:8bit,16bit,mono,hi,iso
+2715 | herbal_tea_cup | ハーブティー | 飲み物 | batch:2711 | styles:8bit,16bit,mono,hi,iso
+2716 | oolong_tea_glass | 烏龍茶 | 飲み物 | batch:2711 | styles:8bit,16bit,mono,hi,iso
+2717 | plain_melon_soda | メロンソーダ | 飲み物 | batch:2711 | styles:8bit,16bit,mono,hi,iso
+2718 | blue_cream_soda | ブルークリームソーダ | 飲み物 | batch:2711 | styles:8bit,16bit,mono,hi,iso
+2719 | berry_smoothie | ベリースムージー | 飲み物 | batch:2711 | styles:8bit,16bit,mono,hi,iso
+2720 | green_smoothie | グリーンスムージー | 飲み物 | batch:2711 | styles:8bit,16bit,mono,hi,iso
+2721 | apple_juice | りんごジュース | 飲み物 | batch:2721 | styles:8bit,16bit,mono,hi,iso
+2722 | grape_juice | ぶどうジュース | 飲み物 | batch:2721 | styles:8bit,16bit,mono,hi,iso
+2723 | tomato_juice | トマトジュース | 飲み物 | batch:2721 | styles:8bit,16bit,mono,hi,iso
+2724 | milk_bottle | ガラス瓶の牛乳 | 飲み物 | batch:2721 | styles:8bit,16bit,mono,hi,iso
+2725 | strawberry_milk | いちごミルク | 飲み物 | batch:2721 | styles:8bit,16bit,mono,hi,iso
+2726 | banana_milk | バナナミルク | 飲み物 | batch:2721 | styles:8bit,16bit,mono,hi,iso
+2727 | drinkable_yogurt | 飲むヨーグルト | 飲み物 | batch:2721 | styles:8bit,16bit,mono,hi,iso
+2728 | craft_beer_glass | クラフトビール | 飲み物 | batch:2721 | styles:8bit,16bit,mono,hi,iso
+2729 | dark_stout_beer | 黒ビール | 飲み物 | batch:2721 | styles:8bit,16bit,mono,hi,iso
+2730 | white_wine_glass | 白ワイン | 飲み物 | batch:2721 | styles:8bit,16bit,mono,hi,iso
+2731 | champagne_flute | シャンパン | 飲み物 | batch:2731 | styles:8bit,16bit,mono,hi,iso
+2732 | ochoko_sake | おちょこの日本酒 | 飲み物 | batch:2731 | styles:8bit,16bit,mono,hi,iso
+2733 | masu_sake | 升酒 | 飲み物 | batch:2731 | styles:8bit,16bit,mono,hi,iso
+2734 | highball_glass | ハイボール | 飲み物 | batch:2731 | styles:8bit,16bit,mono,hi,iso
+2735 | mojito_cocktail | モヒート | 飲み物 | batch:2731 | styles:8bit,16bit,mono,hi,iso
+2736 | tropical_cocktail | トロピカルカクテル | 飲み物 | batch:2731 | styles:8bit,16bit,mono,hi,iso
+2737 | martini_cocktail | マティーニ | 飲み物 | batch:2731 | styles:8bit,16bit,mono,hi,iso
+2738 | whiskey_rocks | ウイスキーロック | 飲み物 | batch:2731 | styles:8bit,16bit,mono,hi,iso
+2739 | plum_wine_glass | 梅酒ロック | 飲み物 | batch:2731 | styles:8bit,16bit,mono,hi,iso
+2740 | energy_drink_can | エナジードリンク | 飲み物 | batch:2731 | styles:8bit,16bit,mono,hi,iso
+2741 | sports_drink_bottle | スポーツドリンク | 飲み物 | batch:2741 | styles:8bit,16bit,mono,hi,iso
+2742 | protein_shaker | プロテインシェイカー | 飲み物 | batch:2741 | styles:8bit,16bit,mono,hi,iso
+2743 | tomato_soup_cup | トマトスープカップ | 飲み物 | batch:2741 | styles:8bit,16bit,mono,hi,iso
+2744 | pumpkin_soup_cup | かぼちゃスープ | 飲み物 | batch:2741 | styles:8bit,16bit,mono,hi,iso
+2745 | ginger_ale_glass | ジンジャーエール | 飲み物 | batch:2741 | styles:8bit,16bit,mono,hi,iso
+2746 | strawberry_parfait | いちごパフェ | 食べ物 | batch:2741 | styles:8bit,16bit,mono,hi,iso
+2747 | chocolate_parfait | チョコパフェ | 食べ物 | batch:2741 | styles:8bit,16bit,mono,hi,iso
+2748 | basque_cheesecake | バスクチーズケーキ | 食べ物 | batch:2741 | styles:8bit,16bit,mono,hi,iso
+2749 | souffle_pancake | スフレパンケーキ | 食べ物 | batch:2741 | styles:8bit,16bit,mono,hi,iso
+2750 | fruit_sandwich | フルーツサンド | 食べ物 | batch:2741 | styles:8bit,16bit,mono,hi,iso
+2751 | maritozzo | マリトッツォ | 食べ物 | batch:2751 | styles:8bit,16bit,mono,hi,iso
+2752 | egg_tart | エッグタルト | 食べ物 | batch:2751 | styles:8bit,16bit,mono,hi,iso
+2753 | lemon_tart | レモンタルト | 食べ物 | batch:2751 | styles:8bit,16bit,mono,hi,iso
+2754 | madeleine_cake | マドレーヌ | 食べ物 | batch:2751 | styles:8bit,16bit,mono,hi,iso
+2755 | financier_cake | フィナンシェ | 食べ物 | batch:2751 | styles:8bit,16bit,mono,hi,iso
+2756 | french_toast | フレンチトースト | 食べ物 | batch:2751 | styles:8bit,16bit,mono,hi,iso
+2757 | creme_brulee | クレームブリュレ | 食べ物 | batch:2751 | styles:8bit,16bit,mono,hi,iso
+2758 | affogato_bowl | アフォガート | 食べ物 | batch:2751 | styles:8bit,16bit,mono,hi,iso
+2759 | gelato_cone | 二段ジェラート | 食べ物 | batch:2751 | styles:8bit,16bit,mono,hi,iso
+2760 | cinnamon_roll | シナモンロール | 食べ物 | batch:2751 | styles:8bit,16bit,mono,hi,iso
+2761 | mitarashi_dango | みたらし団子 | 食べ物 | batch:2761 | styles:8bit,16bit,mono,hi,iso
+2762 | strawberry_daifuku | いちご大福 | 食べ物 | batch:2761 | styles:8bit,16bit,mono,hi,iso
+2763 | monaka_sweet | 最中 | 食べ物 | batch:2761 | styles:8bit,16bit,mono,hi,iso
+2764 | strawberry_shaved_ice | いちごかき氷 | 食べ物 | batch:2761 | styles:8bit,16bit,mono,hi,iso
+2765 | kashiwamochi | 柏餅 | 食べ物 | batch:2761 | styles:8bit,16bit,mono,hi,iso
+2766 | sakuramochi | 桜餅 | 食べ物 | batch:2761 | styles:8bit,16bit,mono,hi,iso
+2767 | kintsuba_sweet | きんつば | 食べ物 | batch:2761 | styles:8bit,16bit,mono,hi,iso
+2768 | mizu_yokan | 水ようかん | 食べ物 | batch:2761 | styles:8bit,16bit,mono,hi,iso
+2769 | xiaolongbao | 小籠包 | 食べ物 | batch:2761 | styles:8bit,16bit,mono,hi,iso
+2770 | mapo_tofu | 麻婆豆腐 | 食べ物 | batch:2761 | styles:8bit,16bit,mono,hi,iso
+2771 | peking_duck | 北京ダック | 食べ物 | batch:2771 | styles:8bit,16bit,mono,hi,iso
+2772 | fresh_spring_roll | 生春巻き | 食べ物 | batch:2771 | styles:8bit,16bit,mono,hi,iso
+2773 | gapao_rice | ガパオライス | 食べ物 | batch:2771 | styles:8bit,16bit,mono,hi,iso
+2774 | stone_bibimbap | 石焼ビビンバ | 食べ物 | batch:2771 | styles:8bit,16bit,mono,hi,iso
+2775 | tteokbokki_dish | トッポッキ | 食べ物 | batch:2771 | styles:8bit,16bit,mono,hi,iso
+2776 | pad_thai | パッタイ | 食べ物 | batch:2771 | styles:8bit,16bit,mono,hi,iso
+2777 | tom_yum_soup | トムヤムクン | 食べ物 | batch:2771 | styles:8bit,16bit,mono,hi,iso
+2778 | butter_chicken_curry | バターチキンカレー | 食べ物 | batch:2771 | styles:8bit,16bit,mono,hi,iso
+2779 | kimchi_dish | 白菜キムチ | 食べ物 | batch:2771 | styles:8bit,16bit,mono,hi,iso
+2780 | kebab_sandwich | ケバブサンド | 食べ物 | batch:2771 | styles:8bit,16bit,mono,hi,iso
+2781 | burrito_wrap | ブリトー | 食べ物 | batch:2781 | styles:8bit,16bit,mono,hi,iso
+2782 | seafood_paella | パエリア | 食べ物 | batch:2781 | styles:8bit,16bit,mono,hi,iso
+2783 | shrimp_ajillo | えびのアヒージョ | 食べ物 | batch:2781 | styles:8bit,16bit,mono,hi,iso
+2784 | roast_chicken | ローストチキン | 食べ物 | batch:2781 | styles:8bit,16bit,mono,hi,iso
+2785 | tbone_steak | Tボーンステーキ | 食べ物 | batch:2781 | styles:8bit,16bit,mono,hi,iso
+2786 | cheese_fondue | チーズフォンデュ | 食べ物 | batch:2781 | styles:8bit,16bit,mono,hi,iso
+2787 | salmon_carpaccio | サーモンカルパッチョ | 食べ物 | batch:2781 | styles:8bit,16bit,mono,hi,iso
+2788 | fish_and_chips | フィッシュアンドチップス | 食べ物 | batch:2781 | styles:8bit,16bit,mono,hi,iso
+2789 | carbonara_pasta | カルボナーラ | 食べ物 | batch:2781 | styles:8bit,16bit,mono,hi,iso
+2790 | margherita_pizza | マルゲリータピザ | 食べ物 | batch:2781 | styles:8bit,16bit,mono,hi,iso
+2791 | roast_beef | ローストビーフ | 食べ物 | batch:2791 | styles:8bit,16bit,mono,hi,iso
+2792 | clam_chowder | クラムチャウダー | 食べ物 | batch:2791 | styles:8bit,16bit,mono,hi,iso
+2793 | onion_gratin_soup | オニオングラタンスープ | 食べ物 | batch:2791 | styles:8bit,16bit,mono,hi,iso
+2794 | caprese_salad | カプレーゼ | 食べ物 | batch:2791 | styles:8bit,16bit,mono,hi,iso
+2795 | quiche_slice | キッシュ | 食べ物 | batch:2791 | styles:8bit,16bit,mono,hi,iso
+2796 | nachos_platter | ナチョス | 食べ物 | batch:2791 | styles:8bit,16bit,mono,hi,iso
+2797 | borscht_soup | ボルシチ | 食べ物 | batch:2791 | styles:8bit,16bit,mono,hi,iso
+2798 | prosciutto_plate | 生ハム盛り合わせ | 食べ物 | batch:2791 | styles:8bit,16bit,mono,hi,iso
+2799 | mussels_pot | ムール貝のワイン蒸し | 食べ物 | batch:2791 | styles:8bit,16bit,mono,hi,iso
+2800 | katsudon_bowl | かつ丼 | 食べ物 | batch:2791 | styles:8bit,16bit,mono,hi,iso
+2801 | varsityjacket | スタジャン | 衣類 | batch:2801 | styles:8bit,16bit,mono,hi,iso
+2802 | trenchcoat | トレンチコート | 衣類 | batch:2801 | styles:8bit,16bit,mono,hi,iso
+2803 | downjacket | ダウンジャケット | 衣類 | batch:2801 | styles:8bit,16bit,mono,hi,iso
+2804 | yukata | 浴衣 | 衣類 | batch:2801 | styles:8bit,16bit,mono,hi,iso
+2805 | furisode | 振袖 | 衣類 | batch:2801 | styles:8bit,16bit,mono,hi,iso
+2806 | pleatedskirt | プリーツスカート | 衣類 | batch:2801 | styles:8bit,16bit,mono,hi,iso
+2807 | hightops | ハイカットスニーカー | 衣類 | batch:2801 | styles:8bit,16bit,mono,hi,iso
+2808 | leathershoe | 革靴 | 衣類 | batch:2801 | styles:8bit,16bit,mono,hi,iso
+2809 | knitbeanie | ニット帽 | 衣類 | batch:2801 | styles:8bit,16bit,mono,hi,iso
+2810 | beret | ベレー帽 | 衣類 | batch:2801 | styles:8bit,16bit,mono,hi,iso
+2811 | mittens | ミトン手袋 | 衣類 | batch:2811 | styles:8bit,16bit,mono,hi,iso
+2812 | pajamas | パジャマ | 衣類 | batch:2811 | styles:8bit,16bit,mono,hi,iso
+2813 | cardigan | カーディガン | 衣類 | batch:2811 | styles:8bit,16bit,mono,hi,iso
+2814 | denimjacket | デニムジャケット | 衣類 | batch:2811 | styles:8bit,16bit,mono,hi,iso
+2815 | overalls | オーバーオール | 衣類 | batch:2811 | styles:8bit,16bit,mono,hi,iso
+2816 | blazer | ブレザー | 衣類 | batch:2811 | styles:8bit,16bit,mono,hi,iso
+2817 | sailoruniform | セーラー服 | 衣類 | batch:2811 | styles:8bit,16bit,mono,hi,iso
+2818 | raincoat | レインコート | 衣類 | batch:2811 | styles:8bit,16bit,mono,hi,iso
+2819 | polo | ポロシャツ | 衣類 | batch:2811 | styles:8bit,16bit,mono,hi,iso
+2820 | tanktop | タンクトップ | 衣類 | batch:2811 | styles:8bit,16bit,mono,hi,iso
+2821 | sweatpants | スウェットパンツ | 衣類 | batch:2821 | styles:8bit,16bit,mono,hi,iso
+2822 | chino | チノパン | 衣類 | batch:2821 | styles:8bit,16bit,mono,hi,iso
+2823 | kneesocks | ハイソックス | 衣類 | batch:2821 | styles:8bit,16bit,mono,hi,iso
+2824 | loafers | ローファー | 衣類 | batch:2821 | styles:8bit,16bit,mono,hi,iso
+2825 | heelshoe | ハイヒール | 衣類 | batch:2821 | styles:8bit,16bit,mono,hi,iso
+2826 | geta | 下駄 | 衣類 | batch:2821 | styles:8bit,16bit,mono,hi,iso
+2827 | buckethat | バケットハット | 衣類 | batch:2821 | styles:8bit,16bit,mono,hi,iso
+2828 | sunvisor | サンバイザー | 衣類 | batch:2821 | styles:8bit,16bit,mono,hi,iso
+2829 | earmuffs | イヤーマフ | 衣類 | batch:2821 | styles:8bit,16bit,mono,hi,iso
+2830 | bowtie | 蝶ネクタイ | 衣類 | batch:2821 | styles:8bit,16bit,mono,hi,iso
+2831 | suspenders | サスペンダー | 衣類 | batch:2831 | styles:8bit,16bit,mono,hi,iso
+2832 | chefcoat | コックコート | 衣類 | batch:2831 | styles:8bit,16bit,mono,hi,iso
+2833 | labcoat | 白衣 | 衣類 | batch:2831 | styles:8bit,16bit,mono,hi,iso
+2834 | happicoat | 法被 | 衣類 | batch:2831 | styles:8bit,16bit,mono,hi,iso
+2835 | parka | マウンテンパーカー | 衣類 | batch:2831 | styles:8bit,16bit,mono,hi,iso
+2836 | roundglasses | 丸眼鏡 | 装飾 | batch:2831 | styles:8bit,16bit,mono,hi,iso
+2837 | totebag | トートバッグ | 装飾 | batch:2831 | styles:8bit,16bit,mono,hi,iso
+2838 | shoulderbag | ショルダーバッグ | 装飾 | batch:2831 | styles:8bit,16bit,mono,hi,iso
+2839 | drawstringpouch | 巾着袋 | 装飾 | batch:2831 | styles:8bit,16bit,mono,hi,iso
+2840 | hairribbon | リボン飾り | 装飾 | batch:2831 | styles:8bit,16bit,mono,hi,iso
+2841 | headband | カチューシャ | 装飾 | batch:2841 | styles:8bit,16bit,mono,hi,iso
+2842 | scrunchie | シュシュ | 装飾 | batch:2841 | styles:8bit,16bit,mono,hi,iso
+2843 | pearlnecklace | 真珠のネックレス | 装飾 | batch:2841 | styles:8bit,16bit,mono,hi,iso
+2844 | dropearring | 揺れるピアス | 装飾 | batch:2841 | styles:8bit,16bit,mono,hi,iso
+2845 | silverbracelet | 銀のバングル | 装飾 | batch:2841 | styles:8bit,16bit,mono,hi,iso
+2846 | corsage | コサージュ | 装飾 | batch:2841 | styles:8bit,16bit,mono,hi,iso
+2847 | choker | チョーカー | 装飾 | batch:2841 | styles:8bit,16bit,mono,hi,iso
+2848 | tiara | ティアラ | 装飾 | batch:2841 | styles:8bit,16bit,mono,hi,iso
+2849 | penlight | ペンライト | 装飾 | batch:2841 | styles:8bit,16bit,mono,hi,iso
+2850 | cheerfan | 応援うちわ | 装飾 | batch:2841 | styles:8bit,16bit,mono,hi,iso
+2851 | canbadge | 缶バッジ | 装飾 | batch:2851 | styles:8bit,16bit,mono,hi,iso
+2852 | acrylicstand | アクリルスタンド | 装飾 | batch:2851 | styles:8bit,16bit,mono,hi,iso
+2853 | instantphotoframe | ミニ写真立て | 装飾 | batch:2851 | styles:8bit,16bit,mono,hi,iso
+2854 | charmkeychain | チャームキーホルダー | 装飾 | batch:2851 | styles:8bit,16bit,mono,hi,iso
+2855 | garland | 三角ガーランド | 装飾 | batch:2851 | styles:8bit,16bit,mono,hi,iso
+2856 | wreath | 花輪リース | 装飾 | batch:2851 | styles:8bit,16bit,mono,hi,iso
+2857 | dreamcatcher | ドリームキャッチャー | 装飾 | batch:2851 | styles:8bit,16bit,mono,hi,iso
+2858 | hangingmobile | 星と月のモビール | 装飾 | batch:2851 | styles:8bit,16bit,mono,hi,iso
+2859 | incenseholder | お香立て | 装飾 | batch:2851 | styles:8bit,16bit,mono,hi,iso
+2860 | suncatcher | サンキャッチャー | 装飾 | batch:2851 | styles:8bit,16bit,mono,hi,iso
+2861 | gamingchair | ゲーミングチェア | 家具 | batch:2861 | styles:8bit,16bit,mono,hi,iso
+2862 | lowtable | ローテーブル | 家具 | batch:2861 | styles:8bit,16bit,mono,hi,iso
+2863 | cubestorage | カラーボックス | 家具 | batch:2861 | styles:8bit,16bit,mono,hi,iso
+2864 | recordshelf | レコード棚 | 家具 | batch:2861 | styles:8bit,16bit,mono,hi,iso
+2865 | neonsign | ネオンサイン | 家具 | batch:2861 | styles:8bit,16bit,mono,hi,iso
+2866 | ambientlamp | 間接照明 | 家具 | batch:2861 | styles:8bit,16bit,mono,hi,iso
+2867 | roundrug | 丸ラグマット | 家具 | batch:2861 | styles:8bit,16bit,mono,hi,iso
+2868 | plantstand | フラワースタンド | 家具 | batch:2861 | styles:8bit,16bit,mono,hi,iso
+2869 | beanbag | ビーズクッション | 家具 | batch:2861 | styles:8bit,16bit,mono,hi,iso
+2870 | bunkbed | 二段ベッド | 家具 | batch:2861 | styles:8bit,16bit,mono,hi,iso
+2871 | kotatsu | こたつ | 家具 | batch:2871 | styles:8bit,16bit,mono,hi,iso
+2872 | standmirror | 姿見ミラー | 家具 | batch:2871 | styles:8bit,16bit,mono,hi,iso
+2873 | nightstand | ナイトテーブル | 家具 | batch:2871 | styles:8bit,16bit,mono,hi,iso
+2874 | tvstand | テレビ台 | 家具 | batch:2871 | styles:8bit,16bit,mono,hi,iso
+2875 | barstool | カウンターチェア | 家具 | batch:2871 | styles:8bit,16bit,mono,hi,iso
+2876 | displaycase | コレクションケース | 家具 | batch:2871 | styles:8bit,16bit,mono,hi,iso
+2877 | pegboard | 有孔ボード | 家具 | batch:2871 | styles:8bit,16bit,mono,hi,iso
+2878 | shoerack | 靴箱 | 家具 | batch:2871 | styles:8bit,16bit,mono,hi,iso
+2879 | clothesrack | ハンガーラック | 家具 | batch:2871 | styles:8bit,16bit,mono,hi,iso
+2880 | stoolottoman | オットマン | 家具 | batch:2871 | styles:8bit,16bit,mono,hi,iso
+2881 | aromadiffuser | アロマディフューザー | 家電 | batch:2881 | styles:8bit,16bit,mono,hi,iso
+2882 | espressomachine | エスプレッソマシン | 家電 | batch:2881 | styles:8bit,16bit,mono,hi,iso
+2883 | hotplate | ホットプレート | 家電 | batch:2881 | styles:8bit,16bit,mono,hi,iso
+2884 | electrictoothbrush | 電動歯ブラシ | 家電 | batch:2881 | styles:8bit,16bit,mono,hi,iso
+2885 | electrickettle | 電気ケトル | 家電 | batch:2881 | styles:8bit,16bit,mono,hi,iso
+2886 | starprojector | プラネタリウムライト | 家電 | batch:2881 | styles:8bit,16bit,mono,hi,iso
+2887 | wafflemaker | ワッフルメーカー | 家電 | batch:2881 | styles:8bit,16bit,mono,hi,iso
+2888 | garmentsteamer | 衣類スチーマー | 家電 | batch:2881 | styles:8bit,16bit,mono,hi,iso
+2889 | curlingiron | ヘアアイロン | 家電 | batch:2881 | styles:8bit,16bit,mono,hi,iso
+2890 | smartspeaker | スマートスピーカー | 家電 | batch:2881 | styles:8bit,16bit,mono,hi,iso
+2891 | capsuletoy | カプセルトイ | おもちゃ | batch:2891 | styles:8bit,16bit,mono,hi,iso
+2892 | woodenblocks | 積み木 | おもちゃ | batch:2891 | styles:8bit,16bit,mono,hi,iso
+2893 | rccar | ラジコンカー | おもちゃ | batch:2891 | styles:8bit,16bit,mono,hi,iso
+2894 | slimejar | スライム壺 | おもちゃ | batch:2891 | styles:8bit,16bit,mono,hi,iso
+2895 | bubblewand | シャボン玉ステッキ | おもちゃ | batch:2891 | styles:8bit,16bit,mono,hi,iso
+2896 | toyrobot | ブリキロボット | おもちゃ | batch:2891 | styles:8bit,16bit,mono,hi,iso
+2897 | jackinthebox | びっくり箱 | おもちゃ | batch:2891 | styles:8bit,16bit,mono,hi,iso
+2898 | plushbunny | ウサギのぬいぐるみ | おもちゃ | batch:2891 | styles:8bit,16bit,mono,hi,iso
+2899 | toytrain | 木の汽車おもちゃ | おもちゃ | batch:2891 | styles:8bit,16bit,mono,hi,iso
+2900 | watergun | 水鉄砲 | おもちゃ | batch:2891 | styles:8bit,16bit,mono,hi,iso
+2901 | spacebattleship | 宇宙戦艦 | 乗り物 | batch:2901 | styles:8bit,16bit,mono,hi,iso
+2902 | starfighter | スターファイター | 乗り物 | batch:2901 | styles:8bit,16bit,mono,hi,iso
+2903 | mechsuit | メカスーツ | 乗り物 | batch:2901 | styles:8bit,16bit,mono,hi,iso
+2904 | hoverboard | ホバーボード | 乗り物 | batch:2901 | styles:8bit,16bit,mono,hi,iso
+2905 | hoverbike | ホバーバイク | 乗り物 | batch:2901 | styles:8bit,16bit,mono,hi,iso
+2906 | deepseasub | 深海探査艇 | 乗り物 | batch:2901 | styles:8bit,16bit,mono,hi,iso
+2907 | balloonship | 気球船 | 乗り物 | batch:2901 | styles:8bit,16bit,mono,hi,iso
+2908 | steamship | 蒸気船 | 乗り物 | batch:2901 | styles:8bit,16bit,mono,hi,iso
+2909 | yacht | ヨット | 乗り物 | batch:2901 | styles:8bit,16bit,mono,hi,iso
+2910 | kayak | カヤック | 乗り物 | batch:2901 | styles:8bit,16bit,mono,hi,iso
+2911 | waterskis | 水上スキー | 乗り物 | batch:2911 | styles:8bit,16bit,mono,hi,iso
+2912 | hydrofoil | 水中翼船 | 乗り物 | batch:2911 | styles:8bit,16bit,mono,hi,iso
+2913 | maglevtrain | 未来リニア | 乗り物 | batch:2911 | styles:8bit,16bit,mono,hi,iso
+2914 | armoredcar | 装甲車 | 乗り物 | batch:2911 | styles:8bit,16bit,mono,hi,iso
+2915 | royalcarriage | 馬車 | 乗り物 | batch:2911 | styles:8bit,16bit,mono,hi,iso
+2916 | flyingcarpet | 空飛ぶじゅうたん | 乗り物 | batch:2911 | styles:8bit,16bit,mono,hi,iso
+2917 | magicbroom | 魔法のほうき | 乗り物 | batch:2911 | styles:8bit,16bit,mono,hi,iso
+2918 | escapepod | 脱出ポッド | 乗り物 | batch:2911 | styles:8bit,16bit,mono,hi,iso
+2919 | hovercar | 空飛ぶ車 | 乗り物 | batch:2911 | styles:8bit,16bit,mono,hi,iso
+2920 | walkermech | 多脚歩行メカ | 乗り物 | batch:2911 | styles:8bit,16bit,mono,hi,iso
+2921 | doubledecker | 二階建てバス | 乗り物 | batch:2921 | styles:8bit,16bit,mono,hi,iso
+2922 | limousine | リムジン | 乗り物 | batch:2921 | styles:8bit,16bit,mono,hi,iso
+2923 | sidecar | サイドカー付きバイク | 乗り物 | batch:2921 | styles:8bit,16bit,mono,hi,iso
+2924 | cruiseship | 豪華客船 | 乗り物 | batch:2921 | styles:8bit,16bit,mono,hi,iso
+2925 | icebreaker | 砕氷船 | 乗り物 | batch:2921 | styles:8bit,16bit,mono,hi,iso
+2926 | venetiangondola | ゴンドラ舟 | 乗り物 | batch:2921 | styles:8bit,16bit,mono,hi,iso
+2927 | funicular | 登山ケーブルカー | 乗り物 | batch:2921 | styles:8bit,16bit,mono,hi,iso
+2928 | snowcat | 雪上車 | 乗り物 | batch:2921 | styles:8bit,16bit,mono,hi,iso
+2929 | paraglider | パラグライダー | 乗り物 | batch:2921 | styles:8bit,16bit,mono,hi,iso
+2930 | balancewheel | 立ち乗り二輪車 | 乗り物 | batch:2921 | styles:8bit,16bit,mono,hi,iso
+2931 | earthglobe | 地球 | 理科 | batch:2931 | styles:8bit,16bit,mono,hi,iso
+2932 | marsplanet | 火星 | 理科 | batch:2931 | styles:8bit,16bit,mono,hi,iso
+2933 | jupiterplanet | 木星 | 理科 | batch:2931 | styles:8bit,16bit,mono,hi,iso
+2934 | solarsystem | 太陽系模型 | 理科 | batch:2931 | styles:8bit,16bit,mono,hi,iso
+2935 | starwheel | 星座早見盤 | 理科 | batch:2931 | styles:8bit,16bit,mono,hi,iso
+2936 | refractortelescope | 天体望遠鏡 | 理科 | batch:2931 | styles:8bit,16bit,mono,hi,iso
+2937 | plasmaglobe | プラズマ球 | 理科 | batch:2931 | styles:8bit,16bit,mono,hi,iso
+2938 | teslacoil | テスラコイル | 理科 | batch:2931 | styles:8bit,16bit,mono,hi,iso
+2939 | testtuberack | 試験管ラック | 理科 | batch:2931 | styles:8bit,16bit,mono,hi,iso
+2940 | roundflask | 丸底フラスコ | 理科 | batch:2931 | styles:8bit,16bit,mono,hi,iso
+2941 | microscopeslide | プレパラート | 理科 | batch:2941 | styles:8bit,16bit,mono,hi,iso
+2942 | barmagnet | 棒磁石 | 理科 | batch:2941 | styles:8bit,16bit,mono,hi,iso
+2943 | newtoncradle | ニュートンのゆりかご | 理科 | batch:2941 | styles:8bit,16bit,mono,hi,iso
+2944 | electroscope | 箔検電器 | 理科 | batch:2941 | styles:8bit,16bit,mono,hi,iso
+2945 | geigercounter | 放射線測定器 | 理科 | batch:2941 | styles:8bit,16bit,mono,hi,iso
+2946 | centrifuge | 遠心分離機 | 理科 | batch:2941 | styles:8bit,16bit,mono,hi,iso
+2947 | benzenemodel | 分子構造模型 | 理科 | batch:2941 | styles:8bit,16bit,mono,hi,iso
+2948 | plantcell | 植物細胞 | 理科 | batch:2941 | styles:8bit,16bit,mono,hi,iso
+2949 | whitecell | 白血球 | 理科 | batch:2941 | styles:8bit,16bit,mono,hi,iso
+2950 | neuron | 神経細胞 | 理科 | batch:2941 | styles:8bit,16bit,mono,hi,iso
+2951 | burette | ビュレット | 理科 | batch:2951 | styles:8bit,16bit,mono,hi,iso
+2952 | distiller | 蒸留フラスコ | 理科 | batch:2951 | styles:8bit,16bit,mono,hi,iso
+2953 | magnifyinglens | 凸レンズ | 理科 | batch:2951 | styles:8bit,16bit,mono,hi,iso
+2954 | pendulumwave | 単振り子 | 理科 | batch:2951 | styles:8bit,16bit,mono,hi,iso
+2955 | spacestation | 宇宙ステーション | 理科 | batch:2951 | styles:8bit,16bit,mono,hi,iso
+2956 | firstaidbox | 救急箱 | 医療 | batch:2951 | styles:8bit,16bit,mono,hi,iso
+2957 | ivstand | 点滴スタンド | 医療 | batch:2951 | styles:8bit,16bit,mono,hi,iso
+2958 | blisterpack | 錠剤シート | 医療 | batch:2951 | styles:8bit,16bit,mono,hi,iso
+2959 | ecgmonitor | 心電図モニター | 医療 | batch:2951 | styles:8bit,16bit,mono,hi,iso
+2960 | medicinebottle | 薬瓶 | 医療 | batch:2951 | styles:8bit,16bit,mono,hi,iso
+2961 | testkit | 検査キット | 医療 | batch:2961 | styles:8bit,16bit,mono,hi,iso
+2962 | pulseoximeter | パルスオキシメーター | 医療 | batch:2961 | styles:8bit,16bit,mono,hi,iso
+2963 | defibrillator | AED装置 | 医療 | batch:2961 | styles:8bit,16bit,mono,hi,iso
+2964 | medicalchart | カルテバインダー | 医療 | batch:2961 | styles:8bit,16bit,mono,hi,iso
+2965 | otoscope | 耳鏡 | 医療 | batch:2961 | styles:8bit,16bit,mono,hi,iso
+2966 | reflexhammer | 打腱器 | 医療 | batch:2961 | styles:8bit,16bit,mono,hi,iso
+2967 | surgicalgloves | 医療用ゴム手袋 | 医療 | batch:2961 | styles:8bit,16bit,mono,hi,iso
+2968 | antiseptic | 消毒液ボトル | 医療 | batch:2961 | styles:8bit,16bit,mono,hi,iso
+2969 | icepack | 氷のう | 医療 | batch:2961 | styles:8bit,16bit,mono,hi,iso
+2970 | medicinecup | 投薬カップ | 医療 | batch:2961 | styles:8bit,16bit,mono,hi,iso
+2971 | tonguedepressor | 舌圧子 | 医療 | batch:2971 | styles:8bit,16bit,mono,hi,iso
+2972 | gauzepack | 滅菌ガーゼ | 医療 | batch:2971 | styles:8bit,16bit,mono,hi,iso
+2973 | plastercast | ギプス包帯 | 医療 | batch:2971 | styles:8bit,16bit,mono,hi,iso
+2974 | dentalmirror | 歯科用ミラー | 医療 | batch:2971 | styles:8bit,16bit,mono,hi,iso
+2975 | oxygenmask | 酸素マスク | 医療 | batch:2971 | styles:8bit,16bit,mono,hi,iso
+2976 | yogaball | バランスボール | スポーツ | batch:2971 | styles:8bit,16bit,mono,hi,iso
+2977 | rollerskate | ローラースケート | スポーツ | batch:2971 | styles:8bit,16bit,mono,hi,iso
+2978 | dartboard | ダーツボード | スポーツ | batch:2971 | styles:8bit,16bit,mono,hi,iso
+2979 | kickboard | ビート板 | スポーツ | batch:2971 | styles:8bit,16bit,mono,hi,iso
+2980 | swimfin | 足ひれ | スポーツ | batch:2971 | styles:8bit,16bit,mono,hi,iso
+2981 | goldmedal | 金メダル | スポーツ | batch:2981 | styles:8bit,16bit,mono,hi,iso
+2982 | podium | 表彰台 | スポーツ | batch:2981 | styles:8bit,16bit,mono,hi,iso
+2983 | scoreboard | 得点板 | スポーツ | batch:2981 | styles:8bit,16bit,mono,hi,iso
+2984 | fencingfoil | フェンシングの剣 | スポーツ | batch:2981 | styles:8bit,16bit,mono,hi,iso
+2985 | javelin | やり投げのやり | スポーツ | batch:2981 | styles:8bit,16bit,mono,hi,iso
+2986 | handgrip | ハンドグリップ | スポーツ | batch:2981 | styles:8bit,16bit,mono,hi,iso
+2987 | abroller | 腹筋ローラー | スポーツ | batch:2981 | styles:8bit,16bit,mono,hi,iso
+2988 | cleats | サッカースパイク | スポーツ | batch:2981 | styles:8bit,16bit,mono,hi,iso
+2989 | catcherhelmet | 野球ヘルメット | スポーツ | batch:2981 | styles:8bit,16bit,mono,hi,iso
+2990 | cricketbat | クリケットバット | スポーツ | batch:2981 | styles:8bit,16bit,mono,hi,iso
+2991 | boardgame | ボードゲーム盤 | 遊び | batch:2991 | styles:8bit,16bit,mono,hi,iso
+2992 | shogiboard | 将棋盤 | 遊び | batch:2991 | styles:8bit,16bit,mono,hi,iso
+2993 | goboard | 碁盤と碁石 | 遊び | batch:2991 | styles:8bit,16bit,mono,hi,iso
+2994 | playingcards | トランプの束 | 遊び | batch:2991 | styles:8bit,16bit,mono,hi,iso
+2995 | roulettewheel | カジノルーレット | 遊び | batch:2991 | styles:8bit,16bit,mono,hi,iso
+2996 | pinballtable | ピンボール台 | 遊び | batch:2991 | styles:8bit,16bit,mono,hi,iso
+2997 | reversiboard | リバーシ盤 | 遊び | batch:2991 | styles:8bit,16bit,mono,hi,iso
+2998 | hanafuda | 花札 | 遊び | batch:2991 | styles:8bit,16bit,mono,hi,iso
+2999 | karutacards | かるた札 | 遊び | batch:2991 | styles:8bit,16bit,mono,hi,iso
+3000 | airhockey | エアホッケー台 | 遊び | batch:2991 | styles:8bit,16bit,mono,hi,iso

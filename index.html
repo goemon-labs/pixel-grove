@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pixel Grove — 画像ファイル0枚。コードだけで動くドット絵図鑑</title>
-<meta name="description" content="全2,000種類・10,000点の動くドット絵素材を無料・商用利用OK（CC0）で公開。8bit / 16bit / 1bit / ハイビット / アイソメの5画風コンプリート。JSコピペ・SVG・PNG・スプライトシート・動くGIF・まとめてZIPに対応。">
+<meta name="description" content="全3,000種類・15,000点の動くドット絵素材を無料・商用利用OK（CC0）で公開。8bit / 16bit / 1bit / ハイビット / アイソメの5画風コンプリート。JSコピペ・SVG・PNG・スプライトシート・動くGIF・まとめてZIPに対応。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pixel Grove">
 <meta property="og:title" content="Pixel Grove — 画像ファイル0枚。コードだけで動くドット絵図鑑">
-<meta property="og:description" content="全2,000種類・10,000点｜5画風コンプリート｜12fpsアニメ｜無料・商用利用OK（CC0）。JS/SVGコピペ・PNG・スプライトシート・動くGIF対応。">
+<meta property="og:description" content="全3,000種類・15,000点｜5画風コンプリート｜12fpsアニメ｜無料・商用利用OK（CC0）。JS/SVGコピペ・PNG・スプライトシート・動くGIF対応。">
 <meta property="og:url" content="https://goemon-labs.github.io/pixel-grove/">
 <meta property="og:image" content="https://goemon-labs.github.io/pixel-grove/assets/ogp.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@Goemon_Tokyo">
-<meta name="twitter:title" content="Pixel Grove — 10,000 Animated Pixel Art Sprites (CC0)">
-<meta name="twitter:description" content="Zero images. Pure HTML/JS animated pixel art in 5 styles (2,000 subjects × 5). Free & CC0 — Copy JS/SVG or export PNG / Sprite Sheet / Animated GIF.">
+<meta name="twitter:title" content="Pixel Grove — 15,000 Animated Pixel Art Sprites (CC0)">
+<meta name="twitter:description" content="Zero images. Pure HTML/JS animated pixel art in 5 styles (3,000 subjects × 5). Free & CC0 — Copy JS/SVG or export PNG / Sprite Sheet / Animated GIF.">
 <meta name="twitter:image" content="https://goemon-labs.github.io/pixel-grove/assets/ogp.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1038,7 +1038,7 @@ const TEXT = {
     playLabel: "再生", pauseLabel: "停止", stepLabel: "1コマ進む"
   },
   en: {
-    title: "Pixel Grove — 10,000 Animated Pixel Art Sprites in Pure JS (CC0)",
+    title: "Pixel Grove — 15,000 Animated Pixel Art Sprites in Pure JS (CC0)",
     heroTitle: "Zero Images. Animated Pixel Art in Pure JS",
     badgeLicense: "CC0 Free & Commercial OK",
     badgeCount: (items, sprites) => `<b>${sprites.toLocaleString("en-US")}</b> Sprites (${items.toLocaleString("en-US")})`,
@@ -1505,7 +1505,7 @@ function renderStaticText() {
 
   $("#heroTitle").textContent = L.heroTitle;
   $("#badgeLicense").textContent = L.badgeLicense;
-  $("#badgeCount").innerHTML = L.badgeCount(allItems.length || 2000, totalSprites || 10000);
+  $("#badgeCount").innerHTML = L.badgeCount(allItems.length || 3000, totalSprites || 15000);
   $("#badgeUpdated").innerHTML = L.badgeUpdated(formatDateJST(lastUpdated));
 
   $("#compareBtn").textContent = L.compareBtn;
