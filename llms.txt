@@ -6,8 +6,8 @@
 - Repository: https://github.com/goemon-labs/pixel-grove
 - Creator: https://x.com/Goemon_Tokyo
 - License: CC0 1.0 Universal (Free & Commercial Use OK, No Attribution Required)
-- Last Updated: 2026-12-17
-- Totals: 2000 subjects, 9200 sprites across 5 styles (8bit, 16bit, mono, hi, iso)
+- Last Updated: 2026-12-21
+- Totals: 2000 subjects, 10000 sprites across 5 styles (8bit, 16bit, mono, hi, iso)
 
 ## How to Use a Sprite in Code
 Each batch file `collection/{batch}-{style}.js` registers 10 sprites via `window.pixelBatch(key, [fn0..fn9])`.
@@ -1719,303 +1719,303 @@ ctx.drawImage(fox_16bit(frame), x, y);
 1698 | filltool | 塗りつぶし | Web UI | batch:1691 | styles:8bit,16bit,mono,hi,iso
 1699 | alignleft | 左揃え | Web UI | batch:1691 | styles:8bit,16bit,mono,hi,iso
 1700 | pictureinpicture | ピクチャーインピクチャー | Web UI | batch:1691 | styles:8bit,16bit,mono,hi,iso
-1701 | dressshirt | ワイシャツ | 衣類 | batch:1701 | styles:8bit,16bit,mono,iso
-1702 | hoodie | パーカー | 衣類 | batch:1701 | styles:8bit,16bit,mono,iso
-1703 | dress | ワンピース | 衣類 | batch:1701 | styles:8bit,16bit,mono,iso
-1704 | shorts | 半ズボン | 衣類 | batch:1701 | styles:8bit,16bit,mono,iso
-1705 | apron | エプロン | 衣類 | batch:1701 | styles:8bit,16bit,mono,iso
-1706 | thongsandal | ビーチサンダル | 衣類 | batch:1701 | styles:8bit,16bit,mono,iso
-1707 | slipper | スリッパ | 衣類 | batch:1701 | styles:8bit,16bit,mono,iso
-1708 | strawhat | 麦わら帽子 | 衣類 | batch:1701 | styles:8bit,16bit,mono,iso
-1709 | scarf | マフラー | 衣類 | batch:1701 | styles:8bit,16bit,mono,iso
-1710 | sunglasses | サングラス | 衣類 | batch:1701 | styles:8bit,16bit,mono,iso
-1711 | hairclip | ヘアピン | 生活用品 | batch:1711 | styles:8bit,16bit,mono,iso
-1712 | dentalfloss | デンタルフロス | 生活用品 | batch:1711 | styles:8bit,16bit,mono,iso
-1713 | powdercompact | コンパクトパウダー | 生活用品 | batch:1711 | styles:8bit,16bit,mono,iso
-1714 | makeupbrush | メイクブラシ | 生活用品 | batch:1711 | styles:8bit,16bit,mono,iso
-1715 | washbowl | 洗面器 | 生活用品 | batch:1711 | styles:8bit,16bit,mono,iso
-1716 | garbagebag | ごみ袋 | 生活用品 | batch:1711 | styles:8bit,16bit,mono,iso
-1717 | hotwaterbottle | 湯たんぽ | 生活用品 | batch:1711 | styles:8bit,16bit,mono,iso
-1718 | pocketwatch | 懐中時計 | 道具 | batch:1711 | styles:8bit,16bit,mono,iso
-1719 | sleepingbag | 寝袋 | 道具 | batch:1711 | styles:8bit,16bit,mono,iso
-1720 | watercanister | ポリタンク | 道具 | batch:1711 | styles:8bit,16bit,mono,iso
-1721 | kitchentimer | キッチンタイマー | 道具 | batch:1721 | styles:8bit,16bit,mono,iso
-1722 | ricepaddle | しゃもじ | 道具 | batch:1721 | styles:8bit,16bit,mono,iso
-1723 | steamerbasket | せいろ | 道具 | batch:1721 | styles:8bit,16bit,mono,iso
-1724 | servingtray | お盆 | 道具 | batch:1721 | styles:8bit,16bit,mono,iso
-1725 | papertowels | キッチンペーパー | 生活用品 | batch:1721 | styles:8bit,16bit,mono,iso
-1726 | canopener | 缶切り | 道具 | batch:1721 | styles:8bit,16bit,mono,iso
-1727 | icecreamscoop | アイスディッシャー | 道具 | batch:1721 | styles:8bit,16bit,mono,iso
-1728 | citruspress | レモン絞り器 | 道具 | batch:1721 | styles:8bit,16bit,mono,iso
-1729 | handmixer | ハンドミキサー | 家電 | batch:1721 | styles:8bit,16bit,mono,iso
-1730 | foodcontainer | 保存容器 | 生活用品 | batch:1721 | styles:8bit,16bit,mono,iso
-1731 | bullwhip | 鞭 | 装備 | batch:1731 | styles:8bit,16bit,mono,iso
-1732 | nunchaku | ヌンチャク | 装備 | batch:1731 | styles:8bit,16bit,mono,iso
-1733 | witchhat | 魔女の帽子 | 装備 | batch:1731 | styles:8bit,16bit,mono,iso
-1734 | saddle | 馬の鞍 | 装備 | batch:1731 | styles:8bit,16bit,mono,iso
-1735 | kunai | クナイ | 装備 | batch:1731 | styles:8bit,16bit,mono,iso
-1736 | revolver | リボルバー | 装備 | batch:1731 | styles:8bit,16bit,mono,iso
-1737 | chessking | チェスのキング | 道具 | batch:1731 | styles:8bit,16bit,mono,iso
-1738 | chessqueen | チェスのクイーン | 道具 | batch:1731 | styles:8bit,16bit,mono,iso
-1739 | chessrook | チェスのルーク | 道具 | batch:1731 | styles:8bit,16bit,mono,iso
-1740 | chessbishop | チェスのビショップ | 道具 | batch:1731 | styles:8bit,16bit,mono,iso
-1741 | iceberg | 氷山 | 地形 | batch:1741 | styles:8bit,16bit,mono,iso
-1742 | marsh | 沼 | 地形 | batch:1741 | styles:8bit,16bit,mono,iso
-1743 | dirtpath | 土の道 | 地形 | batch:1741 | styles:8bit,16bit,mono,iso
-1744 | quicksand | 流砂 | 地形 | batch:1741 | styles:8bit,16bit,mono,iso
-1745 | ripple | 波紋 | 効果 | batch:1741 | styles:8bit,16bit,mono,iso
-1746 | dustpuff | 砂ぼこり | 効果 | batch:1741 | styles:8bit,16bit,mono,iso
-1747 | rainfall | 雨 | 効果 | batch:1741 | styles:8bit,16bit,mono,iso
-1748 | snowfall | 雪 | 効果 | batch:1741 | styles:8bit,16bit,mono,iso
-1749 | fog | 霧 | 効果 | batch:1741 | styles:8bit,16bit,mono,iso
-1750 | breeze | 風 | 効果 | batch:1741 | styles:8bit,16bit,mono,iso
-1751 | vinylrecord | レコード | 機器 | batch:1751 | styles:8bit,16bit,mono,iso
-1752 | turntable | レコードプレーヤー | 機器 | batch:1751 | styles:8bit,16bit,mono,iso
-1753 | videocassette | ビデオテープ | 機器 | batch:1751 | styles:8bit,16bit,mono,iso
-1754 | powerbank | モバイルバッテリー | 機器 | batch:1751 | styles:8bit,16bit,mono,iso
-1755 | electricguitar | エレキギター | 楽器 | batch:1751 | styles:8bit,16bit,mono,iso
-1756 | drumkit | ドラムセット | 楽器 | batch:1751 | styles:8bit,16bit,mono,iso
-1757 | musicstand | 譜面台 | 楽器 | batch:1751 | styles:8bit,16bit,mono,iso
-1758 | clarinet | クラリネット | 楽器 | batch:1751 | styles:8bit,16bit,mono,iso
-1759 | flute | フルート | 楽器 | batch:1751 | styles:8bit,16bit,mono,iso
-1760 | panpipes | パンフルート | 楽器 | batch:1751 | styles:8bit,16bit,mono,iso
-1761 | tyrannosaurus | ティラノサウルス | 動物 | batch:1761 | styles:8bit,16bit,mono,iso
-1762 | triceratops | トリケラトプス | 動物 | batch:1761 | styles:8bit,16bit,mono,iso
-1763 | brachiosaurus | ブラキオサウルス | 動物 | batch:1761 | styles:8bit,16bit,mono,iso
-1764 | stegosaurus | ステゴサウルス | 動物 | batch:1761 | styles:8bit,16bit,mono,iso
-1765 | pteranodon | プテラノドン | 動物 | batch:1761 | styles:8bit,16bit,mono,iso
-1766 | ankylosaurus | アンキロサウルス | 動物 | batch:1761 | styles:8bit,16bit,mono,iso
-1767 | velociraptor | ヴェロキラプトル | 動物 | batch:1761 | styles:8bit,16bit,mono,iso
-1768 | plesiosaurus | プレシオサウルス | 動物 | batch:1761 | styles:8bit,16bit,mono,iso
-1769 | mammoth | マンモス | 動物 | batch:1761 | styles:8bit,16bit,mono,iso
-1770 | sabertooth | サーベルタイガー | 動物 | batch:1761 | styles:8bit,16bit,mono,iso
-1771 | papaya | パパイア | 食べ物 | batch:1771 | styles:8bit,16bit,mono,iso
-1772 | durian | ドリアン | 食べ物 | batch:1771 | styles:8bit,16bit,mono,iso
-1773 | grapefruit | グレープフルーツ | 食べ物 | batch:1771 | styles:8bit,16bit,mono,iso
-1774 | passionfruit | パッションフルーツ | 食べ物 | batch:1771 | styles:8bit,16bit,mono,iso
-1775 | cacao | カカオの実 | 食べ物 | batch:1771 | styles:8bit,16bit,mono,iso
-1776 | artichoke | アーティチョーク | 食べ物 | batch:1771 | styles:8bit,16bit,mono,iso
-1777 | beansprout | もやし | 食べ物 | batch:1771 | styles:8bit,16bit,mono,iso
-1778 | taro | 里芋 | 食べ物 | batch:1771 | styles:8bit,16bit,mono,iso
-1779 | buttonmushroom | マッシュルーム | 食べ物 | batch:1771 | styles:8bit,16bit,mono,iso
-1780 | peanutbutter | ピーナッツバター | 食べ物 | batch:1771 | styles:8bit,16bit,mono,iso
-1781 | tamagoyaki | 卵焼き | 食べ物 | batch:1781 | styles:8bit,16bit,mono,iso
-1782 | salmonroe | いくら | 食べ物 | batch:1781 | styles:8bit,16bit,mono,iso
-1783 | driedplum | 梅干し | 食べ物 | batch:1781 | styles:8bit,16bit,mono,iso
-1784 | hamburgsteak | ハンバーグ | 食べ物 | batch:1781 | styles:8bit,16bit,mono,iso
-1785 | soba | ざるそば | 食べ物 | batch:1781 | styles:8bit,16bit,mono,iso
-1786 | kamaboko | かまぼこ | 食べ物 | batch:1781 | styles:8bit,16bit,mono,iso
-1787 | porkbun | 肉まん | 食べ物 | batch:1781 | styles:8bit,16bit,mono,iso
-1788 | creambun | クリームパン | 食べ物 | batch:1781 | styles:8bit,16bit,mono,iso
-1789 | yokan | ようかん | 食べ物 | batch:1781 | styles:8bit,16bit,mono,iso
-1790 | flatbread | ナン | 食べ物 | batch:1781 | styles:8bit,16bit,mono,iso
-1791 | analogstick | アナログスティック | ゲームUI | batch:1791 | styles:8bit,16bit,mono,iso
-1792 | leaderboard | ランキング | ゲームUI | batch:1791 | styles:8bit,16bit,mono,iso
-1793 | crouch | しゃがむ | ゲームUI | batch:1791 | styles:8bit,16bit,mono,iso
-1794 | sleepstatus | 睡眠状態 | ゲームUI | batch:1791 | styles:8bit,16bit,mono,iso
-1795 | vibrate | バイブレーション | Web UI | batch:1791 | styles:8bit,16bit,mono,iso
-1796 | notificationsoff | 通知オフ | Web UI | batch:1791 | styles:8bit,16bit,mono,iso
-1797 | unlink | リンク解除 | Web UI | batch:1791 | styles:8bit,16bit,mono,iso
-1798 | lasso | 投げなわ選択 | Web UI | batch:1791 | styles:8bit,16bit,mono,iso
-1799 | indent | インデント | Web UI | batch:1791 | styles:8bit,16bit,mono,iso
-1800 | tableview | 表形式 | Web UI | batch:1791 | styles:8bit,16bit,mono,iso
-1801 | unicorn | ユニコーン | 魔物 | batch:1801 | styles:8bit,16bit
-1802 | mermaid | 人魚 | 魔物 | batch:1801 | styles:8bit,16bit
-1803 | fairy | 妖精 | 魔物 | batch:1801 | styles:8bit,16bit
-1804 | mummy | ミイラ | 魔物 | batch:1801 | styles:8bit,16bit
-1805 | alien | 宇宙人 | 魔物 | batch:1801 | styles:8bit,16bit
-1806 | yak | ヤク | 動物 | batch:1801 | styles:8bit,16bit
-1807 | gazelle | ガゼル | 動物 | batch:1801 | styles:8bit,16bit
-1808 | turkey | シチメンチョウ | 動物 | batch:1801 | styles:8bit,16bit
-1809 | falcon | ハヤブサ | 動物 | batch:1801 | styles:8bit,16bit
-1810 | horseshoecrab | カブトガニ | 動物 | batch:1801 | styles:8bit,16bit
-1811 | piranha | ピラニア | 動物 | batch:1811 | styles:8bit,16bit
-1812 | sardine | イワシ | 動物 | batch:1811 | styles:8bit,16bit
-1813 | oyster | カキ貝 | 動物 | batch:1811 | styles:8bit,16bit
-1814 | hornet | スズメバチ | 動物 | batch:1811 | styles:8bit,16bit
-1815 | bagworm | ミノムシ | 動物 | batch:1811 | styles:8bit,16bit
-1816 | cherrytree | 桜の木 | 自然 | batch:1811 | styles:8bit,16bit
-1817 | pinetree | 松の木 | 自然 | batch:1811 | styles:8bit,16bit
-1818 | moss | 苔 | 自然 | batch:1811 | styles:8bit,16bit
-1819 | seaweed | 海藻 | 自然 | batch:1811 | styles:8bit,16bit
-1820 | flowerbud | つぼみ | 自然 | batch:1811 | styles:8bit,16bit
-1821 | carnation | カーネーション | 自然 | batch:1821 | styles:8bit,16bit
-1822 | rapeseed | 菜の花 | 自然 | batch:1821 | styles:8bit,16bit
-1823 | aloe | アロエ | 自然 | batch:1821 | styles:8bit,16bit
-1824 | camellia | ツバキ | 自然 | batch:1821 | styles:8bit,16bit
-1825 | branchcoral | 枝サンゴ | 自然 | batch:1821 | styles:8bit,16bit
-1826 | clay | 粘土 | 素材 | batch:1821 | styles:8bit,16bit
-1827 | amber | 琥珀 | 素材 | batch:1821 | styles:8bit,16bit
-1828 | obsidian | 黒曜石 | 素材 | batch:1821 | styles:8bit,16bit
-1829 | fossil | 化石 | 素材 | batch:1821 | styles:8bit,16bit
-1830 | sandpile | 砂の山 | 素材 | batch:1821 | styles:8bit,16bit
-1831 | firewood | 薪 | 素材 | batch:1831 | styles:8bit,16bit
-1832 | elbowpipe | 曲がり管 | 素材 | batch:1831 | styles:8bit,16bit
-1833 | copperwire | 銅線 | 素材 | batch:1831 | styles:8bit,16bit
-1834 | propeller | プロペラ | 素材 | batch:1831 | styles:8bit,16bit
-1835 | tire | タイヤ | 素材 | batch:1831 | styles:8bit,16bit
-1836 | bugnet | 虫取り網 | 道具 | batch:1831 | styles:8bit,16bit
-1837 | fishingreel | 釣り用リール | 道具 | batch:1831 | styles:8bit,16bit
-1838 | wickerbasket | 手提げかご | 道具 | batch:1831 | styles:8bit,16bit
-1839 | earthenjar | 壺 | 道具 | batch:1831 | styles:8bit,16bit
-1840 | cork | コルク栓 | 素材 | batch:1831 | styles:8bit,16bit
-1841 | chainsaw | チェーンソー | 道具 | batch:1841 | styles:8bit,16bit
-1842 | scissorjack | ジャッキ | 道具 | batch:1841 | styles:8bit,16bit
-1843 | unicycle | 一輪車 | スポーツ | batch:1841 | styles:8bit,16bit
-1844 | lawnmower | 芝刈り機 | 道具 | batch:1841 | styles:8bit,16bit
-1845 | benchvise | 万力 | 道具 | batch:1841 | styles:8bit,16bit
-1846 | hotel | ホテル | 建物 | batch:1841 | styles:8bit,16bit
-1847 | postoffice | 郵便局 | 建物 | batch:1841 | styles:8bit,16bit
-1848 | pharmacy | 薬局 | 建物 | batch:1841 | styles:8bit,16bit
-1849 | silo | サイロ | 建物 | batch:1841 | styles:8bit,16bit
-1850 | watchtower | 見張り塔 | 建物 | batch:1841 | styles:8bit,16bit
-1851 | flyingsaucer | 空飛ぶ円盤 | 乗り物 | batch:1851 | styles:8bit,16bit
-1852 | tank | 戦車 | 乗り物 | batch:1851 | styles:8bit,16bit
-1853 | harvester | コンバイン | 乗り物 | batch:1851 | styles:8bit,16bit
-1854 | sled | そり | 乗り物 | batch:1851 | styles:8bit,16bit
-1855 | chairlift | スキーリフト | 乗り物 | batch:1851 | styles:8bit,16bit
-1856 | washboard | 洗濯板 | 生活用品 | batch:1851 | styles:8bit,16bit
-1857 | ironingboard | アイロン台 | 生活用品 | batch:1851 | styles:8bit,16bit
-1858 | windowblinds | ブラインド | 家具 | batch:1851 | styles:8bit,16bit
-1859 | doorknob | ドアノブ | 生活用品 | batch:1851 | styles:8bit,16bit
-1860 | powerstrip | 電源タップ | 生活用品 | batch:1851 | styles:8bit,16bit
-1861 | marker | マーカーペン | 文房具 | batch:1861 | styles:8bit,16bit
-1862 | chalk | チョーク | 文房具 | batch:1861 | styles:8bit,16bit
-1863 | correctiontape | 修正テープ | 文房具 | batch:1861 | styles:8bit,16bit
-1864 | stickynote | 付箋 | 文房具 | batch:1861 | styles:8bit,16bit
-1865 | newspaper | 新聞 | 生活用品 | batch:1861 | styles:8bit,16bit
-1866 | sugarcube | 角砂糖 | 食べ物 | batch:1861 | styles:8bit,16bit
-1867 | jam | ジャム | 食べ物 | batch:1861 | styles:8bit,16bit
-1868 | cookingoil | 食用油 | 食べ物 | batch:1861 | styles:8bit,16bit
-1869 | flour | 小麦粉 | 食べ物 | batch:1861 | styles:8bit,16bit
-1870 | macaroni | マカロニ | 食べ物 | batch:1861 | styles:8bit,16bit
-1871 | fruitjelly | ゼリー | 食べ物 | batch:1871 | styles:8bit,16bit
-1872 | applepie | アップルパイ | 食べ物 | batch:1871 | styles:8bit,16bit
-1873 | peas | グリーンピース | 食べ物 | batch:1871 | styles:8bit,16bit
-1874 | beetroot | ビーツ | 食べ物 | batch:1871 | styles:8bit,16bit
-1875 | shimeji | しめじ | 食べ物 | batch:1871 | styles:8bit,16bit
-1876 | cornflakes | コーンフレーク | 食べ物 | batch:1871 | styles:8bit,16bit
-1877 | yogurt | ヨーグルト | 食べ物 | batch:1871 | styles:8bit,16bit
-1878 | bubbletea | タピオカミルクティー | 飲み物 | batch:1871 | styles:8bit,16bit
-1879 | cola | コーラ | 飲み物 | batch:1871 | styles:8bit,16bit
-1880 | blacktea | 紅茶 | 飲み物 | batch:1871 | styles:8bit,16bit
-1881 | impact | 打撃の衝撃 | 効果 | batch:1881 | styles:8bit,16bit
-1882 | barrier | バリア | 効果 | batch:1881 | styles:8bit,16bit
-1883 | laserbeam | レーザー | 効果 | batch:1881 | styles:8bit,16bit
-1884 | confetti | 紙吹雪 | 効果 | batch:1881 | styles:8bit,16bit
-1885 | springpad | ばね床 | 道具 | batch:1881 | styles:8bit,16bit
-1886 | domino | ドミノ牌 | おもちゃ | batch:1881 | styles:8bit,16bit
-1887 | pokerchip | ポーカーチップ | 遊び | batch:1881 | styles:8bit,16bit
-1888 | shogipiece | 将棋の駒 | 遊び | batch:1881 | styles:8bit,16bit
-1889 | dart | ダーツの矢 | スポーツ | batch:1881 | styles:8bit,16bit
-1890 | poolball | ビリヤード球 | スポーツ | batch:1881 | styles:8bit,16bit
-1891 | usergroup | グループ | Web UI | batch:1891 | styles:8bit,16bit
-1892 | hashtag | ハッシュタグ | Web UI | batch:1891 | styles:8bit,16bit
-1893 | atsign | アットマーク | Web UI | batch:1891 | styles:8bit,16bit
-1894 | subtitles | 字幕 | Web UI | batch:1891 | styles:8bit,16bit
-1895 | accessibility | アクセシビリティ | Web UI | batch:1891 | styles:8bit,16bit
-1896 | qrcode | QRコード | Web UI | batch:1891 | styles:8bit,16bit
-1897 | edit | 編集 | Web UI | batch:1891 | styles:8bit,16bit
-1898 | applause | 拍手 | Web UI | batch:1891 | styles:8bit,16bit
-1899 | quotation | 引用 | Web UI | batch:1891 | styles:8bit,16bit
-1900 | speedometer | 速度計 | Web UI | batch:1891 | styles:8bit,16bit
-1901 | pressureplate | 感圧スイッチ | 道具 | batch:1901 | styles:16bit
-1902 | trapdoor | 床下扉 | 背景 | batch:1901 | styles:16bit
-1903 | conveyor | ベルトコンベア | 道具 | batch:1901 | styles:16bit
-1904 | farmgate | 牧場の門 | 背景 | batch:1901 | styles:16bit
-1905 | scarecrow | かかし | 道具 | batch:1901 | styles:16bit
-1906 | barbedwire | 有刺鉄線 | 素材 | batch:1901 | styles:16bit
-1907 | steeldrum | ドラム缶 | 素材 | batch:1901 | styles:16bit
-1908 | mooringpost | 船の係留柱 | 街の設備 | batch:1901 | styles:16bit
-1909 | pier | 桟橋 | 地形 | batch:1901 | styles:16bit
-1910 | buoy | 航路ブイ | 街の設備 | batch:1901 | styles:16bit
-1911 | gasbottle | ガスボンベ | 道具 | batch:1911 | styles:16bit
-1912 | gatevalve | 仕切り弁 | 道具 | batch:1911 | styles:16bit
-1913 | piston | エンジンピストン | 素材 | batch:1911 | styles:16bit
-1914 | woodscrew | 木ねじ | 素材 | batch:1911 | styles:16bit
-1915 | flatwasher | 平座金 | 素材 | batch:1911 | styles:16bit
-1916 | whetstone | 砥石 | 道具 | batch:1911 | styles:16bit
-1917 | tweezers | ピンセット | 道具 | batch:1911 | styles:16bit
-1918 | pipewrench | パイプレンチ | 道具 | batch:1911 | styles:16bit
-1919 | staplegun | タッカー | 道具 | batch:1911 | styles:16bit
-1920 | hosereel | ホースリール | 道具 | batch:1911 | styles:16bit
-1921 | skis | スキー板 | スポーツ | batch:1921 | styles:16bit
-1922 | surfboard | サーフボード | スポーツ | batch:1921 | styles:16bit
-1923 | boxingglove | ボクシンググローブ | スポーツ | batch:1921 | styles:16bit
-1924 | hurdle | ハードル | スポーツ | batch:1921 | styles:16bit
-1925 | baton | リレーバトン | スポーツ | batch:1921 | styles:16bit
-1926 | hockeystick | アイスホッケーのスティック | スポーツ | batch:1921 | styles:16bit
-1927 | hockeypuck | アイスホッケーのパック | スポーツ | batch:1921 | styles:16bit
-1928 | curlingstone | カーリングストーン | スポーツ | batch:1921 | styles:16bit
-1929 | yogamat | ヨガマット | スポーツ | batch:1921 | styles:16bit
-1930 | pommelhorse | あん馬 | スポーツ | batch:1921 | styles:16bit
-1931 | liver | 肝臓 | からだ | batch:1931 | styles:16bit
-1932 | kidneys | 腎臓 | からだ | batch:1931 | styles:16bit
-1933 | nose | 鼻 | からだ | batch:1931 | styles:16bit
-1934 | lips | 唇 | からだ | batch:1931 | styles:16bit
-1935 | redcell | 赤血球 | 理科 | batch:1931 | styles:16bit
-1936 | virus | ウイルス | 理科 | batch:1931 | styles:16bit
-1937 | bloodpressure | 血圧計 | 医療 | batch:1931 | styles:16bit
-1938 | xray | レントゲン写真 | 医療 | batch:1931 | styles:16bit
-1939 | petridish | シャーレ | 理科 | batch:1931 | styles:16bit
-1940 | spiritlamp | アルコールランプ | 理科 | batch:1931 | styles:16bit
-1941 | scrubbrush | たわし | 生活用品 | batch:1941 | styles:16bit
-1942 | rubberglove | ゴム手袋 | 生活用品 | batch:1941 | styles:16bit
-1943 | featherduster | はたき | 生活用品 | batch:1941 | styles:16bit
-1944 | laundrynet | 洗濯ネット | 生活用品 | batch:1941 | styles:16bit
-1945 | lintroller | 粘着クリーナー | 生活用品 | batch:1941 | styles:16bit
-1946 | toiletbrush | トイレブラシ | 生活用品 | batch:1941 | styles:16bit
-1947 | doorchain | ドアチェーン | 生活用品 | batch:1941 | styles:16bit
-1948 | coolerbox | クーラーボックス | 道具 | batch:1941 | styles:16bit
-1949 | messkit | 飯ごう | 道具 | batch:1941 | styles:16bit
-1950 | tarpshelter | タープ | 道具 | batch:1941 | styles:16bit
-1951 | junglegym | ジャングルジム | 街の設備 | batch:1951 | styles:16bit
-1952 | horizontalbar | 鉄棒 | 街の設備 | batch:1951 | styles:16bit
-1953 | sandbox | 砂場 | 街の設備 | batch:1951 | styles:16bit
-1954 | streetbin | 公共ごみ箱 | 街の設備 | batch:1951 | styles:16bit
-1955 | towercrane | タワークレーン | 街の設備 | batch:1951 | styles:16bit
-1956 | subwayentrance | 地下鉄の入口 | 街の設備 | batch:1951 | styles:16bit
-1957 | satellitedish | パラボラアンテナ | 機器 | batch:1951 | styles:16bit
-1958 | elevatordoor | エレベーターの扉 | 街の設備 | batch:1951 | styles:16bit
-1959 | rubberboat | ゴムボート | 乗り物 | batch:1951 | styles:16bit
-1960 | rollercoaster | ジェットコースター | 乗り物 | batch:1951 | styles:16bit
-1961 | lynx | オオヤマネコ | 動物 | batch:1961 | styles:16bit
-1962 | waterbuffalo | スイギュウ | 動物 | batch:1961 | styles:16bit
-1963 | proboscismonkey | テングザル | 動物 | batch:1961 | styles:16bit
-1964 | mandarinduck | オシドリ | 動物 | batch:1961 | styles:16bit
-1965 | mackerel | サバ | 動物 | batch:1961 | styles:16bit
-1966 | angelfish | エンゼルフィッシュ | 動物 | batch:1961 | styles:16bit
-1967 | gurnard | ホウボウ | 動物 | batch:1961 | styles:16bit
-1968 | moray | ウツボ | 動物 | batch:1961 | styles:16bit
-1969 | newt | イモリ | 動物 | batch:1961 | styles:16bit
-1970 | divingbeetle | ゲンゴロウ | 動物 | batch:1961 | styles:16bit
-1971 | zucchini | ズッキーニ | 食べ物 | batch:1971 | styles:16bit
-1972 | radish | ラディッシュ | 食べ物 | batch:1971 | styles:16bit
-1973 | bokchoy | チンゲンサイ | 食べ物 | batch:1971 | styles:16bit
-1974 | parsley | パセリ | 食べ物 | batch:1971 | styles:16bit
-1975 | adzukibean | 小豆 | 食べ物 | batch:1971 | styles:16bit
-1976 | breadroll | バターロール | 食べ物 | batch:1971 | styles:16bit
-1977 | rusk | ラスク | 食べ物 | batch:1971 | styles:16bit
-1978 | friedtofu | 油揚げ | 食べ物 | batch:1971 | styles:16bit
-1979 | potatosalad | ポテトサラダ | 食べ物 | batch:1971 | styles:16bit
-1980 | dryspaghetti | スパゲッティの乾麺 | 食べ物 | batch:1971 | styles:16bit
-1981 | daffodil | スイセン | 自然 | batch:1981 | styles:16bit
-1982 | dandelionflower | タンポポの花 | 自然 | batch:1981 | styles:16bit
-1983 | pansy | パンジー | 自然 | batch:1981 | styles:16bit
-1984 | rosemary | ローズマリー | 自然 | batch:1981 | styles:16bit
-1985 | snakeplant | サンセベリア | 自然 | batch:1981 | styles:16bit
-1986 | hail | ひょう | 効果 | batch:1981 | styles:16bit
-1987 | meteorite | 隕石 | 自然 | batch:1981 | styles:16bit
-1988 | comet | 彗星 | 自然 | batch:1981 | styles:16bit
-1989 | blackhole | ブラックホール | 自然 | batch:1981 | styles:16bit
-1990 | fissure | 地割れ | 地形 | batch:1981 | styles:16bit
-1991 | cryingface | 泣き顔 | Web UI | batch:1991 | styles:16bit
-1992 | angryface | 怒り顔 | Web UI | batch:1991 | styles:16bit
-1993 | surprisedface | 驚き顔 | Web UI | batch:1991 | styles:16bit
-1994 | peacehand | ピースサイン | Web UI | batch:1991 | styles:16bit
-1995 | handshake | 握手 | Web UI | batch:1991 | styles:16bit
-1996 | autoplay | 自動再生 | Web UI | batch:1991 | styles:16bit
-1997 | swipe | 横スワイプ | Web UI | batch:1991 | styles:16bit
-1998 | pinch | ピンチ操作 | Web UI | batch:1991 | styles:16bit
-1999 | guidesnap | ガイドに吸着 | Web UI | batch:1991 | styles:16bit
-2000 | sidebar | サイドバー | Web UI | batch:1991 | styles:16bit
+1701 | dressshirt | ワイシャツ | 衣類 | batch:1701 | styles:8bit,16bit,mono,hi,iso
+1702 | hoodie | パーカー | 衣類 | batch:1701 | styles:8bit,16bit,mono,hi,iso
+1703 | dress | ワンピース | 衣類 | batch:1701 | styles:8bit,16bit,mono,hi,iso
+1704 | shorts | 半ズボン | 衣類 | batch:1701 | styles:8bit,16bit,mono,hi,iso
+1705 | apron | エプロン | 衣類 | batch:1701 | styles:8bit,16bit,mono,hi,iso
+1706 | thongsandal | ビーチサンダル | 衣類 | batch:1701 | styles:8bit,16bit,mono,hi,iso
+1707 | slipper | スリッパ | 衣類 | batch:1701 | styles:8bit,16bit,mono,hi,iso
+1708 | strawhat | 麦わら帽子 | 衣類 | batch:1701 | styles:8bit,16bit,mono,hi,iso
+1709 | scarf | マフラー | 衣類 | batch:1701 | styles:8bit,16bit,mono,hi,iso
+1710 | sunglasses | サングラス | 衣類 | batch:1701 | styles:8bit,16bit,mono,hi,iso
+1711 | hairclip | ヘアピン | 生活用品 | batch:1711 | styles:8bit,16bit,mono,hi,iso
+1712 | dentalfloss | デンタルフロス | 生活用品 | batch:1711 | styles:8bit,16bit,mono,hi,iso
+1713 | powdercompact | コンパクトパウダー | 生活用品 | batch:1711 | styles:8bit,16bit,mono,hi,iso
+1714 | makeupbrush | メイクブラシ | 生活用品 | batch:1711 | styles:8bit,16bit,mono,hi,iso
+1715 | washbowl | 洗面器 | 生活用品 | batch:1711 | styles:8bit,16bit,mono,hi,iso
+1716 | garbagebag | ごみ袋 | 生活用品 | batch:1711 | styles:8bit,16bit,mono,hi,iso
+1717 | hotwaterbottle | 湯たんぽ | 生活用品 | batch:1711 | styles:8bit,16bit,mono,hi,iso
+1718 | pocketwatch | 懐中時計 | 道具 | batch:1711 | styles:8bit,16bit,mono,hi,iso
+1719 | sleepingbag | 寝袋 | 道具 | batch:1711 | styles:8bit,16bit,mono,hi,iso
+1720 | watercanister | ポリタンク | 道具 | batch:1711 | styles:8bit,16bit,mono,hi,iso
+1721 | kitchentimer | キッチンタイマー | 道具 | batch:1721 | styles:8bit,16bit,mono,hi,iso
+1722 | ricepaddle | しゃもじ | 道具 | batch:1721 | styles:8bit,16bit,mono,hi,iso
+1723 | steamerbasket | せいろ | 道具 | batch:1721 | styles:8bit,16bit,mono,hi,iso
+1724 | servingtray | お盆 | 道具 | batch:1721 | styles:8bit,16bit,mono,hi,iso
+1725 | papertowels | キッチンペーパー | 生活用品 | batch:1721 | styles:8bit,16bit,mono,hi,iso
+1726 | canopener | 缶切り | 道具 | batch:1721 | styles:8bit,16bit,mono,hi,iso
+1727 | icecreamscoop | アイスディッシャー | 道具 | batch:1721 | styles:8bit,16bit,mono,hi,iso
+1728 | citruspress | レモン絞り器 | 道具 | batch:1721 | styles:8bit,16bit,mono,hi,iso
+1729 | handmixer | ハンドミキサー | 家電 | batch:1721 | styles:8bit,16bit,mono,hi,iso
+1730 | foodcontainer | 保存容器 | 生活用品 | batch:1721 | styles:8bit,16bit,mono,hi,iso
+1731 | bullwhip | 鞭 | 装備 | batch:1731 | styles:8bit,16bit,mono,hi,iso
+1732 | nunchaku | ヌンチャク | 装備 | batch:1731 | styles:8bit,16bit,mono,hi,iso
+1733 | witchhat | 魔女の帽子 | 装備 | batch:1731 | styles:8bit,16bit,mono,hi,iso
+1734 | saddle | 馬の鞍 | 装備 | batch:1731 | styles:8bit,16bit,mono,hi,iso
+1735 | kunai | クナイ | 装備 | batch:1731 | styles:8bit,16bit,mono,hi,iso
+1736 | revolver | リボルバー | 装備 | batch:1731 | styles:8bit,16bit,mono,hi,iso
+1737 | chessking | チェスのキング | 道具 | batch:1731 | styles:8bit,16bit,mono,hi,iso
+1738 | chessqueen | チェスのクイーン | 道具 | batch:1731 | styles:8bit,16bit,mono,hi,iso
+1739 | chessrook | チェスのルーク | 道具 | batch:1731 | styles:8bit,16bit,mono,hi,iso
+1740 | chessbishop | チェスのビショップ | 道具 | batch:1731 | styles:8bit,16bit,mono,hi,iso
+1741 | iceberg | 氷山 | 地形 | batch:1741 | styles:8bit,16bit,mono,hi,iso
+1742 | marsh | 沼 | 地形 | batch:1741 | styles:8bit,16bit,mono,hi,iso
+1743 | dirtpath | 土の道 | 地形 | batch:1741 | styles:8bit,16bit,mono,hi,iso
+1744 | quicksand | 流砂 | 地形 | batch:1741 | styles:8bit,16bit,mono,hi,iso
+1745 | ripple | 波紋 | 効果 | batch:1741 | styles:8bit,16bit,mono,hi,iso
+1746 | dustpuff | 砂ぼこり | 効果 | batch:1741 | styles:8bit,16bit,mono,hi,iso
+1747 | rainfall | 雨 | 効果 | batch:1741 | styles:8bit,16bit,mono,hi,iso
+1748 | snowfall | 雪 | 効果 | batch:1741 | styles:8bit,16bit,mono,hi,iso
+1749 | fog | 霧 | 効果 | batch:1741 | styles:8bit,16bit,mono,hi,iso
+1750 | breeze | 風 | 効果 | batch:1741 | styles:8bit,16bit,mono,hi,iso
+1751 | vinylrecord | レコード | 機器 | batch:1751 | styles:8bit,16bit,mono,hi,iso
+1752 | turntable | レコードプレーヤー | 機器 | batch:1751 | styles:8bit,16bit,mono,hi,iso
+1753 | videocassette | ビデオテープ | 機器 | batch:1751 | styles:8bit,16bit,mono,hi,iso
+1754 | powerbank | モバイルバッテリー | 機器 | batch:1751 | styles:8bit,16bit,mono,hi,iso
+1755 | electricguitar | エレキギター | 楽器 | batch:1751 | styles:8bit,16bit,mono,hi,iso
+1756 | drumkit | ドラムセット | 楽器 | batch:1751 | styles:8bit,16bit,mono,hi,iso
+1757 | musicstand | 譜面台 | 楽器 | batch:1751 | styles:8bit,16bit,mono,hi,iso
+1758 | clarinet | クラリネット | 楽器 | batch:1751 | styles:8bit,16bit,mono,hi,iso
+1759 | flute | フルート | 楽器 | batch:1751 | styles:8bit,16bit,mono,hi,iso
+1760 | panpipes | パンフルート | 楽器 | batch:1751 | styles:8bit,16bit,mono,hi,iso
+1761 | tyrannosaurus | ティラノサウルス | 動物 | batch:1761 | styles:8bit,16bit,mono,hi,iso
+1762 | triceratops | トリケラトプス | 動物 | batch:1761 | styles:8bit,16bit,mono,hi,iso
+1763 | brachiosaurus | ブラキオサウルス | 動物 | batch:1761 | styles:8bit,16bit,mono,hi,iso
+1764 | stegosaurus | ステゴサウルス | 動物 | batch:1761 | styles:8bit,16bit,mono,hi,iso
+1765 | pteranodon | プテラノドン | 動物 | batch:1761 | styles:8bit,16bit,mono,hi,iso
+1766 | ankylosaurus | アンキロサウルス | 動物 | batch:1761 | styles:8bit,16bit,mono,hi,iso
+1767 | velociraptor | ヴェロキラプトル | 動物 | batch:1761 | styles:8bit,16bit,mono,hi,iso
+1768 | plesiosaurus | プレシオサウルス | 動物 | batch:1761 | styles:8bit,16bit,mono,hi,iso
+1769 | mammoth | マンモス | 動物 | batch:1761 | styles:8bit,16bit,mono,hi,iso
+1770 | sabertooth | サーベルタイガー | 動物 | batch:1761 | styles:8bit,16bit,mono,hi,iso
+1771 | papaya | パパイア | 食べ物 | batch:1771 | styles:8bit,16bit,mono,hi,iso
+1772 | durian | ドリアン | 食べ物 | batch:1771 | styles:8bit,16bit,mono,hi,iso
+1773 | grapefruit | グレープフルーツ | 食べ物 | batch:1771 | styles:8bit,16bit,mono,hi,iso
+1774 | passionfruit | パッションフルーツ | 食べ物 | batch:1771 | styles:8bit,16bit,mono,hi,iso
+1775 | cacao | カカオの実 | 食べ物 | batch:1771 | styles:8bit,16bit,mono,hi,iso
+1776 | artichoke | アーティチョーク | 食べ物 | batch:1771 | styles:8bit,16bit,mono,hi,iso
+1777 | beansprout | もやし | 食べ物 | batch:1771 | styles:8bit,16bit,mono,hi,iso
+1778 | taro | 里芋 | 食べ物 | batch:1771 | styles:8bit,16bit,mono,hi,iso
+1779 | buttonmushroom | マッシュルーム | 食べ物 | batch:1771 | styles:8bit,16bit,mono,hi,iso
+1780 | peanutbutter | ピーナッツバター | 食べ物 | batch:1771 | styles:8bit,16bit,mono,hi,iso
+1781 | tamagoyaki | 卵焼き | 食べ物 | batch:1781 | styles:8bit,16bit,mono,hi,iso
+1782 | salmonroe | いくら | 食べ物 | batch:1781 | styles:8bit,16bit,mono,hi,iso
+1783 | driedplum | 梅干し | 食べ物 | batch:1781 | styles:8bit,16bit,mono,hi,iso
+1784 | hamburgsteak | ハンバーグ | 食べ物 | batch:1781 | styles:8bit,16bit,mono,hi,iso
+1785 | soba | ざるそば | 食べ物 | batch:1781 | styles:8bit,16bit,mono,hi,iso
+1786 | kamaboko | かまぼこ | 食べ物 | batch:1781 | styles:8bit,16bit,mono,hi,iso
+1787 | porkbun | 肉まん | 食べ物 | batch:1781 | styles:8bit,16bit,mono,hi,iso
+1788 | creambun | クリームパン | 食べ物 | batch:1781 | styles:8bit,16bit,mono,hi,iso
+1789 | yokan | ようかん | 食べ物 | batch:1781 | styles:8bit,16bit,mono,hi,iso
+1790 | flatbread | ナン | 食べ物 | batch:1781 | styles:8bit,16bit,mono,hi,iso
+1791 | analogstick | アナログスティック | ゲームUI | batch:1791 | styles:8bit,16bit,mono,hi,iso
+1792 | leaderboard | ランキング | ゲームUI | batch:1791 | styles:8bit,16bit,mono,hi,iso
+1793 | crouch | しゃがむ | ゲームUI | batch:1791 | styles:8bit,16bit,mono,hi,iso
+1794 | sleepstatus | 睡眠状態 | ゲームUI | batch:1791 | styles:8bit,16bit,mono,hi,iso
+1795 | vibrate | バイブレーション | Web UI | batch:1791 | styles:8bit,16bit,mono,hi,iso
+1796 | notificationsoff | 通知オフ | Web UI | batch:1791 | styles:8bit,16bit,mono,hi,iso
+1797 | unlink | リンク解除 | Web UI | batch:1791 | styles:8bit,16bit,mono,hi,iso
+1798 | lasso | 投げなわ選択 | Web UI | batch:1791 | styles:8bit,16bit,mono,hi,iso
+1799 | indent | インデント | Web UI | batch:1791 | styles:8bit,16bit,mono,hi,iso
+1800 | tableview | 表形式 | Web UI | batch:1791 | styles:8bit,16bit,mono,hi,iso
+1801 | unicorn | ユニコーン | 魔物 | batch:1801 | styles:8bit,16bit,mono,hi,iso
+1802 | mermaid | 人魚 | 魔物 | batch:1801 | styles:8bit,16bit,mono,hi,iso
+1803 | fairy | 妖精 | 魔物 | batch:1801 | styles:8bit,16bit,mono,hi,iso
+1804 | mummy | ミイラ | 魔物 | batch:1801 | styles:8bit,16bit,mono,hi,iso
+1805 | alien | 宇宙人 | 魔物 | batch:1801 | styles:8bit,16bit,mono,hi,iso
+1806 | yak | ヤク | 動物 | batch:1801 | styles:8bit,16bit,mono,hi,iso
+1807 | gazelle | ガゼル | 動物 | batch:1801 | styles:8bit,16bit,mono,hi,iso
+1808 | turkey | シチメンチョウ | 動物 | batch:1801 | styles:8bit,16bit,mono,hi,iso
+1809 | falcon | ハヤブサ | 動物 | batch:1801 | styles:8bit,16bit,mono,hi,iso
+1810 | horseshoecrab | カブトガニ | 動物 | batch:1801 | styles:8bit,16bit,mono,hi,iso
+1811 | piranha | ピラニア | 動物 | batch:1811 | styles:8bit,16bit,mono,hi,iso
+1812 | sardine | イワシ | 動物 | batch:1811 | styles:8bit,16bit,mono,hi,iso
+1813 | oyster | カキ貝 | 動物 | batch:1811 | styles:8bit,16bit,mono,hi,iso
+1814 | hornet | スズメバチ | 動物 | batch:1811 | styles:8bit,16bit,mono,hi,iso
+1815 | bagworm | ミノムシ | 動物 | batch:1811 | styles:8bit,16bit,mono,hi,iso
+1816 | cherrytree | 桜の木 | 自然 | batch:1811 | styles:8bit,16bit,mono,hi,iso
+1817 | pinetree | 松の木 | 自然 | batch:1811 | styles:8bit,16bit,mono,hi,iso
+1818 | moss | 苔 | 自然 | batch:1811 | styles:8bit,16bit,mono,hi,iso
+1819 | seaweed | 海藻 | 自然 | batch:1811 | styles:8bit,16bit,mono,hi,iso
+1820 | flowerbud | つぼみ | 自然 | batch:1811 | styles:8bit,16bit,mono,hi,iso
+1821 | carnation | カーネーション | 自然 | batch:1821 | styles:8bit,16bit,mono,hi,iso
+1822 | rapeseed | 菜の花 | 自然 | batch:1821 | styles:8bit,16bit,mono,hi,iso
+1823 | aloe | アロエ | 自然 | batch:1821 | styles:8bit,16bit,mono,hi,iso
+1824 | camellia | ツバキ | 自然 | batch:1821 | styles:8bit,16bit,mono,hi,iso
+1825 | branchcoral | 枝サンゴ | 自然 | batch:1821 | styles:8bit,16bit,mono,hi,iso
+1826 | clay | 粘土 | 素材 | batch:1821 | styles:8bit,16bit,mono,hi,iso
+1827 | amber | 琥珀 | 素材 | batch:1821 | styles:8bit,16bit,mono,hi,iso
+1828 | obsidian | 黒曜石 | 素材 | batch:1821 | styles:8bit,16bit,mono,hi,iso
+1829 | fossil | 化石 | 素材 | batch:1821 | styles:8bit,16bit,mono,hi,iso
+1830 | sandpile | 砂の山 | 素材 | batch:1821 | styles:8bit,16bit,mono,hi,iso
+1831 | firewood | 薪 | 素材 | batch:1831 | styles:8bit,16bit,mono,hi,iso
+1832 | elbowpipe | 曲がり管 | 素材 | batch:1831 | styles:8bit,16bit,mono,hi,iso
+1833 | copperwire | 銅線 | 素材 | batch:1831 | styles:8bit,16bit,mono,hi,iso
+1834 | propeller | プロペラ | 素材 | batch:1831 | styles:8bit,16bit,mono,hi,iso
+1835 | tire | タイヤ | 素材 | batch:1831 | styles:8bit,16bit,mono,hi,iso
+1836 | bugnet | 虫取り網 | 道具 | batch:1831 | styles:8bit,16bit,mono,hi,iso
+1837 | fishingreel | 釣り用リール | 道具 | batch:1831 | styles:8bit,16bit,mono,hi,iso
+1838 | wickerbasket | 手提げかご | 道具 | batch:1831 | styles:8bit,16bit,mono,hi,iso
+1839 | earthenjar | 壺 | 道具 | batch:1831 | styles:8bit,16bit,mono,hi,iso
+1840 | cork | コルク栓 | 素材 | batch:1831 | styles:8bit,16bit,mono,hi,iso
+1841 | chainsaw | チェーンソー | 道具 | batch:1841 | styles:8bit,16bit,mono,hi,iso
+1842 | scissorjack | ジャッキ | 道具 | batch:1841 | styles:8bit,16bit,mono,hi,iso
+1843 | unicycle | 一輪車 | スポーツ | batch:1841 | styles:8bit,16bit,mono,hi,iso
+1844 | lawnmower | 芝刈り機 | 道具 | batch:1841 | styles:8bit,16bit,mono,hi,iso
+1845 | benchvise | 万力 | 道具 | batch:1841 | styles:8bit,16bit,mono,hi,iso
+1846 | hotel | ホテル | 建物 | batch:1841 | styles:8bit,16bit,mono,hi,iso
+1847 | postoffice | 郵便局 | 建物 | batch:1841 | styles:8bit,16bit,mono,hi,iso
+1848 | pharmacy | 薬局 | 建物 | batch:1841 | styles:8bit,16bit,mono,hi,iso
+1849 | silo | サイロ | 建物 | batch:1841 | styles:8bit,16bit,mono,hi,iso
+1850 | watchtower | 見張り塔 | 建物 | batch:1841 | styles:8bit,16bit,mono,hi,iso
+1851 | flyingsaucer | 空飛ぶ円盤 | 乗り物 | batch:1851 | styles:8bit,16bit,mono,hi,iso
+1852 | tank | 戦車 | 乗り物 | batch:1851 | styles:8bit,16bit,mono,hi,iso
+1853 | harvester | コンバイン | 乗り物 | batch:1851 | styles:8bit,16bit,mono,hi,iso
+1854 | sled | そり | 乗り物 | batch:1851 | styles:8bit,16bit,mono,hi,iso
+1855 | chairlift | スキーリフト | 乗り物 | batch:1851 | styles:8bit,16bit,mono,hi,iso
+1856 | washboard | 洗濯板 | 生活用品 | batch:1851 | styles:8bit,16bit,mono,hi,iso
+1857 | ironingboard | アイロン台 | 生活用品 | batch:1851 | styles:8bit,16bit,mono,hi,iso
+1858 | windowblinds | ブラインド | 家具 | batch:1851 | styles:8bit,16bit,mono,hi,iso
+1859 | doorknob | ドアノブ | 生活用品 | batch:1851 | styles:8bit,16bit,mono,hi,iso
+1860 | powerstrip | 電源タップ | 生活用品 | batch:1851 | styles:8bit,16bit,mono,hi,iso
+1861 | marker | マーカーペン | 文房具 | batch:1861 | styles:8bit,16bit,mono,hi,iso
+1862 | chalk | チョーク | 文房具 | batch:1861 | styles:8bit,16bit,mono,hi,iso
+1863 | correctiontape | 修正テープ | 文房具 | batch:1861 | styles:8bit,16bit,mono,hi,iso
+1864 | stickynote | 付箋 | 文房具 | batch:1861 | styles:8bit,16bit,mono,hi,iso
+1865 | newspaper | 新聞 | 生活用品 | batch:1861 | styles:8bit,16bit,mono,hi,iso
+1866 | sugarcube | 角砂糖 | 食べ物 | batch:1861 | styles:8bit,16bit,mono,hi,iso
+1867 | jam | ジャム | 食べ物 | batch:1861 | styles:8bit,16bit,mono,hi,iso
+1868 | cookingoil | 食用油 | 食べ物 | batch:1861 | styles:8bit,16bit,mono,hi,iso
+1869 | flour | 小麦粉 | 食べ物 | batch:1861 | styles:8bit,16bit,mono,hi,iso
+1870 | macaroni | マカロニ | 食べ物 | batch:1861 | styles:8bit,16bit,mono,hi,iso
+1871 | fruitjelly | ゼリー | 食べ物 | batch:1871 | styles:8bit,16bit,mono,hi,iso
+1872 | applepie | アップルパイ | 食べ物 | batch:1871 | styles:8bit,16bit,mono,hi,iso
+1873 | peas | グリーンピース | 食べ物 | batch:1871 | styles:8bit,16bit,mono,hi,iso
+1874 | beetroot | ビーツ | 食べ物 | batch:1871 | styles:8bit,16bit,mono,hi,iso
+1875 | shimeji | しめじ | 食べ物 | batch:1871 | styles:8bit,16bit,mono,hi,iso
+1876 | cornflakes | コーンフレーク | 食べ物 | batch:1871 | styles:8bit,16bit,mono,hi,iso
+1877 | yogurt | ヨーグルト | 食べ物 | batch:1871 | styles:8bit,16bit,mono,hi,iso
+1878 | bubbletea | タピオカミルクティー | 飲み物 | batch:1871 | styles:8bit,16bit,mono,hi,iso
+1879 | cola | コーラ | 飲み物 | batch:1871 | styles:8bit,16bit,mono,hi,iso
+1880 | blacktea | 紅茶 | 飲み物 | batch:1871 | styles:8bit,16bit,mono,hi,iso
+1881 | impact | 打撃の衝撃 | 効果 | batch:1881 | styles:8bit,16bit,mono,hi,iso
+1882 | barrier | バリア | 効果 | batch:1881 | styles:8bit,16bit,mono,hi,iso
+1883 | laserbeam | レーザー | 効果 | batch:1881 | styles:8bit,16bit,mono,hi,iso
+1884 | confetti | 紙吹雪 | 効果 | batch:1881 | styles:8bit,16bit,mono,hi,iso
+1885 | springpad | ばね床 | 道具 | batch:1881 | styles:8bit,16bit,mono,hi,iso
+1886 | domino | ドミノ牌 | おもちゃ | batch:1881 | styles:8bit,16bit,mono,hi,iso
+1887 | pokerchip | ポーカーチップ | 遊び | batch:1881 | styles:8bit,16bit,mono,hi,iso
+1888 | shogipiece | 将棋の駒 | 遊び | batch:1881 | styles:8bit,16bit,mono,hi,iso
+1889 | dart | ダーツの矢 | スポーツ | batch:1881 | styles:8bit,16bit,mono,hi,iso
+1890 | poolball | ビリヤード球 | スポーツ | batch:1881 | styles:8bit,16bit,mono,hi,iso
+1891 | usergroup | グループ | Web UI | batch:1891 | styles:8bit,16bit,mono,hi,iso
+1892 | hashtag | ハッシュタグ | Web UI | batch:1891 | styles:8bit,16bit,mono,hi,iso
+1893 | atsign | アットマーク | Web UI | batch:1891 | styles:8bit,16bit,mono,hi,iso
+1894 | subtitles | 字幕 | Web UI | batch:1891 | styles:8bit,16bit,mono,hi,iso
+1895 | accessibility | アクセシビリティ | Web UI | batch:1891 | styles:8bit,16bit,mono,hi,iso
+1896 | qrcode | QRコード | Web UI | batch:1891 | styles:8bit,16bit,mono,hi,iso
+1897 | edit | 編集 | Web UI | batch:1891 | styles:8bit,16bit,mono,hi,iso
+1898 | applause | 拍手 | Web UI | batch:1891 | styles:8bit,16bit,mono,hi,iso
+1899 | quotation | 引用 | Web UI | batch:1891 | styles:8bit,16bit,mono,hi,iso
+1900 | speedometer | 速度計 | Web UI | batch:1891 | styles:8bit,16bit,mono,hi,iso
+1901 | pressureplate | 感圧スイッチ | 道具 | batch:1901 | styles:8bit,16bit,mono,hi,iso
+1902 | trapdoor | 床下扉 | 背景 | batch:1901 | styles:8bit,16bit,mono,hi,iso
+1903 | conveyor | ベルトコンベア | 道具 | batch:1901 | styles:8bit,16bit,mono,hi,iso
+1904 | farmgate | 牧場の門 | 背景 | batch:1901 | styles:8bit,16bit,mono,hi,iso
+1905 | scarecrow | かかし | 道具 | batch:1901 | styles:8bit,16bit,mono,hi,iso
+1906 | barbedwire | 有刺鉄線 | 素材 | batch:1901 | styles:8bit,16bit,mono,hi,iso
+1907 | steeldrum | ドラム缶 | 素材 | batch:1901 | styles:8bit,16bit,mono,hi,iso
+1908 | mooringpost | 船の係留柱 | 街の設備 | batch:1901 | styles:8bit,16bit,mono,hi,iso
+1909 | pier | 桟橋 | 地形 | batch:1901 | styles:8bit,16bit,mono,hi,iso
+1910 | buoy | 航路ブイ | 街の設備 | batch:1901 | styles:8bit,16bit,mono,hi,iso
+1911 | gasbottle | ガスボンベ | 道具 | batch:1911 | styles:8bit,16bit,mono,hi,iso
+1912 | gatevalve | 仕切り弁 | 道具 | batch:1911 | styles:8bit,16bit,mono,hi,iso
+1913 | piston | エンジンピストン | 素材 | batch:1911 | styles:8bit,16bit,mono,hi,iso
+1914 | woodscrew | 木ねじ | 素材 | batch:1911 | styles:8bit,16bit,mono,hi,iso
+1915 | flatwasher | 平座金 | 素材 | batch:1911 | styles:8bit,16bit,mono,hi,iso
+1916 | whetstone | 砥石 | 道具 | batch:1911 | styles:8bit,16bit,mono,hi,iso
+1917 | tweezers | ピンセット | 道具 | batch:1911 | styles:8bit,16bit,mono,hi,iso
+1918 | pipewrench | パイプレンチ | 道具 | batch:1911 | styles:8bit,16bit,mono,hi,iso
+1919 | staplegun | タッカー | 道具 | batch:1911 | styles:8bit,16bit,mono,hi,iso
+1920 | hosereel | ホースリール | 道具 | batch:1911 | styles:8bit,16bit,mono,hi,iso
+1921 | skis | スキー板 | スポーツ | batch:1921 | styles:8bit,16bit,mono,hi,iso
+1922 | surfboard | サーフボード | スポーツ | batch:1921 | styles:8bit,16bit,mono,hi,iso
+1923 | boxingglove | ボクシンググローブ | スポーツ | batch:1921 | styles:8bit,16bit,mono,hi,iso
+1924 | hurdle | ハードル | スポーツ | batch:1921 | styles:8bit,16bit,mono,hi,iso
+1925 | baton | リレーバトン | スポーツ | batch:1921 | styles:8bit,16bit,mono,hi,iso
+1926 | hockeystick | アイスホッケーのスティック | スポーツ | batch:1921 | styles:8bit,16bit,mono,hi,iso
+1927 | hockeypuck | アイスホッケーのパック | スポーツ | batch:1921 | styles:8bit,16bit,mono,hi,iso
+1928 | curlingstone | カーリングストーン | スポーツ | batch:1921 | styles:8bit,16bit,mono,hi,iso
+1929 | yogamat | ヨガマット | スポーツ | batch:1921 | styles:8bit,16bit,mono,hi,iso
+1930 | pommelhorse | あん馬 | スポーツ | batch:1921 | styles:8bit,16bit,mono,hi,iso
+1931 | liver | 肝臓 | からだ | batch:1931 | styles:8bit,16bit,mono,hi,iso
+1932 | kidneys | 腎臓 | からだ | batch:1931 | styles:8bit,16bit,mono,hi,iso
+1933 | nose | 鼻 | からだ | batch:1931 | styles:8bit,16bit,mono,hi,iso
+1934 | lips | 唇 | からだ | batch:1931 | styles:8bit,16bit,mono,hi,iso
+1935 | redcell | 赤血球 | 理科 | batch:1931 | styles:8bit,16bit,mono,hi,iso
+1936 | virus | ウイルス | 理科 | batch:1931 | styles:8bit,16bit,mono,hi,iso
+1937 | bloodpressure | 血圧計 | 医療 | batch:1931 | styles:8bit,16bit,mono,hi,iso
+1938 | xray | レントゲン写真 | 医療 | batch:1931 | styles:8bit,16bit,mono,hi,iso
+1939 | petridish | シャーレ | 理科 | batch:1931 | styles:8bit,16bit,mono,hi,iso
+1940 | spiritlamp | アルコールランプ | 理科 | batch:1931 | styles:8bit,16bit,mono,hi,iso
+1941 | scrubbrush | たわし | 生活用品 | batch:1941 | styles:8bit,16bit,mono,hi,iso
+1942 | rubberglove | ゴム手袋 | 生活用品 | batch:1941 | styles:8bit,16bit,mono,hi,iso
+1943 | featherduster | はたき | 生活用品 | batch:1941 | styles:8bit,16bit,mono,hi,iso
+1944 | laundrynet | 洗濯ネット | 生活用品 | batch:1941 | styles:8bit,16bit,mono,hi,iso
+1945 | lintroller | 粘着クリーナー | 生活用品 | batch:1941 | styles:8bit,16bit,mono,hi,iso
+1946 | toiletbrush | トイレブラシ | 生活用品 | batch:1941 | styles:8bit,16bit,mono,hi,iso
+1947 | doorchain | ドアチェーン | 生活用品 | batch:1941 | styles:8bit,16bit,mono,hi,iso
+1948 | coolerbox | クーラーボックス | 道具 | batch:1941 | styles:8bit,16bit,mono,hi,iso
+1949 | messkit | 飯ごう | 道具 | batch:1941 | styles:8bit,16bit,mono,hi,iso
+1950 | tarpshelter | タープ | 道具 | batch:1941 | styles:8bit,16bit,mono,hi,iso
+1951 | junglegym | ジャングルジム | 街の設備 | batch:1951 | styles:8bit,16bit,mono,hi,iso
+1952 | horizontalbar | 鉄棒 | 街の設備 | batch:1951 | styles:8bit,16bit,mono,hi,iso
+1953 | sandbox | 砂場 | 街の設備 | batch:1951 | styles:8bit,16bit,mono,hi,iso
+1954 | streetbin | 公共ごみ箱 | 街の設備 | batch:1951 | styles:8bit,16bit,mono,hi,iso
+1955 | towercrane | タワークレーン | 街の設備 | batch:1951 | styles:8bit,16bit,mono,hi,iso
+1956 | subwayentrance | 地下鉄の入口 | 街の設備 | batch:1951 | styles:8bit,16bit,mono,hi,iso
+1957 | satellitedish | パラボラアンテナ | 機器 | batch:1951 | styles:8bit,16bit,mono,hi,iso
+1958 | elevatordoor | エレベーターの扉 | 街の設備 | batch:1951 | styles:8bit,16bit,mono,hi,iso
+1959 | rubberboat | ゴムボート | 乗り物 | batch:1951 | styles:8bit,16bit,mono,hi,iso
+1960 | rollercoaster | ジェットコースター | 乗り物 | batch:1951 | styles:8bit,16bit,mono,hi,iso
+1961 | lynx | オオヤマネコ | 動物 | batch:1961 | styles:8bit,16bit,mono,hi,iso
+1962 | waterbuffalo | スイギュウ | 動物 | batch:1961 | styles:8bit,16bit,mono,hi,iso
+1963 | proboscismonkey | テングザル | 動物 | batch:1961 | styles:8bit,16bit,mono,hi,iso
+1964 | mandarinduck | オシドリ | 動物 | batch:1961 | styles:8bit,16bit,mono,hi,iso
+1965 | mackerel | サバ | 動物 | batch:1961 | styles:8bit,16bit,mono,hi,iso
+1966 | angelfish | エンゼルフィッシュ | 動物 | batch:1961 | styles:8bit,16bit,mono,hi,iso
+1967 | gurnard | ホウボウ | 動物 | batch:1961 | styles:8bit,16bit,mono,hi,iso
+1968 | moray | ウツボ | 動物 | batch:1961 | styles:8bit,16bit,mono,hi,iso
+1969 | newt | イモリ | 動物 | batch:1961 | styles:8bit,16bit,mono,hi,iso
+1970 | divingbeetle | ゲンゴロウ | 動物 | batch:1961 | styles:8bit,16bit,mono,hi,iso
+1971 | zucchini | ズッキーニ | 食べ物 | batch:1971 | styles:8bit,16bit,mono,hi,iso
+1972 | radish | ラディッシュ | 食べ物 | batch:1971 | styles:8bit,16bit,mono,hi,iso
+1973 | bokchoy | チンゲンサイ | 食べ物 | batch:1971 | styles:8bit,16bit,mono,hi,iso
+1974 | parsley | パセリ | 食べ物 | batch:1971 | styles:8bit,16bit,mono,hi,iso
+1975 | adzukibean | 小豆 | 食べ物 | batch:1971 | styles:8bit,16bit,mono,hi,iso
+1976 | breadroll | バターロール | 食べ物 | batch:1971 | styles:8bit,16bit,mono,hi,iso
+1977 | rusk | ラスク | 食べ物 | batch:1971 | styles:8bit,16bit,mono,hi,iso
+1978 | friedtofu | 油揚げ | 食べ物 | batch:1971 | styles:8bit,16bit,mono,hi,iso
+1979 | potatosalad | ポテトサラダ | 食べ物 | batch:1971 | styles:8bit,16bit,mono,hi,iso
+1980 | dryspaghetti | スパゲッティの乾麺 | 食べ物 | batch:1971 | styles:8bit,16bit,mono,hi,iso
+1981 | daffodil | スイセン | 自然 | batch:1981 | styles:8bit,16bit,mono,hi,iso
+1982 | dandelionflower | タンポポの花 | 自然 | batch:1981 | styles:8bit,16bit,mono,hi,iso
+1983 | pansy | パンジー | 自然 | batch:1981 | styles:8bit,16bit,mono,hi,iso
+1984 | rosemary | ローズマリー | 自然 | batch:1981 | styles:8bit,16bit,mono,hi,iso
+1985 | snakeplant | サンセベリア | 自然 | batch:1981 | styles:8bit,16bit,mono,hi,iso
+1986 | hail | ひょう | 効果 | batch:1981 | styles:8bit,16bit,mono,hi,iso
+1987 | meteorite | 隕石 | 自然 | batch:1981 | styles:8bit,16bit,mono,hi,iso
+1988 | comet | 彗星 | 自然 | batch:1981 | styles:8bit,16bit,mono,hi,iso
+1989 | blackhole | ブラックホール | 自然 | batch:1981 | styles:8bit,16bit,mono,hi,iso
+1990 | fissure | 地割れ | 地形 | batch:1981 | styles:8bit,16bit,mono,hi,iso
+1991 | cryingface | 泣き顔 | Web UI | batch:1991 | styles:8bit,16bit,mono,hi,iso
+1992 | angryface | 怒り顔 | Web UI | batch:1991 | styles:8bit,16bit,mono,hi,iso
+1993 | surprisedface | 驚き顔 | Web UI | batch:1991 | styles:8bit,16bit,mono,hi,iso
+1994 | peacehand | ピースサイン | Web UI | batch:1991 | styles:8bit,16bit,mono,hi,iso
+1995 | handshake | 握手 | Web UI | batch:1991 | styles:8bit,16bit,mono,hi,iso
+1996 | autoplay | 自動再生 | Web UI | batch:1991 | styles:8bit,16bit,mono,hi,iso
+1997 | swipe | 横スワイプ | Web UI | batch:1991 | styles:8bit,16bit,mono,hi,iso
+1998 | pinch | ピンチ操作 | Web UI | batch:1991 | styles:8bit,16bit,mono,hi,iso
+1999 | guidesnap | ガイドに吸着 | Web UI | batch:1991 | styles:8bit,16bit,mono,hi,iso
+2000 | sidebar | サイドバー | Web UI | batch:1991 | styles:8bit,16bit,mono,hi,iso
