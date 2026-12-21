@@ -1,0 +1,3157 @@
+window.pixelBatch("781-hi",[
+function(){
+const bellringer_hi = (() => {
+  // 鐘楼の鐘つき　12fps・64コマ
+  const canvas = document.createElement("canvas");
+  const size = 160;
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const frameData = ctx.createImageData(size, size);
+  const data = new Uint32Array(frameData.data.buffer);
+  const palette = "451d2b 652d2b a3502a c17136 863e29 271226 777d9e 5d597d 423858 dbe7f2 b3c8dd 97a5c2 23203b e2984c efb76d f4fffa 4b1d32 100e1c 1c1729 292136 f5bf71 fdbd62 d48e55 b56b46 965040 fff5d7 9a4126 ffe8b8 be592a ffd98b 72302b ffd895 fff3c3 ef9b43 6c3343 481929 db7a2e ffe8ad ffd19e d76d4e aa4c43 7d3040 ffb27a eb9262 ffffff 48445a ffe2b6 393047 ff8e9f ce771e a95520 ffffe3 fff29a eca02b 843728 ffdc66 ffc438 532136 0e7d8e 0b5b73 e6fff5 a4f8da 62e4d2 10415a 31c2be 159fa6 0f223e 202c4b 171c37 526b90 394f75 2b3b60 101124".split(" ").map(hex => {
+    const n = parseInt(hex, 16);
+    return (0xff000000 | (n >> 16) | (n & 0xff00) | ((n & 255) << 16)) >>> 0;
+  });
+  const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+-*/:;()[]!";
+  function layer(x, y, w, dots) {
+    const rows = dots.trim().split("\n");
+    const pixels = new Uint32Array(w * rows.length);
+    rows.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) {
+        if (row[i] !== ".") pixels[j * w + i] = palette[alphabet.indexOf(row[i])];
+      }
+    });
+    return { x, y, w, h: rows.length, pixels };
+  }
+
+  const sandals = layer(18, 124, 62, `
+....................................0
+....................................01110
+....0...............................1222210110
+....01110...........................132223322401105
+....1222210110......................13222222222245
+....132223322401105................133322222222245
+....13222222222245.................032322223222245
+...133322222222245.................136776677677785
+...032322223222245.................1379AAAAAAAABC5
+...136776677677785.................1379AAAAAAAA000
+...1379AAAAAAAABC5................1D379AA9AAAAAE00
+...1379AAAAAAAA000................133799AA99AAAE0005
+..1D379AA9AAAAAE00................132799999AAAEE008780
+..133799AA99AAAE0005..............037F9999AAAAE00A9AA878
+..132799999AAAEE008780............1379999AAABAE00AAAAAAB8878
+..037F9999AAAAE00A9AA878.........03279AAABBBBEE00BBBBBBBAABC
+..1379999AAABAE00AAAAAAB8878.....0227ABBBB66BE000BBB6BB66B66C
+.03279AAABBBBEE00BBBBBBBAABC.....0247AB666666E00666767677667C
+.0227ABBBB66BE000BBB6BB66B66C....044767777777000788888888888C5
+.0247AB666666E00666767677667C....018CCCCCCCCC000CCCCCCCCCCCC55
+.044767777777000788888888888C5..051000000000000005500005555555
+.018CCCCCCCCC000CCCCCCCCCCCC55....505555555555555555555555555
+051000000000000005500005555555.....5555555555555555555555555
+..505555555555555555555555555
+...5555555555555555555555555
+`);
+
+  const brother = layer(14, 37, 61, `
+.............................1
+.....................111411113114440
+..................144333333332333322111
+................413333333333333222222240
+..............4433333333333333323222222410
+.............43D3333LL333333333333224222440
+...........4433333LLL333333334144441D1222440
+..........433333LLL3333333444DDDDDKKD31222440
+..........4333LLL33D33D344DKDDDD3DKD3334024440
+.........4333LL333333341KDD333DDKD3QQQQQQQQU410
+........4333LL33D3D3D4DD33DDDKDDQQQLLXXXaaaaQQQU
+.......43333L333DDD44DD3DDKKDDQQLLXXXXXXZaaaaSaSQU
+.......4333L333D3D1DKDDDKDDDQQLLXLLLZZZZ2ZZZZaSSSQZ
+......43333L33D3DD4KDDDD33QQLLLLLLZccdeedfI24ZZSSQZ
+......4333L33DDDD4KKD3DDDSLLLLZZ1111100010eeeeeZSQQZ
+.....43333L33D3D4D333D3SQLLXZZ113222241105555gfIZQQQZ
+.....1333L3333D4D33D3KSLLLXZ13332222244155gggggfIUQQZ
+.....133LL333331DDDK3QXLLXZ33222222244511111ggchfZQUZ
+....4333L333334KDDD3SLLLXZ3222222224511111111cchGIZZZ
+....13333333331DDD3QLLaZZ322222222411111ccccIcchheH
+....1333333334D33DSLLaZ1322222224441115ccciIIIchghfH
+....133333333433DSLLaZ1222222222555ccccciiiIiIcghdGH
+....1333333331DDSLLaZ05555224245ccccccciiiIIIIIcgdGIH
+....133333334DD2QXaaZJdcgg54445ccccccciiiiiIIIicchGIH
+....13333333433QXaaZ2eggddc0115cccccccciiiiIIIcdccGIHH
+....1323333342QXaaZ2Jjedkkc515cccccccccciiiiIccdcccef
+....1323333153QaaZ2Jljfecdcg05ccccccccccccicccccdcccdfG
+....122333333QaaZ2Illllddddg5fccccccmmccccccccccddddeG
+....022333333QSSZ24IllecdccdgdGccccmccmccccccccccdddG
+.....13323333UZZ141HlllecggghGgccccccccccccccc0ccddeG
+.....132333333333054HlleggggdGgccccccccccccc00iii00eG
+.....1222333233333355HlfhhhdeGgccccccccccc00iii000deG
+.....02222323333333333IlfGdGGggccccccccccccc00000ccfG
+......0222322333333333IlJfGGhhgghhccccccccccccccceefG
+......0222222323322334DHHlllfGhhdhhhhccccccccccdeefG
+.......02222222223234KDDDHlJllfGGhdhhhdhddddddeeeGG
+.......02LL222222244KDDDDDHlJlJlJfGhddhdddddeeeeGG
+........52LL222244KKKKDDDDDHHJJJJJJGGdeeeeeeffGGG
+......0..022LL44KKKKDDDDDDDDDHHJJJJJJfGGGGGGGGGG
+........111444LLKKKKKDKKDDDDDDDHHIIIJJIIIIIIHH10
+.........1DDKKKLLLKKDDDDDDDDDDDDDHHHIIIIIHHHH03210
+..........05DKDDDLLLDDDDDDDDDDDDDDDDHHHIHHHHH0224400
+............0DDDDD3LLLLLD3D3DDDDDDDDDDDHHHHH302222440
+.............05D3D33D333LLLLLLLL33D3333DDD333302244440
+...............00323333333333333LLLL3333333333522444440
+................1055322332233233322222222222223044444110
+...............4DDDD0552242222222222222222222222044441410
+..............4DDDDDDDD0555244422222422244444444544444115
+.............1DDDDDDDDDDDD50555444111144444441444044411110
+............4DDDDDDDDDDDDDDDD550555555111111111115444111100
+............1DDDDDDDDDDDDD3D3DDDD33333555555555555541111115
+...........1DDDDDDDDDDDDDDDDD3333333333333322222444111110005
+..........4DD3DDD3DDDDDDDDDDD3D3333333333322244444111111055
+.........4D3333DDDDDDDDDDDDDDD3DD3333333322444441411111105
+........133333DDD3DDDDDDDD3D3DD3D3333333222444444111111005
+.........1D33333D3DDDDDDDDDDDD3D3333333224424444411111105
+.........1D33333DDDDDDDDDDDD3D333333332222444444411111105
+.........133333D3DD3DDDDDDDD3DD3333332222442444444411105
+.........1D33333333D3DDDDDDDD333333222222224444441111105
+.........13333333333333333DDDDD333322222222444411151105
+.........133333333D3D3DD3D3333D3332222224444111DD251105
+.........1D33333D333333DDD3333D3222222224111KDDD215105
+.........13333333333333333333332222221141KKKDD32415105
+.........033333333333333333333322222221DDDDDD33410505
+..........0D333331333333333333322222221333DDD32411515
+..........1MNO33311113333DD33332222222122333D3444NNNO
+..........NPPPNNNNND3Q113DD33332222222022223NNNNNRRRRO
+..........NRRRRRRRRSSTQUNNNO3332222NNNNONNNNVVVVVVVVVY
+..........OVVVVVVVVSWLXUVVVVNNNNNNNVVVVVVVVVEVEEEEEEEY
+........1.1YYYYEMMQLLXXSZMEEEEEEMEEEMMMMMMMMMMMMMYYYY
+........1111140YYYYQXXaZNNNNNNNNNNNONNNNOOOOYYYYY15
+........1DKDDD31111UZSZZYYYYYYYYYYYYYYYYYYYY32444155
+........1DDD33DKK325DZPOO324411523222222132222444155
+........1KDD333324533MRYY344111522222222122224444155
+.......4bKDD322445333NROY4444115222D22220422242442205
+.......1KDD3244415333NNRO2444115322D22224122222444455
+.......1KDD3244151333MNRY2444105222DD22241322244441510
+.......1KKD324415132NRNRO44441052222D22241424444441505
+......1KKDD244153133NRVNRO2441152222D22220444442444255
+......1KDD3244153132NVENRY4444152222D222240444244444510
+......4DD33241533133NVEOVO4444152222DD22220444444441515
+......4D33224453313NRVY2NVO4441522222D222441242444415115
+......4DD322453331DNRVY2NVY4441522222D222241224444442505
+.....1D3332245331DNRVY22OVY4441522222D224440444444444505
+.....1D3324445331DMRVY224OEO441522222DD444441244411415015
+.....1D3344415331NRRVY224NEY4415222422D224440444441115005
+.....4D3244153331MRVY2244YYY4415222224D2444404444444440005
+....1KD324415333NVRVY22411144415222424D4444441244444115005
+....1KD321415333NRVY322441114415222444DD444441444411115055
+....1D3341115333NVVY3224414144420222224D444445444441444555
+....1D3341053333OYY33322411114445222444D444444024411111555
+....1KD3241533331333332241111111522244444444410244411105005
+...1DDD3441533221333332241111111522244444444415444111115055
+...1DD33241522221323333241111444202444444441111024441114555
+...1D333441522221333333411111114154444444441411044411111555
+...1D332241522221222322411111111052444444441111044411110555
+..1D3224244522221322221411100011152444444441111DDDDDDDDD5055
+..1DDDDD4445222212224141111000111452444DDDDDDDDD024400014555
+..14000DDDDDDDDD1324111111DDDDDDD154444444414111044100000555
+.10555555555522DDDDDDDDDDD1055555054444444441111101055555555
+.144444424444222115550000000555555554444444114111555555555555
+05555544444444215555555555555224244444444441111000055555
+......555555552444444444244444444444444141115555555
+..............555555555555555555555555555555
+`);
+
+  const nearSleeve = layer(26, 81, 55, `
+.....1111410
+...444444444110
+..14333333DD3110
+..432323333DDDD110
+..433333DDDDDDDD131
+.443333DDDDDDDDDD411..........................1
+.12333DDDDDDDDDDDDD110....................QQQ40
+.11D3DDDDDDDDDDDDDDD0311..................QLLU0
+421D33DDDDDDDDDDDDD3303310...............4QLLZD0
+1213DDDDDDDDDDDDDDDD33033310...........14bULLU30
+1213D3DDDDDDDDDDDDDDDD33333310.......44KbKKQLLU30
+122033DDDDDDDDDDDDDDD33D33333310...44KKKKKKQLLU20
+.1330DD3DD3DDDDDDD33333333333333114DKDKKKKKDQLLU5
+.1333133DDDD3D3D3DD3333333311333324DDDKDKKKDQLLU30
+.03333033333D333D33333333333211332133DDDDKDDULLXU5
+..033330533333333333333332222221023133DDDDDDDQXXZ20
+...033333053233333333333322222224111D3DDDDDDDUXXZ25
+....03333330532233322222222222444244133DDDDDDDUXXU20
+.....03333333055322222222222444444111D3DDDDDD3QXXZ45
+......0323333333055524442444444411100333DDDDD3UXXaZ5
+.......0532333333222055544111111100051D3DDDD333UXaZ40
+.........55223332323222355555105555550DDDDDDD33UXaZ45
+...........0533332322222222225555555541DDDDD3322UaaZ10
+.............05333333222222222224224440DDDDD3332ZaSZ15
+...............5552233333322222244444441KDDD33322USSZ50
+..................5552442333244444444441DDD323222USSZ
+.....................55524224444444441103D3332244USQZ
+........................05444444441414110D33322555ZZZ
+..........................554141444111110332255555555
+............................55114111110000355555555
+..............................55100000000055555555
+................................5550055555555555
+...................................5555555555
+`);
+
+  const farSleeve = layer(57, 75, 36, `
+..........................0
+.......................QQU5
+......................QLXXU
+......................QXXXZ5
+1....................1UXXXZ5
+140.................132QXXXU0
+122110............11322QXXXZ5
+142333110........1D3322UXXXXZ5
+1223333D3111....13333222UXXXZ5
+1223233333D3111133333222UXXXZ45
+12223333333333D3333322222QXXXZ5
+1222233333333333333322222QXXXZ5
+1222233333333333323222222UXXXaU5
+12222223333333232222222222UXXaZ5
+12222222323333232222222224ZaaaZ15
+142222222222222222222242244UXaaZ5
+144222222222222222222244444QaaSZ15
+144422222222222222224444444UaaaSZ5
+1104444242422222444444444411UaSSZ55
+0551114444424244444444441111ZaSSZ55
+...55511144444444444411111110UaSQZ55
+......55511414441141111111005UaSQZ
+.........55111110000100005555USQUZ
+...........5555555555555555...ZZZ
+`);
+
+  const palms = layer(68, 71, 31, `
+...................dee
+..................dcggde
+................ddkcghgheee
+...............dckkkkkkhhghf
+..............dgckkdGGfhhddGef
+.............ddgkkdGcccfGGGGggf
+............ddgkkeGccgddeGGgghG
+...........dcecgdeGccdccceeeghG
+..........dccdchdGcccegggggefdG
+..........dcdcchdfccccfhhggghf
+..........dcecghdGcgdddffhghdG
+.........eggeghddGgdccggdeghGG
+..........ecegddGggehhggghfdG
+..........egedeeGcgdeGhgghhfG
+..........fgfGGGGgdcceehghhGG
+...........fhhhggegggggfhhGG
+............fhdhhhehhgggefG
+.............fGhddfGGhgghGG
+...............GGGGeGfggdG
+..........dee......G..ehG
+.........dcggde......ehdG
+.......ddkcghgheee....fGG
+......dckkkkkkhhghf
+.....dgckkdGGfhhddGef
+....ddgkkdGcccfGGGGggf
+...ddgkkeGccgddeGGgghG
+..dcecgdeGccdccceeeghG
+.dccdchdGcccegggggefdG
+.dcdcchdfccccfhhggghf
+.dcecghdGcgdddffhghdG
+eggeghddGgdccggdeghGG
+.ecegddGggehhggghfdG
+.egedeeGcgdeGhgghhfG
+.fgfGGGGgdcceehghhGG
+..fhhhggegggggfhhGG
+...fhdhhhehhgggefG
+....fGhddfGGhgghGG
+......GGGGeGfggdG
+..........G..ehG
+............ehdG
+.............fGG
+`);
+
+  const bell = layer(75, 8, 63, `
+............................nnnnono
+..........................nnpppppqros
+........................nnppPPPPPPPtuoo
+.......................nppPPPuuurnnuqpts
+......................nppPPunnnnoonrtttus
+.....................nqPPqrnnooossorttuurs
+.....................npPprnoovvvvvruuuurnv
+....................nqPPrnnov.....suuurrnrs
+....................opPtnnov.......surrrnnv
+...................nqPPrnov.........srurrnns
+...................opPtrnv...........oqurosv
+...................opqtrnv...........oqurosv
+...................opqunnv...........oqunssv
+...................opqunns...........oqunssv
+...................oqtrrnv...........oquossv
+...................sttruruo.........nqtrssov
+....................ouuuurrs.......nqqunssv
+....................suuuurnns.....oqqtrssov
+.....................ouurnnruoooooqqtusssv
+.....................surnnnnnnnnnonoosvsov
+......................snnnqqqqqqqqttusssv
+.......................snppppppppqqqqqsv
+........................oqqttttuttuuurv
+........................srwxwwwwxxxwxxv
+......................wxwwyzyzzzzzzzz+ww-
+....................wwyyyyzzzxzz+z++++++*xx
+...................wyyyyxwxww/xx-:++++****/wx
+.................wwyyyww+++*/wx:z++++++***///-
+................wyyyzzz+*****/:+zz+++++***//xw-
+...............wyy+zzz+++***/:zz++z++++**////w/-
+...............wyy+zz+++++*/:zz++z+++++**///wxw/-
+..............wyyzyz+++++**:zz+zz++++****////xxww-
+.............xzz+yyy+++++*:z+z+z+++++****///wxxww:
+.............wyzz+y++++++*:zz+z+++++++**////w/xxww-
+.............xzzw+++++++*:zzzzzz+++++****///wwxxww-
+............xzzz+++++++**:zzz+z++++++****///wwxxxw/-
+............wzzx+*+*+++*:zz+z+zz+++++***///wwwxxxww:
+............wzzw+*++****:zzzz+++++++****//wwwwxxxwx:
+...........wzzz********/:z+z+z++++++****//wwwxxxxwx:
+...........x+zw*/*****/onnnnonnnnnnonnno//wwwxxxxxx:
+...........xzzxnnnnppppppqqqqqqqqqqqqqtqoooonnosxxw:
+...........nnnpppppppppppppppppppppqqpqqpppqpqqqonos-
+........nnnqqppppppttttttttuuttuttuuuutututtttuttttuoos
+........otqtttttttttuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuv
+........ourrrrrrrrrrnnvvvvvvvvvvvvvvvvvvvnnnnnnnnnnnnnv
+........ornnnnnvvvvvvvyzzz+++********////svvvvvvnooooov
+........svvvvvvzzyzzzzzzzz+++*********///wwwxxxxsvvvvvv
+..........x++zzzzzzyyyzzz+*+**********///wwxxxxxxxwx:
+..........x+++++zyyyyyyz++**********/////wwxxxxxxxwx:
+..........w++++zzyyyyyy++******o*****////wwwwwwwwwwww-
+.........w+++++zzynnnnnnnononnntonnnoonnononswwwxwwww:
+.........w+++nnoontqqqqqqqqqqqqqqqqqttttttttuonnnswww/-
+........wnnonqqqqqqqqqqqqqqqtttttttttutttttuuttttuooos:
+.......nnqqqqqqqqqqqqtttttttttttttttttttttttttttttttqtoo
+.....nnqqqqqqppppppppppppppppppxpppppqppppqpqqpppqqqqqqqos
+...nnqqqqqpppppppxxxxxxxxxxxxnonos-xx-x-xxxx--ppppppppppppos
+..npqqqppppxxxxx;;;;;;;;;;;;;npqrv;;;;;;;;((;;(x--x-qqqqqqtts
+.nqqqqqqxxx;;;;;)))))))))))))nptrv)))[)[[[[[[[](;(((---tttttts
+.nqqqxxx*;;[)))))[[)))))[)))[nptrv[[[[[[[[]]]]][]]];(!w--:uuuv
+oqqqw//;;[)[[[[[[[)))))[[)))[nptrv[[[[[[[[]]]]]]];;;;;(!/w:uurv
+.oqx//;]][[[[[[[[[[[[[[[[[[[[oponv[[[[[[]]]]]]]]]];;;;(!!wx:rv
+.s-ww//!!]][[[[[[[[[[[[[[[[[nnntooo[]]]]]]]]]]];;;;;((!!xxx-:v
+..s:wwwww!!]]]]]][[[[]][]][nqqttttus]]]]]]];;;;((((!!!xxxx-:v
+...s:wxxwww!!!!!];;;;;;;;;nqqqqttuurs;;;((((((!!!!!!wwx---:v
+.....:::wxw/ww/*!!!!!!!!!ntqppqtttuurs!!!!!!!!!-----xxx:::
+.......s:::wwww//++++**//otqqqqtuuuurvxxxx---::::::::::v
+.........vv::::::++***//wnttttptuuuurvx----:::::::::vv
+.............vvvv:::::::ouutttuttuurrov:::::::vvvv
+..................vvvvvvvottuuuuuurrnvvvvvvvv
+.........................ouuuuuuuurrnv
+.........................oruuuuurrrnov
+..........................srrrrrrrnov
+...........................srnnrnnov
+............................svvnvvv
+...............................v
+`);
+
+  function pulse(t,a,b,c,d){
+   return Math.max(0,Math.min(1,(t-a)/(b-a),(d-t)/(d-c)));
+  }
+  function place(p,dx=0,dy=0,angle=0,ox=p.x+(p.w-1)/2,oy=p.y+(p.h-1)/2,sx=1,sy=sx){
+   if(sx<=0||sy<=0)return;
+   dx=Math.round(dx);dy=Math.round(dy);
+   const {x,y,w,h,pixels}=p;
+   if(!angle&&sx===1&&sy===1){
+    for(let j=0;j<h;j++){
+     const v=y+dy+j;
+     if(v<0||v>=size)continue;
+     for(let i=0;i<w;i++){
+      const color=pixels[j*w+i],u=x+dx+i;
+      if(color&&u>=0&&u<size)data[v*size+u]=color;
+     }
+    }
+    return;
+   }
+   const c=Math.cos(angle),s=Math.sin(angle);
+   const mx=(x+(w-1)/2-ox)*sx,my=(y+(h-1)/2-oy)*sy;
+   const cx=ox+dx+c*mx-s*my,cy=oy+dy+s*mx+c*my;
+   const rx=(Math.abs(w*sx*c)+Math.abs(h*sy*s))/2,ry=(Math.abs(w*sx*s)+Math.abs(h*sy*c))/2;
+   for(let j=Math.max(0,Math.floor(cy-ry));j<=Math.min(size-1,cy+ry);j++){
+    for(let i=Math.max(0,Math.floor(cx-rx));i<=Math.min(size-1,cx+rx);i++){
+     const u=Math.round((c*(i-cx)+s*(j-cy))/sx+(w-1)/2);
+     const v=Math.round((c*(j-cy)-s*(i-cx))/sy+(h-1)/2);
+     if(u<0||u>=w||v<0||v>=h)continue;
+     const color=pixels[v*w+u];
+     if(color)data[j*size+i]=color;
+    }
+   }
+  }
+  function oval(x,y,rx,ry,color){
+   x=Math.round(x);y=Math.round(y);
+   for(let j=-Math.floor(ry);j<=ry;j++){
+    if(y+j<0||y+j>=size)continue;
+    const half=Math.floor(rx*Math.sqrt(Math.max(0,1-(j/(ry||1))**2)));
+    for(let i=Math.max(0,x-half);i<=Math.min(size-1,x+half);i++)data[(y+j)*size+i]=color;
+   }
+  }
+  function line(x,y,u,v,w,color){
+   const n=Math.max(1,Math.ceil(Math.max(Math.abs(u-x),Math.abs(v-y))));
+   const r=(w-1)/2;
+   for(let j=0;j<=n;j++)oval(x+(u-x)*j/n,y+(v-y)*j/n,r,r,color);
+  }
+
+  const {sin, cos, round, hypot, PI:pi} = Math;
+  return function(frame = 0) {
+    data.fill(0);
+    const t = frame % 64;
+    const k=t%32,p=pulse(k,1,10,13,25),a=.33*sin((k-3)*pi/16),dy=round(14*p);
+    const x=111-round(46*sin(a)),y=20+round(46*cos(a)),h=82+dy,u=101+dy,v=134+round(7*p);
+    place(sandals);place(farSleeve,0,dy,.19*p,88,84);
+    place(brother,0,0,0,45,138,1+.03*p,1-.095*p);
+    place(nearSleeve,0,round(10*p),.1*p,33,88);
+    for(const [c,w,d] of [[0xff261227,11,0],[0xff2a50a3,9,0],[0xff62bdfd,7,-1],[0xffd7f5ff,3,-2]]){
+     line(x+d,y,90+d,h,w,c);line(90+d,h,81+d,u,w,c);line(81+d,u,68+d,v,w,c);
+    }
+    for(const [x0,y0,x1,y1] of [[x,y,90,h],[90,h,81,u],[81,u,68,v]]){
+     const n=round(hypot(x1-x0,y1-y0)/6);
+     for(let i=1;i<n;i++){
+      const r=round(x0+(x1-x0)*i/n),s=round(y0+(y1-y0)*i/n);
+      line(r-3,s+1,r+3,s-1,1,0xff2a59be);line(r-3,s,r,s-1,1,0xffd7f5ff);
+     }
+    }
+    place(palms,0,dy);place(bell,0,0,a,106,20);
+    ctx.putImageData(frameData, 0, 0);
+    return canvas;
+  };
+})();
+return bellringer_hi;
+},
+function(){
+const snowsnake_hi = (() => {
+  // 雪だるまヘビ　12fps・60コマ
+  const canvas = document.createElement("canvas");
+  const size = 160;
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const frameData = ctx.createImageData(size, size);
+  const data = new Uint32Array(frameData.data.buffer);
+  const palette = "7179a8 b5cff0 939ece e9f7ff f6fdff d6ebff ffffff 535482 383153 bbf6ff c52633 e8363b 9c1831 ff795b ffaa85 fc5046 a95520 6f1232 ce771e ffffe3 eca02b 843728 420f2b fff29a ffc438 532136 ffdc66 1c1729 292136 100e1c 48445a 625e72 393047 be3619 dc5115 ffbb39 ffda76 8be4fc fff4bf dd476a ff9720 ffd6d0 b73558 f66385 ffaeb7 ff8e9f 862050 f87817 98222a 64182a 541842 e8f1ff 807e93 fff0d5".split(" ").map(hex => {
+    const n = parseInt(hex, 16);
+    return (0xff000000 | (n >> 16) | (n & 0xff00) | ((n & 255) << 16)) >>> 0;
+  });
+  const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqr";
+  function layer(x, y, w, dots) {
+    const rows = dots.trim().split("\n");
+    const pixels = new Uint32Array(w * rows.length);
+    rows.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) {
+        if (row[i] !== ".") pixels[j * w + i] = palette[alphabet.indexOf(row[i])];
+      }
+    });
+    return { x, y, w, h: rows.length, pixels };
+  }
+
+  const end = layer(-15, -15, 31, `
+...............0
+..........12222322220
+........224444443443520
+......1244466663333333320
+.....244366666444333333550
+....24366664344433333355550
+...2436664444444443333555510
+...2466644411114333333335517
+..243664111444444433334335517
+..246641164444344343333355518
+.24366111444446443333335555517
+.24661116444444454433353555518
+.24611114444444633333333555557
+.24661614444444333353335555117
+.23633114464334433533335555118
+2333343144334443333333555355128
+.23333422333433333335555355128
+.03334222244433333333355551127
+.23333366633334335335555551128
+.25533333333333333355535511128
+.05153333333333333555555511228
+..055533333553355555225111128
+..755555335535535552222111108
+...2555555352515535666211108
+...0555555522255555511112208
+....01595556665551511119908
+.....011995551111111199008
+......0719991111115999088
+........771299999992088
+..........78887288888
+...............7
+`);
+
+  const bodyBall = layer(-19, -19, 39, `
+...................2
+.............2222213222220
+...........22343444333333520
+.........214436666343333353120
+........14446666664333333335550
+.......1436666443343333333355550
+......243666334344443443333355550
+.....26366444444444443333333555550
+....2446644464444444634333333555550
+...243664444444444444333333333555510
+...246644444444444443433333335555117
+..03366444444444434443333333455555510
+..14664443444444444444333333335555117
+.2336644443444444464434335333555551127
+.2466344444644444444333433335535555127
+.2366444444444444446343333333355555228
+.2366434444444444434353353333355555118
+.2466444444444434463333433333555551127
+.2463333334446463344345333333555551128
+053333344434433344433333333325553111127
+.2433333434223434333333335355535515128
+.2333333332222443333333333555555551127
+.1333334334666334333333355535555511128
+.2333333333333333343335333455555111228
+.2553333333333333333333555553551111228
+.0551533333333333333533355555511112108
+..25355533333333333355555555555111228
+..05555353334555533535555552251111208
+...055555545353335355555552222111228
+...055555555355555555535555666112208
+....0355555555552225555551111112208
+.....75555555555222555511112111908
+......055955555566611511111119908
+.......7199511515551111111129908
+........71999111511111151199908
+.........771999911111129999088
+...........78229999999992088
+.............7888880888888
+...................7
+`);
+
+  const throat = layer(-20, -20, 41, `
+....................2
+..............2222223222220
+............22444444343333520
+..........214436666343333335122
+........1244666666643333333355500
+.......144366664444433333333355550
+......24366663444444333333335355510
+.....1436664444344444344333333555557
+....143666444444444446333333331555517
+....246664444644444444343333333555557
+...24366444444444444443333333335555517
+...24664444444444444434433333345555117
+..0466644434444444344434333333555555517
+..2466444444444444464443333335355555118
+.143663444364444444443343353333555555117
+.236633444444444444444334333353355555227
+.246633444444444444463333333333555551528
+.236634344443434443443333533333555551128
+.246634444444443444633333333335355511128
+.246334333444464633443433333351555551127
+25333333444344333444333333333555535111127
+.033333322243433343333333335555535155128
+.233333322233334433333333335555555551127
+.133533466643333433333333333355555111128
+.233333333333333333333353333555555111128
+.253333333333333333433333553553555111228
+.053553333333333333333333555555515111208
+..2513333333333333333555355555551111228
+..7553553333333133335355555555511111208
+...05555553334133353535552223121111108
+...05555555553555553555552225111122208
+....055555555552551555535666111111208
+....055555555522255555551151111122208
+.....7155155556665555555511121119228
+......71195555555555515111111159908
+.......719991111151511115111199908
+........7719991115111111112999088
+..........782999911111119999088
+............78129999999990088
+..............7888882888888
+....................7
+`);
+
+  const streamer = layer(42, 61, 60, `
+.......ABAAAAAAAC
+......ADBDAAACEEFABGIG
+....CCAHDFFFFFCACEIJJKL
+CCHHFFBMFFDDDDDDFINJOIPAC
+...AHMMMBBBBFDDDIQJOGGPDFH
+....HFCCACHFDDDIQNQIGPACBFCH
+...CHHHFFBMDFDIQQOIGPDDDHFDFH
+......CHMMMFDINQKIGPDDDDDHFBBCC
+.......CFBACCHQIIIPDDDDDDDACDFFH
+......CCHHFFBMIGIPDDDDDDDDDDHFBBH
+.........CMMMMLIPDDDDDDDDDDDDHFDFH
+..........GJIACCHDDDDDDDDDDDDDHFBACC
+.........CCHHFFBMDFDDDDDDDDDFDDCBBFBH
+...........LPMMMMHHDDDDDDDDDFDDFHDBFBCH
+.............AFFFBBHDFDDFDDFFFFFMFFBBBBCH
+.............HFBFFFFHMDFDFFFFFFFFHBFFFBBBCC
+..............HBDDFBBBHDDFFFFFFFFFHFFBFBFBFCC
+...............HFBBBBFFHDDFFFFFFFFFHFFFFFFABACC
+................HFFDFFFFBDDFFFFFFFBFHFDBBBBBBBAAH
+.................HFFBBBBFDHDDFFFFFBBBHBBBFBFBBBAACM
+..................MBBBFFBFBMDDBBBFBBBBCHFFFBABBBFBBHH
+...................CBBFBBBBFFHDDBBBBBBAAHBBBBFBBABAAM
+....................HBBBBBDFFBBDDBABAAAAACHFFFBBBAAAM
+.....................CBBBFBBBBBFDDDDAAAAACCCCHAFBFBHCH
+......................CBFBABBFFBABBDDDDDDCCHHHHHHMACAH
+.......................CBBBFFBFBBBFBBMMCDDDHMMMMBAAAAAM
+.......................HBFAABBBBBFFBAAAMMHMMMMABBBBAACM
+........................HAAABAFBBBBABBBBFMMMBFBFBBAACACH
+.........................CBFBABABABBBBBBAAABBBBAABAAABAM
+..........................HBCAAAABBBBABBBBABBBCBBBABAAHM
+...........................MMAABABAAAAAFAAAACAABBBAACCAAH
+.............................MBCAAACABAACABAABAAAAAABAACM
+..............................HMCCAABCCAAABBBCCCACAABAACHH
+................................HMACAACAAAACCCCAAACCACCAAM
+..................................MHACACCACCAACCACCCCCCAAAH
+....................................HMMMCCCCCCHHMCHCACCHMHM
+........................................MMMMMMMMMMMMMMMMMMMM
+`);
+
+  const face = layer(70, 45, 81, `
+................................2
+.........................122222232222220
+......................221343344433433335220
+....................1144436666666666666533520
+..................11443666666643333666666635520
+.................1343666664444334333333666661530
+................143666644444333333333333336666550
+..............1243666444444434444433333333336665520
+.............244666334444444444344433333333355666510
+............24366634444444434444444333333333355666150
+............24666444444444444444444433333333355566657
+...........1466644444444644444444444333333333355566610
+..........233664444444444444444444343343333333535566510
+.........24366444444444444444444444443333333333555551110
+.........24664444444444444444444444333443333333555555517
+........2336644444444444444444444444333333333343555555117
+........2346344444443444444444434443343333333535555551118
+.......2336634444444444444444444644443333333333535R5551117
+.......2366344444444344444SRRST44443333335333335SSURR11127
+.......266644444444446444SVVUUWT443444333333353S666WST1127
+......2333444444444444442S666WWT244433343333332R666WST22117
+......233334334344444444SV666WWST64433333333332R666WST21528
+......243333443444444432RU666WWST2434333533335RWUUWWWRT1127
+......233334434444444442RUUUWWWST234334333333X2RUWWWST22127
+......233333444444444442RWWWWWWRT23333533YYYYZYYXYYYXT21128
+......243333343444444442TWWWWSSRT243333YYaaaZYYZZJJJJJYYXXYX
+......2333333334444444422RSSSbRT2233333YaaaJJYZZZZZZZZZZZZZZXXXXXYX
+.....05333334333434443342TSRRRTT2433333YcZJJZZZZZZZZZZZZZZZZaaaaaaYXXXXXXm
+......23333333343434434422TTTTT2233333XaaZZZZZZZZZZZZZZZZZZZZZZZZZYZZZeeeemmmmmmn
+......2334335433633d3444422222223333333XaZZZZZZZZZZZZZZYeeeeZeeeeeeellnnnnn
+......2333333334dddfddg3334222333333333XaZZZZeeeeeeeeeeYeeellllllnnnnn
+......233333333hfffffijk333333334333353XZZZeeeeeeleelelYlllnnnnnn
+......23333333dififiiijhk34333333333333meelelllllYlYYlnnnnn
+......253333333gijjijjho3333333333333335mlYYYYYYYnnnnn12128
+......0553335333koohooo333333333333533333mnnnnnnn5111111228
+.......033333333333o333333353pWR333335353355555pSR51111228
+.......2555333333333333345353SVT333333555555551SqT11111208
+.......0555553333333433333333RTT333535555553555RTT11122208
+........05555353333333333333333335pU5555555pU111111121208
+........0555555353533333333333553VqVS3pWR5VqVS11111122208
+.........0555355533533353333333355WR55SVT55WS11111111208
+.........05555555535353555535535555555RTT552111111122208
+........C.71555555513555555555555555555555511111122210C
+....AAAAAAACC155555555555555555555555515111115151122ACC
+....AFDDDDDDFCH55555555555555555555555311111111112CACCHH
+....ADDDDDDDDFFCCC3555555555535555555111111111AACCCEEFMFH
+...ADDDEEEDEEEFFFCHAAAH1555555555515111121ACCGCCDDDDEEMFFH
+...AEDEEEEEDDEEFFFMDDDFCACCCCACCCCCAAACGGIIIGLDDFEEEBBBHFFH
+..ADDDEErrEDDFEEFFFHFBFFDDDDDDEDEEEEEEEEGJNQKPDEEFFBAAAMFFFH
+..ADDDErrrEDDFFEEFFMBBBFFFFFFFFFFFFDDDDDGJNQIPFFFBAAAACMFFFM
+..ADDDEEEEEDDDDFFFBBHBBEEEEEEBBBBBBFFFFFGJNQIPBBBAAAAACMFFBM
+.ADFDDDEEDDDDDDFFFFBBHBBBBBBEEEEEEAAAAAAIJQOIPAAAAACCCMMHFFM
+.ADFDDDDDDDDFDFFFFFBBMAAAAAAAAAAACACCCCCGJQOIPCCCCCMMMFFFFBM
+CFFDDDDDDDDDFFFFFFFBBAHACCACCCCCCCCCCHCHGJQOIPHMMMMFFFFFFFBM
+.CFFFFDFDDDDFFFFFBBBAACMMMMMMMMMMMMMMMMMGJQOIPMFDFFFFBFFFFBM
+..CFFFFDDFDFFFFFFBBBBCMDDDDDDDDDDDDDDDDDGJQOIPFFFFFFFFBFBBM
+..HFFFFFFFFFFFFFBBBBAMDFFFDDDDFFFDFFFFFFGJQOIPFFFFBBFFBFBBM
+...HFFFFFFFFFBBBBBAAMFFFFFFFFFFFFFFFBFFFGJQOIPBFFBBBBBBBBAM
+....CBFFFFFFBBBBBAACMFFFFFFFBBFFBBFBBBBBGJQOIPBBBBBBBBBBAM
+....HBBFFBBBBBBBBACMBFFFBBBBBBBBBBBBBBBBGJQOIPBBBBBBABBAAM
+.....CBBABBBBBAAACMBBBBBBBBBBBBBBBBBBBBBGJQOGPABBAAABAAAM
+.....HMMMBAAAAAAACMBBBBBBBBBABABAABBBAAAGJQOIPAAAAAAAAMM
+.........MMMMACCAMMBAAABAAAAAAAAAAAAAAAAGJQKGPAAAAACCM
+.............HMMM..HMMACCCAAAAAAAAAACAAAGJOKGPCCCCCMM
+......................MMMMACCCCCCCHHHHHHLPPPPPPMMMM
+..........................MMMMMMMMMMMMMMMMMMMM
+`);
+
+  function place(p,dx=0,dy=0,angle=0,ox=p.x+(p.w-1)/2,oy=p.y+(p.h-1)/2,sx=1,sy=sx){
+   if(sx<=0||sy<=0)return;
+   dx=Math.round(dx);dy=Math.round(dy);
+   const {x,y,w,h,pixels}=p;
+   if(!angle&&sx===1&&sy===1){
+    for(let j=0;j<h;j++){
+     const v=y+dy+j;
+     if(v<0||v>=size)continue;
+     for(let i=0;i<w;i++){
+      const color=pixels[j*w+i],u=x+dx+i;
+      if(color&&u>=0&&u<size)data[v*size+u]=color;
+     }
+    }
+    return;
+   }
+   const c=Math.cos(angle),s=Math.sin(angle);
+   const mx=(x+(w-1)/2-ox)*sx,my=(y+(h-1)/2-oy)*sy;
+   const cx=ox+dx+c*mx-s*my,cy=oy+dy+s*mx+c*my;
+   const rx=(Math.abs(w*sx*c)+Math.abs(h*sy*s))/2,ry=(Math.abs(w*sx*s)+Math.abs(h*sy*c))/2;
+   for(let j=Math.max(0,Math.floor(cy-ry));j<=Math.min(size-1,cy+ry);j++){
+    for(let i=Math.max(0,Math.floor(cx-rx));i<=Math.min(size-1,cx+rx);i++){
+     const u=Math.round((c*(i-cx)+s*(j-cy))/sx+(w-1)/2);
+     const v=Math.round((c*(j-cy)-s*(i-cx))/sy+(h-1)/2);
+     if(u<0||u>=w||v<0||v>=h)continue;
+     const color=pixels[v*w+u];
+     if(color)data[j*size+i]=color;
+    }
+   }
+  }
+  function bend(p,move){
+   for(let j=0;j<p.h;j++){
+    const [x,y]=move(p.y+j,j/(p.h-1));
+    const v=Math.round(p.y+j+y);
+    if(v<0||v>=size)continue;
+    for(let i=0;i<p.w;i++){
+     const color=p.pixels[j*p.w+i],u=p.x+i+Math.round(x);
+     if(color&&u>=0&&u<size)data[v*size+u]=color;
+    }
+   }
+  }
+
+  const {sin, round, max, min, PI:pi} = Math;
+  return function(frame = 0) {
+    data.fill(0);
+    const t = frame % 60;
+    const jump=j=>-round((30-4.6*j)*sin(pi*max(0,min(1,(t-8*j)/19))));
+    const y=jump(0),a=2*pi*max(0,min(1,(t-24)/24));
+    place(end,26,111+jump(3),a,0,0);
+    place(bodyBall,47,107+jump(2));
+    place(throat,71,103+jump(1));
+    bend(streamer,(v,s)=>[round(3*sin(t*pi/6+v/6)*(1-s)),y]);
+    place(face,0,y);
+    ctx.putImageData(frameData, 0, 0);
+    return canvas;
+  };
+})();
+return snowsnake_hi;
+},
+function(){
+const shoebill_hi = (() => {
+  // じっと待つハシビロコウ　12fps・80コマ
+  const canvas = document.createElement("canvas");
+  const size = 160;
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const frameData = ctx.createImageData(size, size);
+  const data = new Uint32Array(frameData.data.buffer);
+  const palette = "66465b 543649 392439 e9c0a9 cfa399 805a64 a27779 26192b 1c1729 48445a 393047 292136 100e1c 707fa5 19192d 404063 565e83 effbff 96aace d6e9fa b2cde3 2b2945 625e72 a95520 ce771e ffdc66 fff29a 101124 ffffff ffc438 843728 ffffe3 eca02b 532136 9a4126 72302b be592a ef9b43 451d2b fdbd62 ffe8b8 d48e55 b56b46 ffd895 481929 db7a2e efb76d 965040 6c3343 ffd98b fff3c3 fffff4 863e29 652d2b c17136 a3502a 271226".split(" ").map(hex => {
+    const n = parseInt(hex, 16);
+    return (0xff000000 | (n >> 16) | (n & 0xff00) | ((n & 255) << 16)) >>> 0;
+  });
+  const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstu";
+  function layer(x, y, w, dots) {
+    const rows = dots.trim().split("\n");
+    const pixels = new Uint32Array(w * rows.length);
+    rows.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) {
+        if (row[i] !== ".") pixels[j * w + i] = palette[alphabet.indexOf(row[i])];
+      }
+    });
+    return { x, y, w, h: rows.length, pixels };
+  }
+
+  const foot = layer(-13, -3, 41, `
+............00112
+...........0334452
+...........1334657
+...........0344607
+..........03344607
+..........13336607
+..........13346607
+..........13446507
+..........03446607
+..........1344657
+..........1344657
+..........1334657
+..........0336657
+.........03436657
+.........0344657
+.........1334657
+.........1344657
+.........1304657
+.........0040157
+........0334662
+........0344657
+........0344652
+.......144466607
+........1466657
+........1666507
+........2555407
+.........270477
+.........047457
+.........144467
+.........244111
+..........134662
+..........144657
+..........141117
+..........144457
+..........244457
+...........11117
+...........14457
+...........14457
+...........11107
+...........0004102
+..........034344652
+..........0444446671
+.........16444666507101
+.......004466666544461112
+......0444265560014446601112
+.....0644502770777004446611212
+....0544777...775277754446662522
+...05077........2556727744446125BBB
+AA8577...........25552...27744411998
+B998..............2057......776652CC8
+8CC88..............2067.......27752288
+....8C..............257..........77AAB
+.....................AAB...........A998
+.....................B998..........BCCC8
+.....................8CCC8.............88
+.........................88
+`);
+
+  const bird = layer(13, 11, 92, `
+.................................................................F
+.......................................................GGGGGGGGFFFFFFFGFGF
+....................................................GGGGGKKKKKKKIIKIIFFFDGFGF
+...........................FF....................FGGGKKKKIIIKIIIIIFIIIIDFFFDGFL
+............................LF.................GGGGKKIIKIIIGGGGGGGKGGFIDIIDFLGGL
+.............................LFF..............GGKKKIKKKKKGGJJJJJJKKJKKGGFIDDDLGGFF
+..............................LKFF...........GKKKIKKKKKGGJJJJJKKKKKKKKJKKGFDDDFFGGL
+...............................LKKFF.......FGKIKKKKKKGGJJJJJJJJKKJKKKKKKKKIFFDDDLGGL
+................................LLKKFF....GGKIIKKKKKJJJJKJKJKKJKKJKKKJJKKKIIIFDDDLGGL
+..............L...................LKKKFL.GKKIKKKKKKJJJJKJJJJJKKKJKKKKKJJJKIIIIFDDDFLGL
+................F..................LKKKKGKKIKKKKKKJJJKKJJJJKJKJKKKJKKKKKKJJJIIIFLDDEGE
+.................FF.................LKKGKIIKKKKKKJJJJJJJKJJJKKJKKKKKKKKKKKIJJIIIDFDGLGL
+..................LFF................LGKIKKKKKKKJJJKJJJJJKKKJJKKJKKKKKKKKKKIIJIIDDLDGLGL
+...................FIFF...............GKKKKKKKKJJKJJJKKKKKKKKKKKKKKKKKKKKIIIIIJIIDEDGGLE
+....................FIKFF............GKKIKKKKKJJKKKKKKKKJKKKKKKKKKKKKKIKKIIIIIDJDDDLDGEL
+..........F........KKFJJKFF.........GKIKKKKKKJJJKKKKKKKKKKKKKKKKKKKKIIIIIIIIIIIDJDDGLGGLL
+............FFFGGGFGKKKKKKKFL.......FKIIKKKKKGKIKKKKKKKKKKKKKKKKKKIIKIIIIIIIDDDGDJGFEGGGL
+..............LIIIIKJJKKKKKKIFF....GKIIKKKKKKGKIIIIIIKIKKKKKIIKIKIIIIIIIIIDDEEEEEEEELEGGGL
+...............LLDDIIIKIIKKKKKIGL..GKIIKKKKKGIIIIIIKIKIIKIKIIIIIIIIIIIIIDDEEIIDDDDDDDGGGFLE
+.................LLDDDDDIIIKKKKIIFFFKIIIKKKGDDDDIIIIIIIIIIIIIIIIIIIIIDDDEEIIIDIIDDDDDDGGFE
+...................LDGGDDDIIIKKKKJKGKIIIKKKGDGGGDDDDIIIIIIIIIIIIIIIDDDEEIIIIIIIDDDDDDDGGFE
+....................LEDGGDIDIIIKKKFIIIKIKKFJJJJJJJJJJJJDDDDDDDIDDDDDEEIIIIIIIIIDDDDDDGGGFEL
+......................LEDDDDDIIIKKFIIIIIIIKKKKKKKLEEEEEJJJJDDDGGGGEEIIIIIIIIIIIDDDDDDGGGEFE
+........................LGGDDIIIIIGKIIIKIKKKKKKKKKKKKKKKLEJJJJEEEEIIIIIIIIIIIDIDDDDDGGGFEFE
+.........................LEDDDDDIIFKIIIIIIKLFGFFFFFFFFFFFFFFFJJJIIIIIIIIIIIIIIDDDDDDGGGFEFE
+...........................LDDDDDIFIIIIIKKIKFDDDDDDDIIIIIIIIIDIDLFFLLIIIIIIIIIIDDDDDDGFEFLE
+............................LDDDDDLIIIIIIKIKLDDGGDDIDIDDIIDDDDDDDDDDGFLLIIDIDDDDDDDDGGFEFFFE
+.............................LDDDDIFIIIIIIIKKLDDDDDIIIIIIIDDIIDDDDGGGGGFFFEDDDDDDDDDGGFEFLE
+..............................LDDDDFIIIIGIIIIFDDIIIIIIIIIIIIDIIDDDDDGGGFGLEDDDDDDDGDGGEFFE
+...............................LGDDDFIIIGGIIILDDIDIIIIIIIIIDIIIDDDDGGGGGFLEDDDDDDDGGGGEFE
+................................EDDDGIIIIGIIIILGIIIIIIIIIIIDIDIDDDDDDGGGGLEDDDDDGGGGGFEFE
+.................................LDDFIIIIGGIIIFGGIIIIIIIIIIIIDDDDDDDGGGGFLEDDDDDDGGGFEFE
+..................................LDGFIIIIGIIILIGGIIIIIIIIIIDDDDDDDDGGGGFLEDDDDDDGGGEFE
+...................................LGFIIIIGGIIIFIGIIIIIIIIIDDDDDDDDDGGGFFLEDDDDGGGGFEGE
+....................................LLDIIIIGIIIFDIGIIIIIIIDDDDDDDGDGGGGGFLEDDDDGGGFEGE
+.....................................LFIDIIIIIIEEDGIIDIDDDDDDDDDDGGGGGGFFLEDGDGGGFEGE
+......................................FDDDDDIIIIIEDGDDDDDDDDDDDDGGGGGGGFFLEDDGGGGGEGE
+......................................FDDDDGDIDIIIEGGDDDDDDDDDDDGGGGGFFFLLEDGGGGFEGE
+.......................................LDEEDGDIIDDDDGGGDDDDGGGGGGGGGFFFFLEEDGGGGFEE
+..................................GGGGGLEIDLDGDDDDDDDGGGGGGGGGGGGGFFFFFLLEEGGGGFEGE
+..............................GFGGKKGGIIIIIILDGDDDDDDDGGGGGGGGGGGFFFFLLLEEEEGGFEDE
+............................GGKKKKIKIIGGIIDIDFDDDDDDDDDDEGGGGFGGFFFLLLEEEEGGGGFEE
+..........................FGKKIKKKKKKKIIGGIDDLDDDDGGGGDDDEEGGFFFFLFLEEEEGGGGFFEDE
+........................GGKKKKKKKKIKKIIIIGGGIILDGGEEEEDGDDDDEEELLLEEEEGGGGGFFEEE
+.......................GKKKKKKKKKKKKKKIIIIIGGGIEEEGGGGEEDGGGGDDEEEEEGGGGGFFEEDE
+......................GKKKKKKKKKKKKKKKIIIIIIIGGGGGGGGGEKLEDGGGGGGGGGGGFFFEEDDGE
+.....................GKKKKKKKKKKKKKKIKIIIIIIIDIDDDDGGGFLKKEEGFGGGGGGFGFFELDDDE
+....................GKKKKKKKKKKKKKKKKKKIIIIIIIIIDDDDDGFEKKJJLEGFGGGGFFEEDLDDGE
+...................GKKKKKKKKKKKKKKKKKIKKIIIIIIIIDDDDGGGFLKKKKJLEGFFFEEKIILDDDE
+..................GJKKKKKKKKKKKKKKKKKIIIIIIIIIIDIDDDDDGFEJJDDDJKEEEEKKKIIEDDE
+.................GJKKKKKKKKKKKKKKKKKKKKKIIIIIIDKDDDDDGGGLLJDDDJKKKKKKKIIDEDGE
+................GJKKKKKKKKKKKKKKKKKKIKKIIIIIIIKKDDDDDGGFEJJDDDDKKKKKKIKIILDGE
+................GKKKKKKKKKKKKKKKKKKKKKIIIIIIIIKDIDDDGDGFEKKJDDDJJKKKKKKIDEDDE
+...............GKKKKKKKKKKKKKKKKKKIIKIIKIIIIIIKIDDDDDGGEJJJKJDDDDDKKKKIIDEGE
+...............FKKKKKKKKKKKKKKKKKKKIIIIIIIIIIKKDDDDDDGFEKJKKJKDDDDKKKKKKIEDE
+..............GKIKKKKKKKKKKKKKKKKIKKIKKKIIIIIKDIDDDDDGGEKKKKJKJDDDDKKIIIIEDE
+..............FKKKKKKKKKKKKKKKKKKIIIIKKIIIIIKKDDDDDDDGEJKJJKJJJDDDDKKKKIIILE
+.............FKKKIKKKKKKKKKKKKIIKIKIKKIIIIIIKIIDDDDDGGEEKJJJKKKKDDDDDDIKIDEE
+.............FKIKIKKKKKKKKKKKIKKKIIKKIIIIIIIIIDDDDDDGFEEJJKJKKKKDDDDDDKIIDEE
+.............FKKIKIIKKKKKIIKIKIKKIKKIIIIIIDIIDDDDGDDGELEJKJJJKKKDDDDDDIIIDLDL
+............FKIIIIIIIKKIIKKKIIKIIKKIIIIIDDIDDDDDGEGGFEIEKJKKJKKDDKKDDDDIIIILE
+............FIIIIIIIKKIIKIIIIIIIKKIIIIIDEEDDDDDGEGLGFEDEJKJKKKKDDKKDDDDDDDDEE
+............FIIIIIIKKIIIIIIIIIIKKIIIIIDEJIFDDDGEGFFEEDDDLKKKJKKDKKKDDDDDDDDEDL
+............GIIIIKKKDIIIIIIIIIIDEIIIIDEJIILDDGEGFEEGEDDGEKJKKKDKKKKDDDDDDDDDFE
+...........GIDIIKKIDEIIIIIIIIIDELFIIDEHIIKILGGEFEGGFEGGGEKKKKKDKKKDDIIDDDDDDDLL
+...........FIDIKKIDEKFIIIIIIDDEFGFDDEHIIJIGLGEFEGGGFEGGFEKKKKDDKKKDDKIDDDDDDDEE
+...........FDDKKDDEIIFIIIIIDEEFFGFDEFHIJKDGGEFEGGGFEGGFFEKKKKDKKKKDKIIDDDDDDDGF
+...........GDDDDGEKIFFIIDDDEGFFGFDEGJIIKIDGDFEGFFFFEFFFEKKKKKKKKKDKKIIDDIDDDDGGE
+..........FGGGDGEIIIGFIDDDEGFFEGLEIFIIKIDGGGEFGFFEEFFLFEKKKKKKKKKDKKIDDIIDDDDFEE
+..........FGGGGEIKIFFIDDDEGGFEGHEIIIIKIGGGGEFFFLEFFFLEEKKKKKKKKKDDKIIDDIIDDDGGEFE
+..........FGGFEIIKIFFDGEEGGFEGFHGIIKKIGGGFEFFLFELLLLEKKKKKKKKKKKDIIIIDIIIDDDGGEE
+.........FFGFEKIIKIFFGEDGGFEGGJIIJKIDGGGFELFLEELLELEEKKKKKKKKKKKKIIIDIIIDDDDGFEE
+.........FFFEIIIIIGILEIGGFEGGIIJKIDGFFFFEFLLELLLLEEEKIIKKKKKIKKKKIIIDIIDDDDDGEFE
+.........FGEIIIIIFIILIGGGGEIIIJKDGFFFFEEFLLELLELELLEIIKIKKKIKIIKKIIDDIDDDDDGGEFE
+........FFEIIIIIGIIKIGGFFEIIJJIDFFFEEEFFLLEFLEEEFLEIIKKIIIKIIIIIIIIDIIDDDDDDFEFE
+........FEIIIIIGIIKDGFFFEGGJIGGFEEEEFFFLEEFFLEFFLEIIIIIIIIIKKKIIIIIIIDDDDDGGFEE
+........FIIIIIIIIIGFFLFEIGKDGEEEGFEFFFLEFFLLEFFLEIIIIIIIIKIIIIIIIIIIDDDDDGDFEFE
+.......FIIIIIIIIIGFFLEIFFIEEEGFLFEFFFLEFFLEEFFFLEDDIIIIIIIIIIIIIIIIDDDDDDDGFELE
+.......FIIIIIIKDGFLLEIILEEGFFFLEEFFFFEFFLEGFFFEEFLDIIIIIIIIIIIIIIIDDDDDDDGGELE
+.......FIIIIIKDFLLEIIGJKDGFFEEEGGFFEEFLFEGFGFEDDDDFIDIIIIIIIIIIIIIDIDDDGDGGELE
+......FIIIIIKDFLEEIIJJIGFFEEDGGFFFELFLEEGGFFEDDDDDFIDIIIIIIIIIIDDIDDDDDGGFELE
+......FIIIIIGFFEIIGJIGFEEEIDGFFFFELLLEGGFFEEDDDDDDFDDDIIIIIIIIIIDDDDDDGDGEFLE
+......FIIIIFFEEIIGKIFEEEIIDFFFLEELELEGGGEEDGDDGDGGDGDDDDDDDIDDDDDDDDDDGGGELE
+.....FIIIIFEEIIGFILEEEEIDGFFFLELEEEEGGEEGDGDDGGDDGDGGDDDDIDDDDDDDDDDGGGFELE
+.....FGKDFEIIIDLLELEEIIGFFFFLEEEEEGGEEGGGGDDGGGGGGDGGGDDDDDDDDDDDDDDGFGEFLE
+.....GDGEEIIIDGLLEEIIDFLLLLLEEEGGGEEGGGGGGGDGGGGGGGGGGGGGGGGDDDDDDGGGEEFLE
+....FDEEIIIIGFLLEKIDGFLLLEEEDGGEEEGGGGGGGGGGGGGGFGGFGFFEEEEEGDGGDGGGELLLEE
+....LEDIIJIGLLEEIIGFLEEEEEDGGEEGGGGGGGGGGGGGGGGGLEELEEEGGGGFFGDGGGEEFLEELE
+....FIIIKIFFEEKIGGLLLEEDGGEEEEGFGGGGGGGGGGGGGGGGGGGGGGFFGFGFGFFEEEFLLELFLE
+...FIIIKDFEEKIDFLLLEEDDDEE....LEGFFGGGGGGGGGGGGGGGFGFFFGFFFLEEEFFLLEELFFE
+...FGFDGEEKKIGLLEEEGDGEE........EEEFFFFFGGGGFGGFFFGGFFFFFFFFFFLLLEEFFFEE
+...FDGEEFJIGFLEEFDDEEE.............EEEEGFFFFFGFGFGFFFFFFFFLLLLEEEGFLFLEE
+..FGEEFFKDFLEE..LEE...................LEEEEEFFFFFFLLLLFLLLEEEEEFFFFLLEE
+..LEIFIDGFEE...LE.....................EELFGGLEEEEEEEEEEEEE.....EFLLLEE
+..FFFDGEEE..............................EGGGGLFLFFE.............ELLFLE
+.FFGGEEE.................................LLLFFFGLE...............ELEE
+FLGEEE....................................EEGGLEE.................EE
+LEEE........................................EFEE
+LEE..........................................EE
+E
+`);
+
+  const eye = layer(58, 31, 34, `
+L..................8
+..LLFFFFGGFFFFLBBBB9BBB8
+....LLDDDIIKIIIFL9MN999A8
+......LLLLLLDDDDDLFLONNAB8
+.......LLLLLLLLLGDDDLFLNAAC
+.........EEEELLLLLLGDDDFLBBC
+...........B9OPQLLLLLLGDDLFL
+...........B9NPPQQPRLLLLLGGDFLE
+...........B9OPPPPPRRSLLLLLGGGEEEE
+..........8ANTTPPPRRRRRRELLLEE
+...........89NPPPPPRRRRRRR8C
+...........89NTTTTTRRRRRRR8C
+...........8AUTTVTTRRRRRRR8C
+...........CAAUWWWWWRRRRR8CC
+............8BBUWOVVOORX8CC
+.............CBBXXXNXXX8CC
+..............CB888X888CC
+...............CCCC8CCCC
+...................C
+`);
+
+  const lid = layer(64, 34, 25, `
+....GGGGGGGFGFF
+FFGGKKKKKKKKKKIFFF
+.FIKIKKKKKKKKIIKKIFL
+..FIKKKKKKKKKKIKIIIDL
+..FKKKKKKKKKKKIIIIIDDL
+...LLKKKKKKKKKIIIIIDDDFL
+...LLLIKIKKKIIIIIIDDDDGFE
+.....LLLIIIIIIIIIDDDDGFE
+......LLLLIIIIIDDDDGGGFE
+........LLLLLLLLLLLLLLL
+..........LLLLLLLLLLLLE
+..............EEEEEEEEE
+`);
+
+  const jaw = layer(84, 46, 51, `
+Y
+ZaY
+YbbYYY
+YbcddbYaY
+YdbccbddbYYY
+YddccccbbddbYYZ
+YdbbcccccbdbddbYZ
+YddbcccccccdbbbbbYYY
+YdddbcccccccccbbbddbYYZ
+YdddbcccccccccccbbdbddbYYZ
+ZbbbbdcccccccccccccbbbbddbYYZ
+.ZdbdbcceecccccccccccbbbbbddbZZ
+..YdbbbdceefgcccccccccccbbbbbbbZYZ
+..ZbbbbbbfeehfgccccccccccccbbbbddbZYZ
+...ibbbbfeeheehgcccccccccccccccbbbbbjZZZ
+....ZbbbfehkkeehggccccccccccccccccjbjbbjZZi
+....ZbbblhkkkkkeehgcccccccccccccccccccjbbbjYYZ
+.....Zbbblkfffkkeekggcccccccccccccccccccccjbji
+......Zbjjlmkffkkeeekfgcccccccccccccccccccccccc
+.......ZjjjjllkffkkkeeeegcccccccccccccccccccccaZ
+........iijjjjlmkffkkkkeeeelcccccccccccccccccaaai
+..........Zjajaallkfkkeekheeeelaaaacccccccccaaggli
+...........iiaYaaalmkfgeeefkhheegggggggggggggghkmZi
+.............iiaYaaYlmmkggeeeffkkkkkkhkhhhhhkfmmmi
+...............iiYYYYYYlmmmkeeeeeeeeeeegffgmmmZZi
+.................iiiYZZYYYZlmmmmmmmmmmmmmmmZiiii
+....................iiiZZiZiZiiiiiiiiiiiiiiiii
+.......................iiiiiiiiiiiiiiiiiiii
+`);
+
+  const bill = layer(83, 30, 63, `
+.................aaaY
+...........aaaaaannnnaaaYYYY
+........aYannnnnnnnnnnonnnndaaaY
+......aannnnnnndffffffffgfffgnndaaY
+....aannddddnfffheeeeeeeeeeehfggnndaY
+....adddddfffeepppppppppppppeeeegfgddYY
+...addddnfeeppppeeeeeeeeeeepppeeeehglddYY
+..addddffepppeeeeeeeeeeeeeeeeeppeeeeeggddYY
+..anddfeppeeeeeeeeeeeeeeeeeeeeeeeqqhhhhgldbYY
+.adddfehheeeeeeeerrrrrceeeeeeeeeeheqqqhhhlbdbZ
+YbdffhhheeeeeerrrssssstccuueeeeeeeehhqqqhhglbbYZ
+.adghhhhehhecrssssssttttueeeeeeehehehehqqhhhlbbbZ
+.adghhhheeeeecttqttqqqqueeeeeeeeehhhhhhhhqqhhggbbZ
+.adghhhheheeeeuuuuuuuuueeheeeeehehhhhhhhhhqqqkklbbZ
+.YdfhpphhhhheheeeheheheeeeheehhehhhhhhhhhhhhqqkklbjZ
+.adghkpphhhhhhhhheeehhhhhehhhhhhhhhhhhhhhkkkkqqkkljjZ
+.YbgkhhpphhhhhhhhhhhhhhhhhhhhhhhhhhhhhkhkkkkkkkqqfljjZ
+.ZbgkhhhppppppphhhhhhhhhhhhhhkkkkhkhhkkkkkkkkfffqqfljaZ
+..YgdhhhhhhhhhhhhhhhhhhhhhkkmmmmmkkkkkkkkkkkkffffqqgljjZ
+..YlmdhhhhhhhhhhhhhhhhppppppppppplmmmkfffkfffffffgqqgmaaZ
+..YdbbdhhhhhhhhhhhhhhhhhhhhhhhhbnpppdlmmmffggfgggglqlmaaaZ
+..addbhdddhhhhhhhhhhhhhhhhhhhhhhhhhhpphbjlmmmggllllqqllaaaZ
+..YdbqqhhddddhhhhhhhhhhhhhhhhhhhhhhhhhhhbbbbblmmmlmmqqmlaaaZ
+..YbbbqqbhhhhddddhhhhhhhhhhhhhhhhhhhhhhhhhddbdjjjmmmmqmmmYai
+..ZibbbbqqbhhhhhdddhhhhhhhhhhhhhhhhhhhhhhhhbbbjjjjjjjjqaaaYYZ
+....YbbbbbqqbhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhbjjjjjjjaqqdYaYi
+.....ZbjbbbqqqqhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhjjjjjjjaaqdYYYYi
+......ZibbbbbbqqqqhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhjjjjjaaaddYYZi
+........ZibbbbbbbbqqqqhhhhhhhhhhhhhhhhhhhhhhhhhhhjjajaaaadYYZi
+..........ZibbbbbbbbbbqqqqdbhhhhhhhhhhhhhhhhhhhhhhhjaaaaYdYYYYZ
+............ZibbbbdbbbbbbqqqqqqqbbbbhhhhhhhhhhhhhqhhhaaaYdYYYZi
+..............ZibbbbbbbbdbbbbbbqqqqqqqqqjjjjjjjjjqqjaaaYaddYYZi
+................ZiidbbbdbbbbdbbbbbbbbbbqqqqqqjjjjaqjaaaYYYdZZZi
+...................ZiiibbbjbbbbbbbbbbbbbjjjjqqjjjjjqaaaYYYdYYZi
+.......................ZiiiibbjjjjjjjjbbjjjjjjqqjjaqqaaYYddYZi
+............................ZiiiiiiiiibjjjjjjajqqjaaqaaYYdYYZi
+......................................ZiiiiiiijjjjaaqaaYddYYZi
+..............................................ZjjajaqaYYdYYZi
+...............................................ZjjajqaaddYYZi
+................................................iajqqaadYYZi
+.................................................YjqaaYYYYZi
+.................................................ZaqaaYYYZi
+..................................................ZqaaYYZi
+..................................................ZaaaaZi
+...................................................ZaaYYi
+...................................................ZaYYi
+....................................................ZYi
+....................................................ii
+`);
+
+  function pulse(t,a,b,c,d){
+   return Math.max(0,Math.min(1,(t-a)/(b-a),(d-t)/(d-c)));
+  }
+  function place(p,dx=0,dy=0,angle=0,ox=p.x+(p.w-1)/2,oy=p.y+(p.h-1)/2,sx=1,sy=sx){
+   if(sx<=0||sy<=0)return;
+   dx=Math.round(dx);dy=Math.round(dy);
+   const {x,y,w,h,pixels}=p;
+   if(!angle&&sx===1&&sy===1){
+    for(let j=0;j<h;j++){
+     const v=y+dy+j;
+     if(v<0||v>=size)continue;
+     for(let i=0;i<w;i++){
+      const color=pixels[j*w+i],u=x+dx+i;
+      if(color&&u>=0&&u<size)data[v*size+u]=color;
+     }
+    }
+    return;
+   }
+   const c=Math.cos(angle),s=Math.sin(angle);
+   const mx=(x+(w-1)/2-ox)*sx,my=(y+(h-1)/2-oy)*sy;
+   const cx=ox+dx+c*mx-s*my,cy=oy+dy+s*mx+c*my;
+   const rx=(Math.abs(w*sx*c)+Math.abs(h*sy*s))/2,ry=(Math.abs(w*sx*s)+Math.abs(h*sy*c))/2;
+   for(let j=Math.max(0,Math.floor(cy-ry));j<=Math.min(size-1,cy+ry);j++){
+    for(let i=Math.max(0,Math.floor(cx-rx));i<=Math.min(size-1,cx+rx);i++){
+     const u=Math.round((c*(i-cx)+s*(j-cy))/sx+(w-1)/2);
+     const v=Math.round((c*(j-cy)-s*(i-cx))/sy+(h-1)/2);
+     if(u<0||u>=w||v<0||v>=h)continue;
+     const color=pixels[v*w+u];
+     if(color)data[j*size+i]=color;
+    }
+   }
+  }
+  function oval(x,y,rx,ry,color){
+   x=Math.round(x);y=Math.round(y);
+   for(let j=-Math.floor(ry);j<=ry;j++){
+    if(y+j<0||y+j>=size)continue;
+    const half=Math.floor(rx*Math.sqrt(Math.max(0,1-(j/(ry||1))**2)));
+    for(let i=Math.max(0,x-half);i<=Math.min(size-1,x+half);i++)data[(y+j)*size+i]=color;
+   }
+  }
+  function line(x,y,u,v,w,color){
+   const n=Math.max(1,Math.ceil(Math.max(Math.abs(u-x),Math.abs(v-y))));
+   const r=(w-1)/2;
+   for(let j=0;j<=n;j++)oval(x+(u-x)*j/n,y+(v-y)*j/n,r,r,color);
+  }
+
+  const {round} = Math;
+  return function(frame = 0) {
+    data.fill(0);
+    const t = frame % 80;
+    const s=pulse(t,8,32,53,74),p=pulse(t,44,50,51,53);
+    place(foot,53,96);
+    place(foot,77,93-round(14*s),-.51*s,0,0);
+    place(bird);place(t>34&&t<39?lid:eye);
+    place(jaw,0,0,.36*p,86,50);place(bill);
+    if(t===53||t===54){
+     line(136,82,142,88,3,0xff38c4ff);line(141,78,149,80,3,0xff9af2ff);line(144,73,149,71,1,0xff66dcff);
+    }
+    ctx.putImageData(frameData, 0, 0);
+    return canvas;
+  };
+})();
+return shoebill_hi;
+},
+function(){
+const pocketknife_hi = (() => {
+  // 折り畳みの万能ナイフ　12fps・80コマ
+  const canvas = document.createElement("canvas");
+  const size = 160;
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const frameData = ctx.createImageData(size, size);
+  const data = new Uint32Array(frameData.data.buffer);
+  const palette = "777d9e 5d597d 423858 f4fffa ffffff 97a5c2 23203b 8984a6 a4afd1 635476 dbe7f2 f8fcff c2d3e9 3e3652 e0ecfc 171c37 202c4b 101124 b3c8dd 526b90 394f75 2b3b60 708daf b61c2d 95122d 6e0f29 f63832 ff6856 ffa387 ffaa85 3d1024 fff4db a95520 da2029 ce771e fff29a 843728 ffffe3 ffdc66 ffc438 fffff4 eca02b 532136 393047 1c1729 100e1c 292136 807e93 625e72 e8f1ff a8aac0 48445a".split(" ").map(hex => {
+    const n = parseInt(hex, 16);
+    return (0xff000000 | (n >> 16) | (n & 0xff00) | ((n & 255) << 16)) >>> 0;
+  });
+  const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnop";
+  function layer(x, y, w, dots) {
+    const rows = dots.trim().split("\n");
+    const pixels = new Uint32Array(w * rows.length);
+    rows.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) {
+        if (row[i] !== ".") pixels[j * w + i] = palette[alphabet.indexOf(row[i])];
+      }
+    });
+    return { x, y, w, h: rows.length, pixels };
+  }
+
+  const blade = layer(71, 90, 79, `
+.............000000000000000000000000000000000011110000011100111111011111111112
+..........00034344444444444444444444444444444444444444444444444444444444444356
+.......00034437788888888888888887888887888878887778788778877878778778778799926
+....0004443AAAA8BBB4B4444444444444444444444444444444444444444BBB444444C87D0116
+00004444AAAAAA07EEBBBBBBBB4455555555555555555555555444444444EEE444444887D1116
+0444433AAAAAAA07EEBBBBBBBBB45555555555555555555555444444444EEE444444877D11026
+14A33AAAAAAAA3038BEEBFGGGGGGGGGGGGGGGGGGGGGFFH555444444444EEE444444887D110I66
+04AAAAAAAAAA33038EEBBBFJJJJJJJJJKJKJKKKKKKKLH555444444444EEE444444887D110A66
+03AIAIAAAA3334047EEEBBBHJJKKKKKKKKKKKKKKKLKH555444444444EEE444444887D1104366
+03IIIIIAA333440447BEBBBBHHHHHHHHHHHHHHHHHHH555444444444EEC444444877D1144436
+03IIIIIAA333440437EEEEBB333333333333333335555444444444ECC44444488DD11444366
+13IIIIAA3344440437EEEBEE55555555555555555555444444444CEC44444488D110443AA6
+03IIAAA33343A30AAA7BEEE55555555555555555555444444444CCE444CC8C8D11044AAI66
+03IAAA3333A5II05II7EEE55555555555555555555444444444CEECCCCCCC8D00444AII66
+03AAA3333I555505559EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEECECCCCCC8801444AAIII6
+04AA3333I55555000001BECEEEEEEEEEEEEEEEEEEEEEEEEEECCEECCCCC111004AAIIII66
+0433333I550555050501100000010101000000000010110101100110010004AAAIII566
+143333A50000500000503333333333333A333A3A33AAAAA3AAAAAAA000AAAAII555566
+14333I0500000000550000000000000000000000000000000000000IIIIII55555066
+0433I000000000055551IIIIIIIIIIIII5I55I555I5I55555I555555555500000066
+143I0000000050055550I5II55I55III55555555555555555555555550000144666
+14I00000000050555550I5I555555555555555055505055500000000000044466
+1I001111111005555051I5550550505055050000000000000000000000441666
+26666666666655550511I555055550505500000000000000000000044411666
+............25505021AAIIIIIIIII444444444444444444444444455666
+.............2050121I55555555555555555555555555555555555666
+..............10122266666666666666666666666666666666666666
+..............202222211100000011111122222222222222666666
+...............266666666666666666666666666666666666666
+`);
+
+  const capLifter = layer(27, 85, 57, `
+............1
+.........000A0001
+......000334A344A00001
+..00003433A44444444432
+..04443A444488844443II1
+..04AA4444444444477AII2
+..0444B4BBBBBBBB44B7I5I2
+.0334BBBBBBBBBBBBBBB95I2
+.03I4BBBEEEEEBEEEE11B75I1
+.0344BEEEEEEEEDD99D11B7II1
+.0347BBEECD9DD00100I11B7551100111111101111111111111111122
+1IA47BEE1D001066665II1119I333334444444444433333333333A06
+.1348BEE190066....25I59114IIIIAA3333333AAAAAAAAAIIIII026
+.13A7BEE1D06.......25009B114IAA3333333AAAAAAAAAIIIII0226
+.1438BEE1D06........26009B1144A333333AAAAIAAAAIIIII02116
+.1437EEE1906..........2009BBE444444444444444447777921116
+.1437BEE1D06...........2009DBBB4BBBBBBBEEEECCCCC87D11116
+.0438EEE1D06............25059BEBBBELGLLGGLLLLGGF89D11006
+.1437BEE1D06.............26II9EEEEEEGMMMMMMMMJH879D10006
+.1438BEE1D06...............2II9EEEECGHHHHHHHHHH777790006
+.147EEEC1906................2I59EEEECCCCCC888877779D0506
+.14A9CEE1906.................255DECC8C8888777777999D5006
+.14AA7ECE19512................250DDDDDDDDDDDDDDDDDDD0016
+.1AI59CEEE144511...............2005011222222110000000016
+.2I5557ECCC1444011..............250112222222100000000126
+..25559DDDDE1944I522.............20122666622105000011126
+...255011129D990006...............6666666666650001122226
+....25122266222116...........................66666666666
+.....266666666666
+`);
+
+  const saw = layer(25, 96, 72, `
+00000000000000000000000000000000000001110100101111010001011001012
+1444444444333333444444444444444444444444444333333334444444444444I1
+04333388888884444444444444444444444444444444444444444444444444444511
+04AAAA8444BB4BB444B4BBB4BB4BBBBBBBBB5555555555BBBBBBBAAAAAABBBEE793I12
+14AIII8444444444BB44B4BBBBBBBBBBBBB5555555555BBBBBBBAAAAAABBBBEEEE79A512
+03IIII74444444444KKKKKKKKKKKKKKKKKKKKKKKK5554444444AAAAAA444444444447906
+03IIAA84444444444KKKKKKKKKKKKKKKKKKKKKKKK554444444AAAAAA44BB44BBBBBBBD26
+13AAA37444B4BBBBBKKK444444444444444444KKK5BEBBBBBAAAAAABBEEBEEEEEEEECD26
+04333384B4BBEBBBEEBBEEEBEEEEEEE5555555555EEEEEEEAAAAAAEECCEEEEEEEEEECD16
+1433338BEEEEECCCCCCCCCCCCCCCCC5555555555CCCCCCCAAAAAA88CCC88888888888D06
+14333I7CC8888888888888888888855555555558888777AAAAAA77777777777777777D06
+1433I08C8888888878788888788855555555557777777AAAAAA777777777779777797D06
+14AI009DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD16
+145000000044444444444444444444444444444444444444444444444444444444110112
+151111111121000A4I60100A451000A4I60000A450100A4A60100A450000A4I60000A456
+266666666660444AA104443AI61444AA104443AI61444AA104443A561444AA104443A566
+..........1244II522A4I5I012445I511A4I5I01244II522A4I5I012445I522A4I5I06
+............244I1262445516.24451262445516.244I1262445516.244I1262445516
+.............24416..204416..24416..204416..24416..214416..24416..204416
+..............2446...26446...2446...26446...2446...26446...2446...26446
+...............216.....66.....216.....26.....216.....26.....216.....26
+................26......6......66......6......26......6......26......6
+`);
+
+  const grip = layer(10, 80, 90, `
+........................OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOP
+..................OONOOONNNNNNNNNONNONNNNNNNOOONNNONOONOONNOONNOOOOOOOOP
+...............OONNNNNNNRRRRRRRRRRRRRRRQRRRRQQRRRRRRQQRQQQQQQQQQQQONONOOOOP
+.............OORNNRRRRRRNNNOOONNNNONNONNOONNNONONONNNNNNOONONONPQQQRQQQXOOQOP
+............ORNNSSRNONNNRRRRRRRRRRRRRRRRRRRRRRRRRRRRQRRRRRQQRQQQOONNOPQQQXOOXP
+..........OONNSRNNNSSSSSSSS444444444444444444444SSSSSSSSSSSSSSSSQRRRQQONOQQQOOOP
+.........NRNSSRNSSSSSSSSSSS444444444444444444444SSSSSSSSSSSSSSSSSRRQQTTRQOOQQQOXP
+........NRNSRNNSSRSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSQRRQQQTTQQQOPQQONP
+.......ORNSSNSSSTTSSSSSSSRRRRRRRSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRQTTRRQOQQPNP
+......ORNSSNSSSTTSSSSRSSSRSRRRSSSRRRRRRSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRQRRQQTTQQPQQONU
+......ONSSSNSTTSSSSSSSSSSSSSRSSSRSRSSRRSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRQTTRQPQQPU
+.....NRNSSNSTTSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRQRRQRRRRRRRRRRRQQQTQQPQUNP
+....ORNSSSOTTSSSSSSSSRSSRRRRRRRRRRRRRQQRRRRRQQQRQQRRQQQQQQQQQQQQRQQQQRQQQQRRQRTQUQQPNU
+....OSNSSNTTSSSSSSSSRRRRRRQQQRRRRRQRQQRRRRRRQRQQQQQQQQQQQQQQQQQQQQQQQQQQQQQRQQQQQPQUOU
+...OQNSSSNTSSSRSSRRRRRRQRRRRQRQRQRRQQQQQQRRQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQUQQPOU
+...ORNSSNTTSRSSRRRRRQPQRQRQQQQQQRQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQPQQQQQQQQQQQQPQUPU
+...ONVSSTTSRRSRRQOOOOWOOOPQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQXQQQXXOOOOWPOOPQQXQQQXQUQQPU
+..OQNSSSTSRRRRQOOVYYYZYWWOOPQQQQQQQQQQQQQQQQQQQQQQXQQQXQXXXQQXXOOVYYYZYYaOPPXXXXQQXUQUOU
+..ORNSSNSRRRQQORYYbbbWZcdWaOPQQQXQQXXXXXXXXXXXXXXXXXXXXXNXXXXXORYYbbbWZcdWWOPXXXXXXUXUPU
+..OROSSORRQQQOQYZbYYYcYWWbdaOUXXXXXXXNUUUUUUUUUUUUUUUUUUUUUUUOQYZbYWYcWYWbdaOUNXXXNUXUUU
+..OROSSORQQXXOQYbYZeeeeedWfgOUUUUUUUUURRRRRRRRRRRRRRRRRRRRRRROQYbYZeeeeefWfgOUUNNNNUQUUU
+.hORNVSOQXXXOQYZYZeeZccddfafaNURRRRRRRRRRRRRRRRRRRRRRRRRRRRROQYZYceeZccddfafaNUUUUUUXUUUi
+.hOOSSROXXNNOXYbYeebZcdddfgWgNURRRRRRRRRRRRQRRRQRRRRRRQQQQQROQWbYeebZcdddYgWgOUQQQQQQQUUj
+.OQROSSONOOUOXYbYeccbccddYgWgOURRQRQQQQRQQQQQQQQQQQQQQQQQQQQOQYbYeccbccddYgWgOUXQXXQXUOOU
+.PXQNSRPUUUROWZWdcccccdddfYgWgUQQRQQQQQQQQQQQQQQQQQQQQQQQQQQOWZWdcccccddffYgWgUXQQQQXUPPU
+.1OSOSSRRRRPNXWbWcdccdddfYgagOOUQQQQQQQQQQQQQQQQQQQQQQQQQQQPXXWbWcddddddfYgggNPUXQQXXUPU6
+.kOVNSRRRRRROXWZWdddddfffZgagOUQQQQQQQQQQQQQQQQQQQQQQQQQQQXXPXWZYddddddffZgagOUXXXXXXUOUj
+hlOVORRRRRRROXadafffddffYWgagOUQQQQQQQQQQQQQQQQQQQQQQXQXQXXXOXadWfddffffYWgagOUXXXXXXUOUhi
+kmOVORRRRRRRPNXWdafYYfYYZgggPOUQQQQQQQQQQQQQQQQXQXXQQQQXXXXQONXWdafYffYYZgggPOUXXXXXXUOUkj
+.kORRORRRQQQUNXafaaggYgZggWgPPUXQQQQQQXXQQXQXQXXXXQXXXXXXXXXPNXafaaggYgZggWgPOUXXXXNUOOUj
+.kPQQPRQQRQQQPXXagfYYgaagggPUUQQXXXXQQQQQXXXXXXXQXXXXXXXXXXXXPXXagffWgaagggPUUXXXXNNUOOUj
+.k2OVQOQQQQQQPNXQRaggWgggPPPUUQQQQXQXXXXXXXXXXXXXXXXXXXXXXXXXUXXQRgggWgggPPPUUXXXXNUOOU6j
+.knORQPQQQQQQQUXXRXXNgNOPPUUUXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXUXQRXNNgNOPPUUUNNNNNNUOOUhj
+.hoPXQQOQQQQQQQUURXNNNNOPUUUXXXXXXXXXXXXXXXXXXXXXXXXXXNXNXXXXNXUURXNNNOOPUUUNNNNNOUOOPUhj
+.kl1OXXPQXXXQQQQXUUUUNUUUUXXXXXXXXXXXXXXXNXXNXNXNXXXXXNNNNNNNNNNNUUUUNUUUUNNNNNNNOUOPU6hj
+..knPXNNPXXXXXXXXXXXXUXXXXXXNXXXXNXXNNNXNNXNNXNNNNNNNNNNNNNNNNNNNNNNNUNNNNNNNNNNOUOPPUhj
+..ko2UNXXPXXXXXXXXXNNNNXXNNNXNNXNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNOOONONONOUOOPU6hj
+..ill2PXXNPXXNNXNNXNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNONNNNONONONNOOOOOOOOOOUOOPU6hhj
+...klmPXNNNPXNNNNNNNNNNNNNNNNNNNNNNNNNNNNONONOONNONOOONOOOONOOOOOOOOOOOOOOOOPPUOOPPUhkj
+...imm2PNNNNPUNONNNNNNNNNNNNNNONNOOOOOOONONOONOONOOOOOOOOOOOOOOOOOOOOOOOOOPPUUOPPUU6hkj
+....kmm2PNNOOOPUNONNOOOOONONONOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOPPOOPPUUOPPPUU6hkj
+....impp2PNOONNOPUNOOOOOOOTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTPPPPPPPPPUUOOOPPPU6hkkj
+.....ippp2UUNNOPPPPUUUUUOOPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPUPUPUPPUUUUUUOOPOPPUU6kkkj
+......ippp26UOPPPUPUUUUPUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUPPPPPPOOPPPU66hkkj
+.......ipppp2UUOUUUPUUPPOOOOOONNOOOOOPPPPPPPPPPPPPPPPUUUUUUUUUUUUUPPOOOPPPPUU6hhkkj
+........ipppp66333PUUUUPOOOOOONOOOOOPPPPPPPPPPPPPPPPUUUUUUUUUUUUPUPPPPPP33366hhkkj
+.........ipphhk263333UUUNOOOOOOOOPPPPPUUUUUUUUUUUUUUUUUUUUUUUUUUUPU33333366hhkkkj
+..........ihkkkkkk263336UUUUU3333333333333333333333333333333333333336666hhhhkkkj
+...........ijhkkkikiiiik266666666666666666666666666666666666666666ikkhkkhhhkkjj
+.............ijkiikkiikkhhhhhhpphhhhhkkkkkkkkkkkkkkkkkiiiiiiiiiiiikkhhhhkkkjj
+...............ijjkiiikkhhhhhhhhhhhhkkkkkkkkkkkkkkkkiiiiiiiiiiiikikkkkkkjjj
+..................ijjjjjphhhhhhhhkkkkkiiiiiiiiiiiiiiiijjjjjjjiiiiijjjjjj
+........................ijjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
+`);
+
+  function pulse(t,a,b,c,d){
+   return Math.max(0,Math.min(1,(t-a)/(b-a),(d-t)/(d-c)));
+  }
+  function place(p,dx=0,dy=0,angle=0,ox=p.x+(p.w-1)/2,oy=p.y+(p.h-1)/2,sx=1,sy=sx){
+   if(sx<=0||sy<=0)return;
+   dx=Math.round(dx);dy=Math.round(dy);
+   const {x,y,w,h,pixels}=p;
+   if(!angle&&sx===1&&sy===1){
+    for(let j=0;j<h;j++){
+     const v=y+dy+j;
+     if(v<0||v>=size)continue;
+     for(let i=0;i<w;i++){
+      const color=pixels[j*w+i],u=x+dx+i;
+      if(color&&u>=0&&u<size)data[v*size+u]=color;
+     }
+    }
+    return;
+   }
+   const c=Math.cos(angle),s=Math.sin(angle);
+   const mx=(x+(w-1)/2-ox)*sx,my=(y+(h-1)/2-oy)*sy;
+   const cx=ox+dx+c*mx-s*my,cy=oy+dy+s*mx+c*my;
+   const rx=(Math.abs(w*sx*c)+Math.abs(h*sy*s))/2,ry=(Math.abs(w*sx*s)+Math.abs(h*sy*c))/2;
+   for(let j=Math.max(0,Math.floor(cy-ry));j<=Math.min(size-1,cy+ry);j++){
+    for(let i=Math.max(0,Math.floor(cx-rx));i<=Math.min(size-1,cx+rx);i++){
+     const u=Math.round((c*(i-cx)+s*(j-cy))/sx+(w-1)/2);
+     const v=Math.round((c*(j-cy)-s*(i-cx))/sy+(h-1)/2);
+     if(u<0||u>=w||v<0||v>=h)continue;
+     const color=pixels[v*w+u];
+     if(color)data[j*size+i]=color;
+    }
+   }
+  }
+  function oval(x,y,rx,ry,color){
+   x=Math.round(x);y=Math.round(y);
+   for(let j=-Math.floor(ry);j<=ry;j++){
+    if(y+j<0||y+j>=size)continue;
+    const half=Math.floor(rx*Math.sqrt(Math.max(0,1-(j/(ry||1))**2)));
+    for(let i=Math.max(0,x-half);i<=Math.min(size-1,x+half);i++)data[(y+j)*size+i]=color;
+   }
+  }
+  function glint(x,y,r=4){
+   if(r<=0)return;
+   oval(x,y,r,0,0xffbfffff);oval(x,y,0,r+1,0xffbfffff);
+   oval(x,y,Math.ceil(r*.42),Math.ceil(r*.42),0xffffffff);
+  }
+
+  const {round, PI:pi} = Math;
+  return function(frame = 0) {
+    data.fill(0);
+    const t = frame % 80;
+    const k=(t+44)%80,b=pulse(k,4,23,55,76),o=pulse(k,19,34,55,68),s=pulse(k,26,42,50,62);
+    if(b)place(blade,0,0,-pi*(1-b),79,104);
+    if(o)place(capLifter,0,0,1.77*o,79,104);
+    if(s)place(saw,0,0,-1.36*s,31,104);
+    place(grip);
+    if(k>38&&k<51)glint(111+round((k-38)*2.45),98,6);
+    ctx.putImageData(frameData, 0, 0);
+    return canvas;
+  };
+})();
+return pocketknife_hi;
+},
+function(){
+const warabimochi_hi = (() => {
+  // 黒糖のわらび餅　12fps・72コマ
+  const canvas = document.createElement("canvas");
+  const size = 160;
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const frameData = ctx.createImageData(size, size);
+  const data = new Uint32Array(frameData.data.buffer);
+  const palette = "32883c 7bce43 124337 a6e958 21643b 145041 d5f97a 1c714d 3ab570 10363a 66d888 102636 9c4124 79312a f8a341 db752b 249459 ffe8b8 b95923 fffff4 fdbd62 562032 36132a ffffff ffd98b fff5d7 ef9b43 db7a2e 0a1b2a d48e55 efb76d b56b46 965040 ffd895 6c3343 fff29a 652d2b 451d2b c17136 a3502a 271226 863e29 e2984c f5bf71 72302b 9a4126 be592a 481929".split(" ").map(hex => {
+    const n = parseInt(hex, 16);
+    return (0xff000000 | (n >> 16) | (n & 0xff00) | ((n & 255) << 16)) >>> 0;
+  });
+  const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijkl";
+  function layer(x, y, w, dots) {
+    const rows = dots.trim().split("\n");
+    const pixels = new Uint32Array(w * rows.length);
+    rows.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) {
+        if (row[i] !== ".") pixels[j * w + i] = palette[alphabet.indexOf(row[i])];
+      }
+    });
+    return { x, y, w, h: rows.length, pixels };
+  }
+
+  const bamboo = layer(10, 55, 140, `
+004
+03144
+4111104
+.2233114
+..5466110445
+...5266663444447
+....5721666041100445
+....55222316661333100025
+.....55822231666611333144459
+.....558882233336661313331400475
+......998AAA4B3330466663333661440475...CCCCL
+.......77888854333323366666333363CCCDCCEFEFFDDCDD
+.......55888AA822333042334666CCCCEEEEEEEFFFFFEFFICDD
+........55888A885223334222CCCEEEEFEFFFEEEFFFFFFFFFFIDL
+.........58G688AA85433344CEEEEEEEEEEEEFEFEEFFFFFFFFFIICD
+.........59G66048AA8423CCEEEEEEEEEEEHEEEEEFFFFFFFFFFIFIIL
+..........7786614A888CCEEEEEEEJJJJJHHEEEEEFFFFFFFFFFFFIIID9
+..........9984663488CEEEEEEEJJJJJJJHHKKKKKKKKKKKFFJJFFFIIIL7579
+...........95886614CEFEEEEJJJJJJJJHHHKKKKKKKKKKKKFFFFFFIIIIL4287755
+............9G8861CEFEEEEJJJJJJJJJHKKKKKKKKKKKKKKKFFFFFFFIIIL3444AG7759
+............57886CEEEEEEHJJJJJJJJKKKKKKKKKKKKKKKKKKKFFFIIIIICL3334028A85555
+.............9G88CEEEEEHJJJJJJJKKKKKKKKKKKKKKKKKKKKKKFFIIIIIIIL3333344288887559
+..............5GCEEEEEHHJJJJJKKKKKKKKKKKKKKKKKKKKKKKKKKFFIIIICM33333633442AAA8G575
+..............5CEFEEEHHNNNHHHKKKKKKKKKKKKKKKOOOKKKKKFFFFFIIIIICL333333333344G8AAA859
+...............CEEEEPHNNNNNHHKKKKKKKKKKKKKOOOOOKKQFFFFIIIIIIIICCL33333333311442AGGG8579
+...............CEFFPPHHNNNHHHHKKKKKKKKKKKKOOOKQQQQQQQFFFFIJIIIICM33333333313331442G8A8G5
+..............CEFEEPHHHHHHHKKKKKKKKKKKKKKKKQQQQQQQQQQQQQQJJIIFICCL33333333331313314428G859
+..............DEFEPPEKKKKKKKKKKKKKKKKKKKKQQQQQQQQQQQQQQQFIIIIFICCM33131313311311113314288G95
+..............DEFFPFEEKKKKKKKKKKKKKKKKKKQQQQQQQQQQQQQQQFFIIIFFICDM3331311311331111111114288G9
+..............CEFEFFEEKKKKKKKKKKKKKKKKKQQQQQQQQQQQQQQQIFIIIFFFCCCCL33131311311131311111112G8G79
+.............CFFFFFEFEKKKKKKKKKKKKKKKQQQQQQQQQQQQQQQQFFFIIIFFFCCCDM2233331311331111111111144CCCCL
+.............CFFFFFFFFFKKKKKKKKKKKKKQQQQQQQQQQQQQQQQFFFIIIFFFFICCDM1B22313313131311111CCCDCCEFEFFDDCDD
+.............CEFFFEFFFFKKKKKKKKKKKKQQQQQQQQQQQQQQQQFFFIIIFFFFIICCDM111BB2133131331CCCCEEEEEEEFFFFFEFFICDD
+.............DFFFFFEFFFFFFFEEEQQQQQQQQQQQQQQQQQQQQFFIFIIFFFFIIICCDM111112B33331CCCEEEEFEFFFEEEFFFFFFFFFFIDL
+.............CFFFFFEFFFFFFFFFFQQQQQQQQQQQQQQQQQQQFFFIFFFFFFIIIICCDM11111111111CEEEEEEEEEEEEFEFEEFFFFFFFFFIICD
+.............DFFFFFFEFFFFFFFFFFQQQQQQQQQQQQQQQQQFFFFFFFFFFIIIIKICDM111111111CCEEEEEEEEEEEHEEEEEFFFFFFFFFFIFIIL
+.............DIFFFFFFFFPPFFFFFFFQQQQQQQQQQQQQQQFFFFFFFFFFIIIIKIICCM1111111CCEEEEEEEJJJJJHHEEEEEFFFFFFFFFFFFIIID
+.............DFFFFFFFFFFFPPFFFFFFQQQQQQQFFFFFFFFFFFFFFFFIIIKKKIIDCM111111CEEEEEEEJJJJJJJHHKKKKKKKKKKKFFJJFFFIIIL
+..............DFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFIIIIKKKIIICM11111CEFEEEEJJJJJJJJHHHKKKKKKKKKKKKFFFFFFIIIIL
+..............DFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFIIIKKKKIICDM1111CEFEEEEJJJJJJJJJHKKKKKKKKKKKKKKKFFFFFFFIIIL
+..............LIIFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFIIIKKKKKIICCM111CEEEEEEHJJJJJJJJKKKKKKKKKKKKKKKKKKKFFFIIIIICL
+...............DIIKFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFIIIIKKKPKKICCM4211CEEEEEHJJJJJJJKKKKKKKKKKKKKKKKKKKKKKFFIIIIIIIL
+...............LIIIKFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFIIIIIKKPPKIICDM244CEEEEEHHJJJJJKKKKKKKKKKKKKKKKKKKKKKKKKKFFIIIICM
+................DIIFKFFFFFFFFFFFFFFFFFFFFFFFRFIIIIIIIIIKKPPKIICDM234CEFEEEHHNNNHHHKKKKKKKKKKKKKKKOOOKKKKKFFFFFIIIIICL
+................LIIIRKIIIFFFFFFFFFFFFFFFFRRRRRIIIIIIIIKKPPKIIICDM82BCEEEEPHNNNNNHHKKKKKKKKKKKKKOOOOOKKQFFFFIIIIIIIICCL
+.................DIIRRKRFIFFFFFFFFIFIIRRRRRRRRRIIIIIIKKKKKIICCDM8888CEFFPPHHNNNHHHHKKKKKKKKKKKKOOOKQQQQQQQFFFFIJIIIICM
+.................LCIIRRKKKKRRRRRRRRRRRRRRRRRRRRRCIIIIIIIIIICCCDM888CEFEEPHHHHHHHKKKKKKKKKKKKKKKKQQQQQQQQQQQQQQJJIIFICCL
+..................LCIRRRRRKKKKRRRRRRRRRRRRRRRRIIIIIIIIIIIIICCDM8888DEFEPPEKKKKKKKKKKKKKKKKKKKKQQQQQQQQQQQQQQQFIIIIFICCM
+...................LCRRRRRRRRRRRRRRRRRRRRRRRIIIIIIIIICCDIICCDMM88G8DEFFPFEEKKKKKKKKKKKKKKKKKKQQQQQQQQQQQQQQQFFIIIFFICDM
+....................LCCRRRRRRRRRRRRRRRRRRIICCCCCCCCCCCCICCCDMG88G88CEFEFFEEKKKKKKKKKKKKKKKKKQQQQQQQQQQQQQQQIFIIIFFFCCCCL
+.....................LMCCRRRRRRRRRRRRRICICCICCCCCCCCDICCCDDM998GGGCFFFFFEFEKKKKKKKKKKKKKKKQQQQQQQQQQQQQQQQFFFIIIFFFCCCDM
+.......................LCDKKKKKRRCIIICKKKKCCCCCCCCCIIICDDMM999988GCFFFFFFFFFKKKKKKKKKKKKKQQQQQQQQQQQQQQQQFFFIIIFFFFICCDM
+........................LMMCDCKKKKKKKKKCCCCCCCDCCICCDCDMM999999GGGCEFFFEFFFFKKKKKKKKKKKKQQQQQQQQQQQQQQQQFFFIIIFFFFIICCDM
+...........................MMMMMCDCDCDDDCCCCDCCCCCCDMMM999999999GGDFFFFFEFFFFFFFEEEQQQQQQQQQQQQQQQQQQQQFFIFIIFFFFIIICCDM
+................................MMMMMMMMCDDCCCMMMMMM999999999999GGCFFFFFEFFFFFFFFFFQQQQQQQQQQQQQQQQQQQFFFIFFFFFFIIIICCDM
+...................................9GGG8LMMMMM9999999999999999997GDFFFFFFEFFFFFFFFFFQQQQQQQQQQQQQQQQQFFFFFFFFFFIIIIKICDM
+....................................9GG8GG9GG79999999999999999997GDIFFFFFFFFPPFFFFFFFQQQQQQQQQQQQQQQFFFFFFFFFFIIIIKIICCM
+.....................................9GG7G89777GG79999999999999777DFFFFFFFFFFFPPFFFFFFQQQQQQQFFFFFFFFFFFFFFFFIIIKKKIIDCM
+.....................................5G7888G9SGG7777777777777722777DFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFIIIIKKKIIICM5
+......................................9GG77G7G9G777777777777777B277DFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFIIIKKKKIICDM79
+.......................................975GGG8G9SG77777G77777777BB7LIIFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFIIIKKKKKIICCM29
+........................................9SGGG77GG9S757GG777777777777DIIKFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFIIIIKKKPKKICCM44B5
+..........................................57GG788G790004777777777777LIIIKFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFIIIIIKKPPKIICDM44B79
+...........................................SGG7G777701114400477777777DIIFKFFFFFFFFFFFFFFFFFFFFFFFRFIIIIIIIIIKKPPKIICDM4444B9
+............................................9G77GG8G4BB22131344000475LIIIRKIIIFFFFFFFFFFFFFFFFRRRRRIIIIIIIIKKPPKIIICDM44444B9
+.............................................S777GG777GGG22B2222333444DIIRRKRFIFFFFFFFFIFIIRRRRRRRRRIIIIIIKKKKKIICCDM224444B7S
+..............................................SSG77577GG7G79S755222222LCIIRRKKKKRRRRRRRRRRRRRRRRRRRRRCIIIIIIIIIICCCDM02B4444BS
+................................................957GG7777777GSSS7577559LCIRRRRRKKKKRRRRRRRRRRRRRRRRIIIIIIIIIIIIICCDM04442244B79
+.................................................9SG5777G7G77577SS755599LCRRRRRRRRRRRRRRRRRRRRRRRIIIIIIIIICCDIICCDMM4444422B42S
+...................................................997GG777577777G9SSS799LCCRRRRRRRRRRRRRRRRRRIICCCCCCCCCCCCICCCDM444444444224BS
+.....................................................9757757GGG77577G79S99LMCCRRRRRRRRRRRRRICICCICCCCCCCCDICCCDDM99444444444BBB79
+......................................................9S7577755777GG7G777999LCDKKKKKRRCIIICKKKKCCCCCCCCCIIICDDMM9994444444642242S
+........................................................SS7957777775557G7G779LMMCDCKKKKKKKKKCCCCCCCDCCICCDCDMM99999244444466444B5S
+..........................................................SSS77775777GG777775779MMMMMCDCDCDDDCCCCDCCCCCCDMMM99999992B44444466424BS
+.............................................................SS755G777575777777575999MMMMMMMMCDDCCCMMMMMM999999999BG9424442466442B9
+...............................................................SSSG55575577557957777759999999LMMMMM9999999999999S722292B244426222B7S
+..................................................................9SS7757555577G755755575559999999999999999952BB22S7BB592B44466222B9
+.....................................................................SSS97957557755775775755775575975777555557555BB22B22S2B2226622B59
+.........................................................................9SSSSS5557755955575555555577559595577555575B2B2B2922446622BS
+...............................................................................9SSSSSSS75559995559999599957759557755555SS2222222622B5S
+.......................................................................................SSSSSSSSSSSSSSSSSSS5595555759557759B222BB66222S
+..........................................................................................................SSSSSSS995955755592BBB2662B79
+.................................................................................................................SSSSS599955S2222B662BS
+......................................................................................................................SSSS79SSS22BB62B5S
+..........................................................................................................................SSSS792BBBB22S
+..............................................................................................................................SS59B2B2BBS
+................................................................................................................................SSSB22BBS
+...................................................................................................................................SSB2B2S
+.....................................................................................................................................SBB25S
+.......................................................................................................................................SB29
+.........................................................................................................................................2B9
+...........................................................................................................................................S
+`);
+
+  const dusted = layer(-27, -23, 54, `
+..........................CCCCT
+....................CCUUVPVVTVVHWWDT
+................CHHTVVXXXXHUXXXXXUYICDD
+.............CCCTHTHHHXUXXUXXTTUXUXPYFIDL
+............CEETHHXXXXHXHUXUXXXXXXUUUVVIITD
+..........CCETVHXJJJJJJXXXXXXUXHXXXUUUTXVIIL
+........CCEEVXHHJJJJJJJXXXXXXXXUXXUXXXXXUWHID
+.......CEEUTHXUJJJJJJJJJXXHUHXHHXXHUUUXUUUVVIL
+......CEFXUHXJJJJJJJJJJJJXHUXXXXUXXXXXUUUUTUWWL
+.....HEFHVXHJJJJJJJJJJHXXXXUXUUUXXUUXXUUUUUUUUVY
+....CEEETHHJJJJJJJJXXXHHHHHHUPXXXXXHUUUUTUTXXTUYL
+....CEETHJJJJJJJXXHXXTHXXXHXXUXXXHUXXUUXUTXTTXTYPL
+...CEETHHXXJJJJXXXXXXHXXXXHHHXXXXXXUUUUUUUUUTHVYCM
+..CEFTXXXXXHJJHXXHXXXHXXXXHHXUUUXXUUUXUUUUUTTTTUWCL
+..CEEVHHUUXHHXXXXXXXXXXHHHXPUXXXUHUXUUXXUTTTTTVXYCHL
+..XEFTUXXUXXXXHHHUHXHXHHUXUXXUXPXUUXXUUUUXUUTVVVYICM
+.CEFETXXXUXHXHXXXXXUUXXUXXHHXHUUXXUUXUUUUUTTTVVTWWCCL
+.DEFEXUXXXUXXXHXXUXXTHHHXXXPPXXUUUUUUUUUTTTTTTVTUYCCM
+.DEFFTXHUUUUUUHXXUXUUUUUUHXXXUUXXTUTUTUUUTUUTTTTYWCDM
+.CEFEVPPUUUXXXXXUXXXXUXUXXXXUXXUTUUUXUUUUTUTTVVVVYWCCL
+CFFFFWUUUUTUUXUHHXXXXUUUHXXUUUXXTTUPTUTUUUUTTVHPPYCUDM
+CFFFWYTTUUUUUXXXXXXXXUXXUXXUUXXTUUUTTVUTTUVVVTWYYICCDM
+CEFFFEWTVUUTTUTUUUXXXUUUTUUUUXXTUPTTTVTVTTTVUWWYIICCDM
+DFFFFFXWYTUUUTUHUXUUHUTHUUUTTXUUUTTHHTVVTVPTVVYIIICCDM
+CFFFFFXFFWUXTUXTUUXUUUUTUXXTUUUUUTTVUVTUUVTVWYIIZICCDM
+DFFFFFFEUFWYTVTTTUUUTTUUTPHUTUTUUUVVVVVVVTVVYIIIIKICDM
+DIFFFFFFFUPPWTVVUUUUUTTTTTTUTUUUVXVHHYYVVWVYIIIIKIICCM
+DFFFFFFFFFFFPPTWTTTVTTTTVTVVTPTTTTUUFFFWYYXXIIKKKIZDCM
+.DFFFFFFFFFFFFYYYYYYTVXVTVVVTTVUZVYFZFFFFFIIIIKKKIIICM
+.DFFFFFFFFFFZFFFFHFFWYYYYYVWWVWVWYFFFFFFFFIIIKKKKIICDM
+.LIIFFFFFFFFFFFFFFFFFFFFFFYYYYYYYFFFFFFFFIIIZKKKKIICCM
+..DIIKFFFFFFFFFZFFFFZFFFFFFFFFFFFFFFFFFIIIIKKKPKKICCM
+..LIIIKFFFFFFFFFFFFFFFFFFFFFFFFZFFFFFFIIIIIKKPPKIICDM
+...DIIFKFFFFFFFFFFFFFFFFFFFFFFFRFIIIIIIIIIKKPPKIICDM
+...LIIIRKIIIFFFFFFFFFFFFFFFFRRRRRIIZIIIIIKKPPKIIICDM
+....DIIRRKRFIFFFFFFFFIFIIRRRRZRRRRIIIIIIKKKKKIICCDM
+....LCIIRRKKKKRRRRRRRRRRRRRRRRRRRRRCIIIIIIIIIICCCDM
+.....LCIRRRRRKKKKRRRRRRRRRRRRRRRRIIIIIIIIIIIIICCDM
+......LCRRRRRRRRRRRRRRRRRRRRRRRIIIIIIIIICCDIICCDMM
+.......LCCRRRRRRRRRRRRRRRRRRIICCCCCCCCCCCCICCCDM
+........LMCCRRRRRRRRRRRRRICICCICCCCCCCCDICCCDDM
+..........LCDKKKKKRRCIIICKKKKCCCCCCCCCIIICDDMM
+...........LMMCDCKKKKKKKKKCCCCCCCDCCICCDCDMM
+..............MMMMMCDCDCDDDCCCCDCCCCCCDMMM
+...................MMMMMMMMCDDCCCMMMMMM
+...........................LMMMMM
+`);
+
+  const dimple = layer(2, -11, 11, `
+...aaabb
+.aaccdddbe
+addddddffae
+.eefddffee
+...eeeee
+`);
+
+  const fork = layer(6, -40, 39, `
+.................................a
+...............................fagb
+.............................ffggddb
+...........................fahhggiccb
+.........................facgccjHHdcdbe
+.......................faghgjjHHHjicde
+.......................agjjHHHRRkjilae
+......................fggjHHRRRkjilfe
+.....................fggjHHRRRkffldfe
+....................fgcjHHQQRkffilfae
+...................fhcjHHQQRffjjldfe
+...................fcjHHQRRffkjldffb
+..................fgjHHQQHHkkjllfdee
+.................fckHHQRHHkkllfaee
+................ahjHHffHkkllffee
+...............fgcHHffHRllffee
+..............fgcHHffRllfaee
+..............agHHffllfaee
+.............fgHHffldffe
+............fcHHfflfdae
+...........fgHHfflfdfe
+..........fgHHffddffe
+.........acHHffddaee
+.........aHHffdcfe
+........fHHllffae
+.......fHHldddfe
+......fcjldfaae
+.....fgjlddfee
+....adjlfabe
+....aiddffe
+...aicddfe
+..fifafae
+.acdeeee
+aeee
+`);
+
+  function pulse(t,a,b,c,d){
+   return Math.max(0,Math.min(1,(t-a)/(b-a),(d-t)/(d-c)));
+  }
+  function place(p,dx=0,dy=0,angle=0,ox=p.x+(p.w-1)/2,oy=p.y+(p.h-1)/2,sx=1,sy=sx){
+   if(sx<=0||sy<=0)return;
+   dx=Math.round(dx);dy=Math.round(dy);
+   const {x,y,w,h,pixels}=p;
+   if(!angle&&sx===1&&sy===1){
+    for(let j=0;j<h;j++){
+     const v=y+dy+j;
+     if(v<0||v>=size)continue;
+     for(let i=0;i<w;i++){
+      const color=pixels[j*w+i],u=x+dx+i;
+      if(color&&u>=0&&u<size)data[v*size+u]=color;
+     }
+    }
+    return;
+   }
+   const c=Math.cos(angle),s=Math.sin(angle);
+   const mx=(x+(w-1)/2-ox)*sx,my=(y+(h-1)/2-oy)*sy;
+   const cx=ox+dx+c*mx-s*my,cy=oy+dy+s*mx+c*my;
+   const rx=(Math.abs(w*sx*c)+Math.abs(h*sy*s))/2,ry=(Math.abs(w*sx*s)+Math.abs(h*sy*c))/2;
+   for(let j=Math.max(0,Math.floor(cy-ry));j<=Math.min(size-1,cy+ry);j++){
+    for(let i=Math.max(0,Math.floor(cx-rx));i<=Math.min(size-1,cx+rx);i++){
+     const u=Math.round((c*(i-cx)+s*(j-cy))/sx+(w-1)/2);
+     const v=Math.round((c*(j-cy)-s*(i-cx))/sy+(h-1)/2);
+     if(u<0||u>=w||v<0||v>=h)continue;
+     const color=pixels[v*w+u];
+     if(color)data[j*size+i]=color;
+    }
+   }
+  }
+  function oval(x,y,rx,ry,color){
+   x=Math.round(x);y=Math.round(y);
+   for(let j=-Math.floor(ry);j<=ry;j++){
+    if(y+j<0||y+j>=size)continue;
+    const half=Math.floor(rx*Math.sqrt(Math.max(0,1-(j/(ry||1))**2)));
+    for(let i=Math.max(0,x-half);i<=Math.min(size-1,x+half);i++)data[(y+j)*size+i]=color;
+   }
+  }
+  function line(x,y,u,v,w,color){
+   const n=Math.max(1,Math.ceil(Math.max(Math.abs(u-x),Math.abs(v-y))));
+   const r=(w-1)/2;
+   for(let j=0;j<=n;j++)oval(x+(u-x)*j/n,y+(v-y)*j/n,r,r,color);
+  }
+
+  const {sin, round, PI:pi} = Math;
+  return function(frame = 0) {
+    data.fill(0);
+    const t = frame % 72;
+    const p=pulse(t,14,30,47,66),jab=pulse(t,3,12,60,70);
+    const x=78+round(5*sin(t*pi/9)*p),y=76-round(27*p);
+    place(bamboo);
+    if(p)for(let j=y;j<=108;j++){
+     const k=(j-y)/(108-y),w=round(4+17*(1-k)**3+5*k**8),u=round(x*(1-k)+78*k+5*p*sin(k*pi));
+     line(u-w,j,u+w,j,1,0xff2b1d45);line(u-w+1,j,u+w-1,j,1,0xff2a50a3);line(u-w+2,j,u+1,j,1,0xff439bef);line(u-w+2,j,u-w+3,j,1,0xffb8e8ff);
+    }
+    place(dusted,x,y);if(jab>.87)place(dimple,x,y);place(fork,x+round(11*(1-jab)),y-round(12*(1-jab)));
+    ctx.putImageData(frameData, 0, 0);
+    return canvas;
+  };
+})();
+return warabimochi_hi;
+},
+function(){
+const skytrain_hi = (() => {
+  // 空港のモノレール　12fps・48コマ
+  const canvas = document.createElement("canvas");
+  const size = 160;
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const frameData = ctx.createImageData(size, size);
+  const data = new Uint32Array(frameData.data.buffer);
+  const palette = "2b3b60 202c4b 171c37 e4faff 9fc3dd 526b90 708daf 101124 394f75 5d597d dbe7f2 b3c8dd 97a5c2 777d9e 23203b f8fcff f4fffa 423858 393047 ffffff 161441 263a95 1c1729 100e1c 292136 48445a a4afd1 8984a6 e0ecfc 635476 bbf6ff 429dfb edffff 2876df 2754be 202567 8be4fc 39a7e5 63c9f2 64beff 9fddff 3e3652 ce771e a95520 843728 fff29a 532136 eca02b ffdc66 ffc438".split(" ").map(hex => {
+    const n = parseInt(hex, 16);
+    return (0xff000000 | (n >> 16) | (n & 0xff00) | ((n & 255) << 16)) >>> 0;
+  });
+  const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmn";
+  function layer(x, y, w, dots) {
+    const rows = dots.trim().split("\n");
+    const pixels = new Uint32Array(w * rows.length);
+    rows.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) {
+        if (row[i] !== ".") pixels[j * w + i] = palette[alphabet.indexOf(row[i])];
+      }
+    });
+    return { x, y, w, h: rows.length, pixels };
+  }
+
+  const rail = layer(10, 99, 140, `
+...00000000000000000000000000000000000000000000000000000010000001101000000000100100101100011111101101011111101111111001111111111011101112
+.003333333333333333333333333333333333333333333333333333333333334344334344333444444444444444444444444444444444444444444444444444444444444512
+.033366666666666666666666666666666666666666666666666666666666666656656666566556556655555555555555555555555555555555555555555555555555556657
+03111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111152
+03111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111187
+13111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111107
+13111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111107
+14111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111107
+04111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111107
+049AAAAAAAAAABAAAAABAABAAAAAABBAAABAAABBABAAABBBABBBBABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBCBBBCCCCCDE07
+149AAAAAAAAAAAAAAAAAAAAAAAAAABABAAAAAABBAABABABBAAABBBBBBBABBABBABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBCCCCCCDE07
+149FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFCDE07
+049GAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAABAAABBAAAAABABBABABBAAABAABABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBCCCCCCCCDE07
+149GAAAAAAAAAAAAAAAAAAAAAAAAAAAAABABABAABAABBABAABBBABBBBABABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBCCCCCCCCCDE07
+049GAAABAAAAAAAAABBBBBABBABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBCBCBBBBBBBBBCCBBBCBCBBBCCBCCCCCCCCCCCCDE07
+049AAAABABBBABBBBBBBBBBBBBBBBBBBBBBBBBBBBCBBBBCBBBBBBBBBCCBBCBBCBBCCCCCCBBCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCDDE17
+049ABBBBABBBBCCBBBCBCBCBBBCBCCBBCCBCCCCCCCBCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCDCCCCCCCDCCCCDDCDCCDDDCCCDE07
+149ABBBBBBBBCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCDCDCCCDCCCCDDDCCCCDDDDCCCDCDDDDDDDDCCDDDDCDDDDDDCDE17
+149ABBBBBBBCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCDCCCCCCCCDCCDCCDCDDDCDDDCDDDCDCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD9E17
+149BBCCBBCCCCCCCCCCCCCCCCCCCCCCCCCDCCDCCCDCDCDDCDDCDDDCDDDDCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD9E17
+14HBCCCBCCCCCDDDDCDDDCDDDCCDDCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD9DDDDD9D9DD99D9D9D99D99999DDD9D99E17
+149BCCCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD9DDDDDDDD99DDDDDD999D999999D9D999999999999999999999999999999999999999999999999E17
+16HCDCDDDDDDDDDDDDD9DDDD9D99D99D9DD99DDDD9D99999D999999999999999999999999999999999999999999999999999999999999999999999999999999999H99999HE17
+149CDD99D99999999999999999999999999999999999999999999999999999999999999999H9H9999HHH9999H9999HHH9HHHHHHHH9HHH99HHHHHHHHHHHHHHHHHHHHHHHHHEE17
+16HBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBEE17
+15IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIE17
+25IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII127
+.188858585858855858585558888888888888888888888888888888888888888888888888888888888888888888888888888888888088088808088000080008800000001127
+.278000000001010000101010000111111111111111111111111111111111111111111111111111111111111111111111111111111111111111222111121121122222222277
+...27777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+`);
+
+  const coach = layer(11, 38, 139, `
+..................DDDDDDDDDDDDDDDDDDDD999D9DDDD9DD9999999999H
+................DDGGGGGGGGGGGGGGGGGGGGGGAGGAAAAAAAAAAAAAAAAAB9H
+................DJJJ0JJJJ0JJJJ0JJJJ0JJJJ0JJJJ0JJJG0GJGJ0GGGG0GE
+...............9AGGA00AAA00AAA00AAA00AAA00ABB00ABB00BBB00BBB00CE
+..............DDDDDDDDDDDDDDDDDDDDDDDDDDD9DDD9DDD99D9D9DD9DDDDD9DDDDDD9DDD9
+........DDDDDDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABABAAAAAAAAAAAAABABBB99DDDDDD9
+......DDAAAAAAAQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQRQQQQQRQQRRQQQRQRRRAABAAABBB9D9
+....DDGAAQQQQQQFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFSFFFFFSFFFFFFSRQRRQQRQRAAB9D9
+...DAGAQQJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJFFSFFFSSQRQRAB99
+...DGQQJJJJFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFSFFFFFSFSFSFFFSFSFSFFFSSFSFFSFSSSJJJJJJSSFFFSRRBB99
+..CGAQJFJJFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFSFFFSFFFFFFFFFSSFSSFFSFFFJJJJSSSSRQTB9
+.DGGQJJJFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFSFFFSFFFFFFFFSFSSSFFFFSRB99
+.9GQJJJJFJFJJFFJFJFFJJFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFSFSFFFFFSSSSSRTBH
+.DGQJJJJFJJJFFFJJJJFJJJFFFFFJJFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFSSFSSSSSSRRH
+.DGRJJJJJJJJJJJFJFJFFFFJJFJFFFJFFJFJFJFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFT9H
+.9GQJDFJJJJJJJJJJJJJJFJFJJFJFFFFFJJFJJFJFJJJJFFFFFDFFFFFFFFFFFFFFFFFFFFFFFFFFFF211111111112111121212AH
+.DJQJDJJJJJDDDDDDD9D9DD99FFJFFJFJDDD9DD99DD9999JJFDJFJFDDDDDDDDD99D99FFFFDFDFFFF188888888888888888002RH
+DJQJFDFFFDDG111111111112B9HFFFFDDG011111111112C99FDFFDDG111111111112C9HFFDFDFFFF158LLUUUUUUUUUUUUUUU02TH
+DJJRFDFFDG1144466666665817DHFFDG1144466666665812DHDFDA1044444666665812DHFDFDFFFF1588LVUUWJJJJJJWWUXUU07TH
+DJJRFDFFDG146YYYYYLYYYZ587DEFFDG144YYYLYLLLLZ587DEDFDG146YYYLYYLYYZ587DEFDFDFFFF2888LVVUUUWJJJJWWUUXUU02T99
+DJJQFDFDA14WJJJJJJJJJJJUa079HDA14WJJJJJJJJJJJUa07DDDA14WJJJJJJJJJJJUa879HDFDFFFF2888LVVVUUUUJJJJUUUUXUU822JH
+DJJRFDF9A14WWWWWWWbbbbbac179E9A16WWWWWWWbbbbbac179DDA14WWWWWWWbbbbbac179EDFDFFFFF165ZVVVVWUUUJJJJUUaaXUU557JH
+9JJRFDF9A16WWUUaaabbbbacc179EDA16WWUUUaabbbbacc17HDDA16WWUaUaabbbbacc179EDFDFFFFF2444ZdVdUUUUUJJJJaaaaVUU667JH
+9JJRFDFDA16WWaaaabbbbaabb17HEDA16WWaaaabbbbaacb179D9A16WWUaaabbbbaabb17HEDFDFFFFF1344LdVdVaaaaaJJJJaXaaVUU662G9H
+9JJQFDFDA16WUaaabbbbaccbb179EDA16WUaaabbbbaaabb179DDA16UUaaabbbbaccbb27HEDFDFFFFF2666LddVVVaaaaaJJJJaXaaVUU6522G9
+DJJRFDF9A16UUaabbbbbbbbbb27HEDA16UUaabbbbbbbbbb17HD9A16UUaabbbbbbbbbb27HEDFDFFFFF7555ZVUVVVVUUaaaJJJJaXaaVVZ8587AH
+9JGQFDFDA16UUaabbbbbbbbbb27HEDA16UUaabbbbbbbbbb27HD9A16UUaabbbbbbbbbb27HEDFDFFFFFF7588ZVUVVVaaaaaaJJJJaXXaVVZ8887AH
+9JGRFDF9A16UacbbbbbbXXVXK279EDA16UacbbbbbbVXVXK27HD9B16UacbbbbbbXVXXK27HEDFDFFFFFFF7888ZVUVVVaaaaaaJJJJaXXUaVZ8887A99
+DJGQFDF9B16abbbbbbXXXXXYK27HE9A16acbbbbbXXXXXYK27HDDB16acbbbbbVXXXXYK27HEDFDFFFFFFFF7888KVUVVVUacaaaJJJJXXXXaXLZ007AAH
+DGGRFDF9B26LbbbbbXXXYYYYK27HE9A25YbbbbbXXXXYYYK27HD9B16LbbbbbXXXXXYYK27HEDFDFFFFFFFFF7888ZVUVVaccacaaaaJJXXXccVXK0027AH
+DGGQFDF9B15ZbbbbYYYYYLLLK27HE9B15ZbbbbYYYYYLLLK27HD9B15LbbbbYYYYYYLLK27HEDFDFFFFFFFFFF7888KVUVVXXaccccacccXXXccXXZ0007AH
+DJGRFDF9B188ZYLLLLLZZZZK227HE9A188ZYLLLLZLZZZK227HD9B188ZYLLLLZZZZZK227HEDFDFFFFFFFFFFF7000ZXUXXXXXcbbcbcccXXXccXXZ0007A9H
+9GGRFDF9B7880ZKKKKKKKKK1227HEDC2888ZKKKKKKKKK0277HDDB2880KKKKKKKKKK0227HEDFDFFFFFFFFFFFF7000LXUUXXXXXXcbcbbXXXXccXXK1117BAH
+9GGRFDFHCB10000000000000779HE9CB20000000000000779HDHCB20000000000000779HEDFDFFFFFFFFFFFFF711ZKKUUUXYYYYYcbbcXXXXccYYZ22227BH
+DGARFDFF9B7701222222227777HEFF9B7701222222227777HEDF9B7701222222277777H0FDFDFFFFFFFFFFFFFF22222KKUUUYYYYYYYcbXXXXbcYYLK2227BH
+9GAQFDFF9BCB777777777777D99EFFHCCB777777777777D9HEDFHCCB777777777777D990FDFDFFFFFFFFFFFFFF77722222KKUULLLYLLLcXXXXbbYLLZ2227B99
+9GARFDFFFHEBCCCCCCCCCCDD9EEFFFFEEBBCCCCCCCCCD99EEFDFFHEBCCCCCCCCCDDD9EE0FDFDFFFFFFFFFFFFFFFQQ7727722KKUUUZLLLZXXXXXZLLLLK7227BBH
+9GARFDFFFFFHEEEEEEEEEEEEEFFFFFFFFHEEEEEEEEEEEEEFFFDFFFFEEEEEEEEEEEEEEFFFFDFDFFFFFFFFFFFFFFFFQQQ77722222KUUUZZKZZZZKKKKKZKK22277BH
+9AARFDFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFDFFFFFFFFFFFFFFFFFFFFFFDFDFFFFFFFFFFFFFFFFRRRQQQ77227222UUKKKKKKKKKKKKKKK2277BBE
+9YYYYDYYYYYYYYYYYYYYYYYYYYYYYYYLYYYYYYYYYYYYLYLYYYDYYYYYYYLLYLYYYYYYLYLYLDYDLYLYYYYYYYYYYDLLLYLLZRRR777011111111111111111111127CBE
+9YcccDccccccccccccccccccccccccccccccccccccccccccccDccccccccccccccccccccccDcDcccccccccccccDcccccccccRRRR7711222222222222222222227CCH
+DYeeeDdededdddedeeddddeddddeddddddddddddddddddddddDddddddddddddddddddddddDdDdddddddddddddDddddddcccccLTTT77777777777777777777777CCCH
+9YeeeDededeeedeeddeeeddeeedeedeeddddddddddddddddddDddddddddddddddddddddddDdDdddddddddddddDdddddddddccccL9999DD99DD9D99DDDDD9999fCCCCH
+DLeeeDddddddddddddddddddddddddddddddddddddddddddddDddddddddddddddddddddddDdDdVVdVdVddVdVVDVdVdVddddddcccccLLLLLYLLLLLLLLLLLLLYLLLLLLLZ
+9YeddDddddddddddddddddddddddddddddddddVddddVVdddddDVVddVVVdVVVdVdVdVVVVVVDVDVVVVVVVVVVVVVDVVVVVVVVddVddcccccccccccccccccccccccccccccVK
+9LdVVDVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVDVVVVVXVVVXVXVVVVVXVXXVDXDVVVVXXXXXVXXVDXXXXXXVVVVVVVVdV01111110111111112dVVdVVVVVXKH
+9ZKKKDKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKDKKKKKKKKKKKKKKKKKKKKKKDKDKKKKKKKKKKKKKDKKKKKKVXXXVVXV016565655555555558812XXVXVXXXXZE
+9C9JJDJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJDJJJJJJJJJJJJJJJJJJJJJJDJDJJJJJJJJJJJJJDJJJJJJKKKKXYY066DDDDDDD9DDDDD9D9H887XYXYYYXYKE
+9B9JJDJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJDJJJJJJJJJJJJJJJJJJJJJJDJDJJJJJJJJJJJJJDJJJJJJJJJJKKK14DGGGGGGGGGGGGAAAABH87LLLLLLLLLKE
+9B9JGDGJJGJGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGDGGGGGGGGGGGGGGGGGGGGGGDGDGGGGGGGGGGGGADGGGAGGAGGGGG14DJJJJJJJJJJJJGJJJGGGH87KKKKKKKKKH
+9BLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLDLLLLLLLLLLLLLLLLLLLLLLDLDLLLLLLLLLLLLLDLLLLLLLAAAAA16DGGAAAAAAAAAAAABBBBCE07BABBBBBBBE
+9B9GGGAGGGGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAAADADAAAAAAAAAAAAADAABBALLLLAAB25HCCCCDCDDCDDDDDDDDD9E07BBBBBBBBCEE
+9BDGGGAGAJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJBBBBBLLLLBB25HCD99999999999999HE17BBBBBBBBBBBH
+9BDGAAAAAABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBDBBBBBBBBBBBBBBBBBBBBBBDBDBBBBBCBBBBBBCDBBBCBBCBCLLLL281EEEEEEEEEEEEEEEEE227CCCCCBBCBCCE
+DB9ABABBBCBBBCBBBCCCCBBCCCCCCCBCCCCCCCCCCCCCCCCCCCDCCCCCCCCCCCCCCCCCCCCCCDCDCCCCCCCCCCCCCDCCCCCCCCDCCCCC771222222222222727777CDDCDDCDDCDDE
+9A9BCCCCCCCDCCDCCCCCCCDCCDDDDCCDCDDDDCDCCCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD77777777777777777D9D99999D9D9D9E
+9B9BCCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD9DDDDDDD9D9DDDDDDDDDDDDDDD9999999999999999999999999999999999999999999999HEE
+HB9BCCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD9DDDDD9D9DDDD9999DDD9999DD9D999999999999999999999999999999HEE
+.H9BCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD9D9DDDDD9D9D9D9DD9DDDD999D9999DDDDDDDDDDDDDDDDDDDDDD999HEE
+..9BCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCDCCCCCCCCDCCCCCCDCCDDDDCCDCDDDDCDCDCCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDEE
+..HEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+...HCDDDDDDDDCDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD9DDDD9D9999DD9D9D999999D9999999DD999999999999999999E
+....HEEEEEEEEEEEEEMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMEEEEE
+........9GGGGAAAGGGGAGGGGAAAAAAAAAAAAAAAAAAAAABAABBBAAABAAABABBABBABAAAABAABBABBAABBBBBBBBBBBBBBBBABBBBAAAAAAAAAAAAAABBBBBBBBBBE
+........DGAGAAAAAAAAAAAAAAABAAABAAAAAAAAAABAAABAAAAABBBBBBBAABBABBBBBBABBBBABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBAABBBBBBBBBBBBCBBCBBBE
+........DAAAAAAAAAABAAAABAAAAAAABABBABABBBABBBBBAABBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBCBCBCCBC00E
+........HEAAAAAAAABBBBBBBBBBBBBBBBBCCBBCCBCCBCBCCCCCBCBBCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCBBBBBBBCBCCCCCCCCCCCCCCCC00EE
+..........HBBBBBBBBBBBCCBBBCCCCCC0000000000000000000000000000000000000000000000000000000000000000000CCCCCCCCCDDCCDDDCCDDDD00DE
+...........HCCCCCCDDDDCDDCDDDDDCDEE6559CCBCDE1227MN222222222222222222222222OI1655HBCBDDE12271455HBHDDDDDDDD9DD9DDD9DD9D9009EE
+...........2HDDDCDDDDDDDDDDDDDD9E715580HEDEE22227NN222222222222222222222222MO25580HEDEE2221715580EEEDDD999999999999999000HE77
+............2HCDDDDDDDDDDDDDDD9E7MO150108E112777NN22222222222222222222222222OI150108E222777OO150108EEDDDD99D9999999900099E77
+............71HCDDDDDDDDDDDD9DE17OO2821881222717NN22222222222222222222222222MI2821881227717OM28218812H00000000000000099EE777
+.............78HEEEEEEEEEEEEEE77IIII27881122777OON01011010000001110111111110NPI27880122777IIII27880122HCCDDDDDDDDDDDDDE1227
+..............77011NNNI2771777OOOOOOOO2771777ONNN1111111111111111111111111111NNNI2771777OOOOOOOO2771777HEEEEEEEEEEEEEE2277
+................777701NNNN7NNNNNNNNNNNNNN7NNNN1222222222222222222222222222222222NNNN7NNNNNNNNNNNNNN7NNNN7227772727277777
+....................777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
+`);
+
+  const headlight = layer(115, 84, 30, `
+...ggggggggggghhghi
+.ggJJJJJJJJJJJJJjjjhh
+.hJJJJJJJJJJJJJJJjjjk
+gjjJJJJJJJJJJJJJjjjjji.jjjjjjj
+gjjjjjjjjjjjjjjjjjjjlk
+immjjjjjjjjjjjjjjjjlgk
+.hnllllllllllllllgggk
+.ikghhghhhhhhhhhhhhkk
+...kkkkkkkkkkkkkkkk
+`);
+
+  function place(p,dx=0,dy=0,angle=0,ox=p.x+(p.w-1)/2,oy=p.y+(p.h-1)/2,sx=1,sy=sx){
+   if(sx<=0||sy<=0)return;
+   dx=Math.round(dx);dy=Math.round(dy);
+   const {x,y,w,h,pixels}=p;
+   if(!angle&&sx===1&&sy===1){
+    for(let j=0;j<h;j++){
+     const v=y+dy+j;
+     if(v<0||v>=size)continue;
+     for(let i=0;i<w;i++){
+      const color=pixels[j*w+i],u=x+dx+i;
+      if(color&&u>=0&&u<size)data[v*size+u]=color;
+     }
+    }
+    return;
+   }
+   const c=Math.cos(angle),s=Math.sin(angle);
+   const mx=(x+(w-1)/2-ox)*sx,my=(y+(h-1)/2-oy)*sy;
+   const cx=ox+dx+c*mx-s*my,cy=oy+dy+s*mx+c*my;
+   const rx=(Math.abs(w*sx*c)+Math.abs(h*sy*s))/2,ry=(Math.abs(w*sx*s)+Math.abs(h*sy*c))/2;
+   for(let j=Math.max(0,Math.floor(cy-ry));j<=Math.min(size-1,cy+ry);j++){
+    for(let i=Math.max(0,Math.floor(cx-rx));i<=Math.min(size-1,cx+rx);i++){
+     const u=Math.round((c*(i-cx)+s*(j-cy))/sx+(w-1)/2);
+     const v=Math.round((c*(j-cy)-s*(i-cx))/sy+(h-1)/2);
+     if(u<0||u>=w||v<0||v>=h)continue;
+     const color=pixels[v*w+u];
+     if(color)data[j*size+i]=color;
+    }
+   }
+  }
+  function oval(x,y,rx,ry,color){
+   x=Math.round(x);y=Math.round(y);
+   for(let j=-Math.floor(ry);j<=ry;j++){
+    if(y+j<0||y+j>=size)continue;
+    const half=Math.floor(rx*Math.sqrt(Math.max(0,1-(j/(ry||1))**2)));
+    for(let i=Math.max(0,x-half);i<=Math.min(size-1,x+half);i++)data[(y+j)*size+i]=color;
+   }
+  }
+  function line(x,y,u,v,w,color){
+   const n=Math.max(1,Math.ceil(Math.max(Math.abs(u-x),Math.abs(v-y))));
+   const r=(w-1)/2;
+   for(let j=0;j<=n;j++)oval(x+(u-x)*j/n,y+(v-y)*j/n,r,r,color);
+  }
+  function glint(x,y,r=4){
+   if(r<=0)return;
+   oval(x,y,r,0,0xffbfffff);oval(x,y,0,r+1,0xffbfffff);
+   oval(x,y,Math.ceil(r*.42),Math.ceil(r*.42),0xffffffff);
+  }
+
+  const {sin, round, floor, abs, PI:pi} = Math;
+  return function(frame = 0) {
+    data.fill(0);
+    const t = frame % 48;
+    place(rail);
+    for(let i=0;i<3;i++){
+     const x=12+((i*43+129-floor(t*129/24)%129)%129);
+     line(x,109,x+6,123,5,0xff371c17);line(x+1,109,x+7,123,3,0xff9e7d77);line(x+2,109,x+8,123,1,0xfffffcf8);
+    }
+    const y=round(1.5*sin(t*pi/6)),k=(t+20)%48;
+    place(coach,0,y);
+    if(k>=8&&k<42){place(headlight,0,y);if(k<17)glint(133,86+y,11-2*abs(k-12));}
+    ctx.putImageData(frameData, 0, 0);
+    return canvas;
+  };
+})();
+return skytrain_hi;
+},
+function(){
+const cocoon_hi = (() => {
+  // まゆから羽化　12fps・80コマ
+  const canvas = document.createElement("canvas");
+  const size = 160;
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const frameData = ctx.createImageData(size, size);
+  const data = new Uint32Array(frameData.data.buffer);
+  const palette = "652d2b 271226 32883c 21643b 1c714d 145041 66d888 124337 7bce43 a6e958 3ab570 d5f97a 102636 10363a 0a1b2a 50ae3c 249459 863e29 e2984c 451d2b c17136 a3502a 9a4126 72302b 481929 be592a ef9b43 fdbd62 f5bf71 db7a2e a5efa0 ffffc2 ffffe3 a95520 ffdc66 532136 843728 ce771e ffc438 eca02b 292136 1c1729 98222a 64182a fff5d7 100e1c 625e72 48445a dc5115 ffbb39 ffda76 ff9720 c52633 420f2b 393047 fc5046 e8363b 9c1831 ff795b f87817 be3619 6f1232 fff4bf ffaa85 fff29a 807e93 b3c8dd 423858 a8aac0 777d9e ffffff f4fffa dbe7f2 5d597d 171c37 97a5c2 23203b".split(" ").map(hex => {
+    const n = parseInt(hex, 16);
+    return (0xff000000 | (n >> 16) | (n & 0xff00) | ((n & 255) << 16)) >>> 0;
+  });
+  const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+-*/:;()[]!%@_&";
+  function layer(x, y, w, dots) {
+    const rows = dots.trim().split("\n");
+    const pixels = new Uint32Array(w * rows.length);
+    rows.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) {
+        if (row[i] !== ".") pixels[j * w + i] = palette[alphabet.indexOf(row[i])];
+      }
+    });
+    return { x, y, w, h: rows.length, pixels };
+  }
+
+  const branch = layer(11, 9, 136, `
+...........................................................................................................................H
+.........................................................................................................................0HIJ
+......................................................................................................................HH0KIKLJ
+...................................................................................................................H00IKIIKLLLHJ
+................................................................................................................H0HKKIIMNNNKLKLKJ
+.............................................................................................................H0HIKKMNNNOOOKKKKKKK0
+.......................................H..................................................................00HKKKMNNPOOIIKLLLLLKLLL0J
+...................................H00HI0000...........................................................H0HIINNNMQOOIIIKLLKKLLLKKLLKLJ
+...............................00H0IMMNKIKIK00H0....................................................HH0KMNNNPOOOIIIILLLLLHHHHH00011JJJ1
+...........................0H0HIIIMMQRQPMMNISISK0H0J.............................................0H0KMMMTPOOOKIIILLLLHH000H111111
+.......................000HIKIPPMMQQIIIIITTMMNKKKIIKHHHJ......................................H00MNMNTTOOOKIIILHHH000000111
+J0HHHH00H00HH00000HH0HHMPMMPPMQQQQIIITQTIIIIQTNMMNKKIKLL0000...............................HHMNMNPPPOOOKIIILLHH000011
+.0IPMMPMMPMPMPPMMPMMPMMTTTTTTTTTQTTTPOOOQTQIIIQTTTMMNKKLKIIK00H00.......................HPNMNTTPOOOOKIIIIL000001
+.0INQQTQTTTTQTTQQQQQQQQQTQTTQQQTTTOOOKKKOOOOPPTTTTPTPMMMNIKISIIIK000HH0000...........0MMMPPPPOOOKIKIIILL000H11
+.HIMQQQTTTTTPTTTTTTTTQTQQQQQTTTOOOIIIIIIKIKKOOOOTPTTTTTTTMMNMMMMMNIKKIIKKK00HH000HMMMMTTTPOOOKLKIIILLHHH0011
+.HKMTTTTTTTTTPPTTPTPTTPPPOIIIOOKLKLLKLKKLLKKKKKIOOOOTTTPTTPPPPPPPMNNMMMNNMMLLKNNNMTPPPPOOOKKKIIILHLHH000J1
+.0KNOOOOOOOOOOOOOOOOIIIIIIKKKKIKKLKKKKKKKKLKKKKKIKIKOOOOTTTPTTTTTTTPPTTTPTTNMMTPPTPOOOOKKKIIIIKLLLHLH0011
+..0KKKKLKKKKKKIIIIIIILKLLKLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLOOOOOOOOOOOOOPMMMPPPPPPPOOOLKLLLIIIHLHHHH000011222223445
+..0IIIIIIIIIIIIIKIIKKKKKKKLKLLLK00000KLKLLKKLKKLLLKKKKLLKKLKLLKKKKKKKOOOOOOOOOOOKKKKKLIILLLLLLLLHHH11678888983222345
+..HIIKIIIILLLLHLHLLLLLLLLLLLL000LHHHL000000LLLHHHHHHHHHHHLHLLLHHLHLLHLLLHHLLLLHHLLLHLHLHHLH0HHHH001.5ABB88999999993235
+..0IKKIIKKKKKKKKKKKKLKKLKK000LLKHLHLLHHHHHH0000HHHHHKLLLLLKLKLLLK4545KLLHHLLLHL0000LHHHHLHHHHLHH11...56BBBB99999999B93345
+..JLLLLLLHHLHHHHHHLLLLL000LHHHHHH11111111111111111100000HLHHHHH44UUU645HHH000000HH0HH0HH0HHHJ011......5667BBB9999999999375
+...JKKKKLLKLLLLHHLLL000H0HH111111..................11111HH00004UUUU66AGD000H0H0HH0HHHHHHHH0011.........5667CCBBB99999999833D
+...0KKKLHLLLKLHHLL00H111J11.............................J111114UUUU66AGE11111111111111111111............DAAA677BBBB999888883D
+...0KHHLL0HHHH01111J1........................................4666UU6AGG4D................................DE66667C7BBB98888887D
+...0KLLHL111J11.............................................22223232323337.................................D6666667C8BBB8888875D
+...011111...................................................3999999898988C..................................D6AA666A7C8BBBB8FF7GD
+............................................................7CCCCCCCCCCCCC...................................DE66A6AAACCC8BBBF27GD
+.............................................................DAA66AAGG45E......................................D6A6AAAAAACCFBB227E
+..............................................................5AAAAAGG5E........................................DEAAAAAAAAACCBB337D
+..............................................................DAAAAAG45E..........................................DEAAAAAAAGGCBB777D
+...............................................................DEAAGGEE.............................................EEAGGAGGGGGBBCC4D
+.................................................................DEEE.................................................DEEAGGGGG4BBCC5D
+.........................................................................................................................EEEG4454BB5DE
+............................................................................................................................EEEEE455DDD
+.................................................................................................................................EEEEEEE
+`);
+
+  const shellLeft = layer(57, 35, 25, `
+....................D
+...................5E
+.................444E
+...............54A74E
+..............46AAGGGD
+.............5AGA9A44E
+...........44A6G27AG4D
+..........G66AA29CGA45E
+.........4666A299CGG4E
+........4U66VV99CAGG4E
+.......GU66VV999CGGAEE
+......4UU6VV9999CGGGE
+.....5U66VV9999FCAAGE
+.....46UVV99999FCGAEE
+....56A6V999999FCGGE
+...46AAV9999998FCA4E
+...4662V9999998FCAEE
+..4UA2VV9999998FF7ED
+..5U29V99999998F2CEE
+.4U299V99999888F2CGEE
+.5U39VV99998988FF2CGEE
+.4U39V999999888F2C6AGEE
+.5U38999998888FFCAAA44EE
+466298899888888FCAAGGG4EE
+56628888898888FCA6AGAGEE
+4UWXX88889888FCAAAAGGEE
+56XYZ88888888FCAAAAAEE
+4AaZZ8888888FC6GGAGGEE
+46A388Wba88FCGG66AAEE
+5AA2FFXYZVVFC6AA6AEE
+46A3FFaZZ8VWXXGGAEE
+56A7CCC8FF8XcZGGAEE
+5AGAA6A7CFFaZZAGAEE
+DA6AAAA6A7FF2CAAGGEE
+.46AAGA66A7F227GGGGEE
+.4A6G6A666AC23CAGGG4E
+.5A66AA6A66ACC37AG4GEE
+..5G66AAAA666A7CG444GEE
+..5AA66AA6A6AGA77G445EE
+...4GA66GAAAAGAACGG444EE
+...DAGGG66AAAGGGGGGG555EE
+....5AAGG66GAAGGGG4444EE
+....DGGGAA66GGAGGGGG55E
+.....DGGAAA66666GG445EE
+.....DGA66A4AGGA6666EE
+......DG466AGGGGGGG5E
+.......5G4G664GG44GEE
+.......DGGG46644G4EE
+........D44G4G6644EE
+.........DG4444664EE
+..........D44444555E
+...........E4454444EE
+............ED445D5DE
+..............E4DDDEE
+...............DEDEDEE
+.................EEDEE
+...................EEE
+`);
+
+  const shellRight = layer(75, 35, 27, `
+..7
+...23
+...39323
+...39BB933
+....3BBBB923
+....2BB99BB93
+....2BB9BBB9923
+....3B9BBBB99993
+....2B9B7B9B99993
+....3B9BB3BBB999933
+....2B9BBB3399999997
+...2BB9BBBB87999998C
+...2BBBBBB2BB23998887
+...2B9B99B39BB93988887
+..2B9B9BBB399BB939888F7
+..29999BB97999BB87888F7
+..29999B9993B99BB8788FF7
+.289999BB9939999B8C8FFFC
+..789999BB929998BB878FF27
+...799999BB399888BBF7FF2C
+....799999BB988888BFCFF257
+.....799993BB88888FFCFF5EC
+......3B9929B8888FF2CF4GEC
+......3B928888888FF227AGEC
+......3BB388888FFF223CAG4D
+.....2BB37F2FFFFFF227CWXXE
+....2B9999CCF2FFF223CCXcZE7
+...2B999B9BBCCF23WbXCCaZZEC
+...399999999BBCCCXcZAAG45EC
+..29999WXa99Wba95aZZAAG45EC
+.299555XYZ59XYZ8856AAGG45EC
+3888999aZZ99aZZ88DAAAAG45EC
+.3889989999999988FDAAGG45E
+..388999999899988885AGG5EC
+..7888999999BBB888F46A44EC
+...78999BBBBB9888846AG44EC
+....39BBB99999888556AG45E
+....7899999999555666AG4EC
+.....79999955584U66AGG4EC
+......395559994U666AG4EC
+......55999995U666AGG4EC
+......2B99994U666AGGGEC
+.....2999955U6666AAGE2C
+.....3B9999D6556AAGGEC
+....2B999995556AAAGE2C
+...2999995555U6AAGE2C
+...399955595U6AAGE2C
+..29985598466AAGEFC
+.388899994666AGEFC
+..398888566AAGEFC
+..38884466AGAEFC
+..788856AAGEECC
+...3985AGGEFC
+...3885GGECC
+...7885EEC
+....7FDCC
+....7CC
+`);
+
+  const wings = layer(15, 75, 131, `
+......eeeeeeeeef...................................................................................................effefffeff
+...eesllsslsllsseef.............................................................................................eeeeeeeeeeeeefef
+..slllssssssssssllseef.......................................................................................eeessseeffefeeffeefj
+eelsssssssssssssllllllef...................................................................................eesslseseefffffffffffffj
+elssiiisssssslslllllllllff...............................................................................eellssssssseeefffffiiifffj
+elsiiiiisssslsllllllllllllef...........................................................................eellsllsssssssseeeffiiiiifjj
+esssiiisssslllllllllllllllllff.......................................................................eelllllllsssssssseeeeffiiiffjj
+essssssssliiilllllllllllllllllff...................................................................eekllllllsllsssssssiiieeffffffjj
+elsssssssiiiiillllllllllllllllllj.................................................................ekklllllllllsssssssiiiiieefffffjj
+esssssssiiiiiiiglllllllllllllllllff.............................................................eeklllllllllllllsssgiiiiiiieffffjjj
+esssssslliiiiillmmmylllllllllllllllff.........................................................eekklllllllllllslmmmyssiiiiieeefjjfjj
+essssllllliiilllmppxymyllllllllllllllff.....................................................eekkllllllllllllmmmxxmhsssiiiseeeefffjj
+esssllllllllllllgxxpnnpmmflllllllllllllj...................................................ekklllllllllllfmmppxxmyhsssssseeeeefffjj
+fsssllllllllllliiinnpnnnoffmglllllllllllff...............................................eekklllllllllmmffpnxpxxmiiisssseeeeeefffjj
+feslliiillllllliiinnnnnnnoffnmyyllllllllllj.............................................ekkklllllllmmmnffppppppxxiiisssseseiiifffjj
+.elliiiiilllllliiinnnRoovoffooonyyllllllllsff.........................................eekllllllllmmnnnnffpzppRpxxiiissssseiiiiifjj
+.flssiiilllllllllkyooooR++vffooonnmyllllllsssf.......................................ekklllllllmmnnnnpffrppRpppxhlsssssseesiiifefj
+.essllllyllllllllkmnoo++RRRffvqqvnnnyyllsslsssf.....................................eklllllllmyoonqvvvffRRRppppxhsssssssesgeeefefj
+.fsllllllyylllllllgooo+++RRRfftwwqqvnnyglslssssj...................................ekllklllym+ovvqtuqffRRRpppppxhsssssssygeeeeeefj
+..flllllllymmylllllyoo++++RRRffRRwwwqvpnyylsssssff...............................eeklllllym++qqwwtRRffRRRpppppxhsssssyyygeeeeeefj
+..elllllllgppnmyyllyoooooooRRRffRRRRwwvznpgsssssssj.............................ekklllllm++qqwwRRRRffRRRppppppxhssyyyxxyheeeeeefj
+..jllllllllynpnnnymonnnnnoooonRfffRRRwwwvvpygssssesj...........................eklllllmyovq-wwRRRfffRnppppppppppympxxmmheeeeeeefj
+...elllllllypnnnnofffffnffnnnnnnRfffRRRwwwvvpgsssssej.........................fklllllmoqv-wwRRRfffRppnpppffpfffffpxxxmmheeeeeefj
+...fslllllllypnnnnnnffffffffnnnnnnfffRRRwttwvvgssssej.........................elllllmvq-wwwRRRfffpnppppffffffffxxxxxxmhseeeeeefj
+....fssliiillypnnnnnnnnnnfffffffffppfffRRRttttzygeeeej.......................ellllmmqwwwwRRRfffnnfffffffffppxxxxxxxxmhseiiieefj
+....jlsliiillyppppnnnnnnnnfffnnfffffffffRRRRtttzxgeeeej.....................ellllmnqwwwRRRRfffffffffppfffppppxxxxxxxmheeiiieefj
+.....jsliiifflypppnpnpnnnnnfffppppppffffffRRRtuuvvgeeeej...................ellllmqqwwtRRRffffffppppppfffppxppxxxxxxmhsffiiiefj
+......flslllffypppppppppnnnpfffppppppppppfftRRRuuuzgeeeej.................elsllyqwwwRRRwffpppnnpppppfffpppxxxxxxxxxmhffeeeefj
+......jssslllffgpppppppppppppfffpppppppppxffftuRuuqzgfefj.................flssmqtttRttfffppppppppppfffpppppxxxxxxmmhffeeeeefj
+.......fsslsllfffpxpppppppppppfffpppppxxpxpfffuuuRqqzefffj...............essssqttRtttfffppppppppppfffxxpxxxxxxxxmmfffeeeeefj
+........jsslsslfffhppppppppppppfffpxpxxxxxxxzffuqqqvvzfffj...............fsssquuttutffrppppppppppfffxxxxxxxxxxmmhfffeeeeefj
+.........jssssiiiffghpxXabXbbbbbffbbbbbbXbXxxzfffqvvzrrfffj.............fsssvqquuufffrppbbbbbbbXbffbXXXXXXaammhhffiiieeefj
+..........fsssiiilffsghxxaacdccYYYYYYYYYYYYXmmrfffzrrrrrfjj.............fssvzrqvqfffrppbYYYYYYYcYccddbbbaZmmhhsffeiiieefj
+..........jsssiiissffffffffffffYYYYYYYYYffcYXamzvfffrmyhfjjj...........fsesymmrfffvrxbb*YffYYYYcccccffffffffffffeeiiieefj
+...........jsessssssssssfffffffffffffffffffffYXarrfffyyygjjj...........eeemmmmfffrrXb*fffffffffffffffffffffeeeeeeeeeeffj
+............jjsssssssssssssshhhaaYcccffffffffffffmmyffyyygjjj.........eefmmmyffmmmffffffffffffccccZZhhhseeseeeeeeeeefjj
+..............jsssssssssssssssssgaZZfffYccccdccdcXayyfffghjjj.........fefmmfffmybbYcYYccccccfffZZZhssssseeeeeeeeeeefj
+...............jseeessessseseseseeeffghZZZZZZdddddbaagfffghjj.........eeyyfffyXbcccdcdZZZZZZhhffeeeseeeeeeeeeeeeeffj
+................jjeesseeeessieeeeeffeeeeeeeegaZZZZZXXahhffhjjj.......fefgffhhXddZZZZZZhesseeseeffeeseeieeeeeeeeffjj
+..................jjeeeeeeeiiieeeeeeeeeeefeffffffffZZZaZjffjjjj.....efeffffXaaZZeeeeeeeeeeeeeeeeeeeeeiiieeeefffjj
+....................jjjeeeeeieeeeeeeeeefefffffffjfjjjjjjjjjjjj.......eefffffffffeeeeeeeeeeeeeeeeeeeeeeieefffjjj
+....................eekjjjeffeffffeefffffffffffjjjjjjjjjjjjjjj.......efffffffffffffeeeeeeeeeeeeeeefffffffjjjsff
+..................eekllllljjjjjjjjffffjffjjjjjjjjjjjjjjjjjjjjjj.....ffffffffffjfjffffefffffffffffjjjjjjjjssssesff
+................eelllllllmmnonnnnnjjjjjjjjjjjjjjjjjjjjjjjjjjjj.......jffffffjfjfjfjjjfjjjjjjjjjjjpppppppygsssseeeff
+...............elllllllmmnnnnnnnnnnnnnnnnnpnpjjjjjjjjjjjjjjjjj.......ejfffjfjjjjjjjjjjnnnnnnnnnnnppppppppxygsseeeeej
+.............eelllllllmnonnnnnnnnnnnnnnnppnppppjjjjjjjjjjjjjjj.......eljfjjjjjjjjjjjnnnnnnnnnnnpnpnpppppxxxxgseseeeefj
+............ellllllllmnnnnnnnnnnnnnnnnnnnppnpjjjjjqrjjjjjjjfjj.......essjjjjjjjvtjjjjjnnnnnnnnnnppppppppppxxxgseseeeffj
+..........ffssslllllmnnnnnnnnnnnnnnnnnnnnnjjjjjttuvrjjmmjjffjj.......flsljjnpjjvutwwjjjjjnnnnnnnnpppppppppxxxxgsseeeefjjj
+...........fslllllmmnnnnnnnnnnnnnnnnnnnqjjjjjwttturjjxxmjeefjj.......fsslljnpnjjqwwwwwjjjjjvnnnnnnppppppppxxxxmygeeeefjj
+............fslllypppnnnnnnnnnnnnnnvvqjjjjwwwttttujjxxmjjeeffj.......jsllljjnnnjjwwwwwwwwjjjjvvznnppppppppxxxmmmyheeffj
+.............fllllgipnnnnnnnnnnnnjjjjjjjwwwwwttttjjxxxxjjeefj.........fllljjpnnnjjwwwwwwtttjjjjjjjppppppxxxxxmmiheeefj
+.............flllliiinpnnnnnjjjjjjjjjjjjwwwwwwttjjxxxxjjeeefj.........elllljjnnnnjjwwwwwwttjjjjjjjjjjjjpxxxxxxiiieeefj
+..............jllllippnjjjjjjjjjppnnvjjwwwwwwttjjrxxxxjjeeefj.........elllljjnnnnvjjwwwwttttjjrnpxpjjjjjjjjjxmyieeefj
+...............jllllgpjjjjjphhhhhhnpjjjwwwwwttjjjrxxxmjheeefj.........elsllmjppnnvjjjwwwwttujjjpphhhhhhpjjjjjmheeeej
+................fllllghhhhhhllllllynjjwwwwwwtjjjrxxxxjjheeefj.........essllyjjpnpnvjjjwttttuujjphlllsssghhhhhheeeej
+................jlllllllllllllllllyjjjwwwwtttjjurxxxmjjhefffj.........jslslgjjppppvwjjtttttuujjjhllsssssssssseeeefj
+.................fllllllllllllllllyjjvwtttttjjturxxmjjheeffj...........fllllyjjpppvttjjttttuqrjjhlsslssssssssseeej
+.................fllliiilllllllllljjjvwtttttjjturxmxjjheefjj...........elsslgjjpppzttjjttuuuqrjjjssssssssssiiieefj
+.................jslliiilllllllllljjpvttttttjuurxmxmjheeeffj...........esssllyjppppzttjtuuuuqrpjjssssssssssiiieefj
+..................flliiillliiissssjjpvtttutjjurxxmmjjheeefjj...........fsssssgjjppppvtjjuuuqvrxjjssssiiieseiiiefj
+..................esssssssiiiiislljjpvuquuujjqrxmmmjjeeffjj.............fsssssjjxpxpzujjuuqqvrxjjsssiiiiiseeeeffj
+..................jjjjjjjssiiissssjjpzrruqujqrmmmmjjhefffjj.............esssssgjjxxxxvujuvvrrrmjjssssiiieejjjjjjj
+.........................jssssssssjjxxxxzrjjqrmmmyjjeffffjj.............fesssssjjxxxxzqjjrrxxxmjjssssseeej
+..........................fsssssssjjhmmxxxjjrmmmmyjhefffjj...............fsesssgjxmmxxrjjxxxmmhjjsssseeej
+..........................jssssssijjsghmmmjmmmyggghfffffjj...............feessssymmymmmmjxmmhhsjjiseeeeej
+...........................fssesiiijeesghjjyygghhhhfffjjjj...............feeeeeeghhhmyyyjjhhssejiiieeefj
+...........................jeeeeeiseeeeeejjhhhhffffffjjjj.................feeeeeeeseghhhjjeeeseeeieeeefj
+............................feeeeeeeeeeeejfeeeiiiffffjjjj.................jfeeeeeeiiieeeejeeeeeefeefffj
+............................jjjjjjjeeeeeeeefffiiiffjjjjj...................jfffeeeiiieeeeeeeeeffjjjjjjj
+...................................jjefeffffffiiijjjjjj.....................jfjfffiiifeeeeeeffjj
+.....................................jjfjffffjjjjjjjjj.......................jjjjjffffffffffjj
+.......................................jjjjjjjjjjjjjj.........................jjjjjjjjjjfjjj
+.........................................jjjjjjj...................................jjjjjjj
+`);
+
+  const butterfly = layer(73, 84, 34, `
+.................e
+................s/e
+...............e//kj
+................fkj
+................lj
+................s
+...............ks
+...............le
+...............s...............e
+..............ks..............s/f
+..............lekkllllllllssse/kkj
+...........e.ks.ls............flj
+.......eeeekeeefle.............j
+......ek/kkkkkklf
+....es////kkkllls%f
+....ek/(((/kkkl))!)%
+...ekk/(((/kkk)[[!!:;
+...ekkk///kkk)][]!@@@;
+...ekkkkkkkkk)!!!@[[@@
+..flllkkkklkl%!!:@@@@@
+...fklllllkll%:::@@@@@
+...flllklllll;:::@@@@@
+...fllllllllll;:_@@@@@
+...sessllllssss;&PPMM
+..s(jjsssssssesefMTTPMMMNNN
+..s:((jseeeeeeffjNOONNNOO
+.s(:(((jjjjfjjjj
+.s(:/(////kj:lej
+.s(://///kkl:sej
+s/:://///kkl:sej
+e/://///kkkll:ej
+e/://///kklll:ej
+e/://///kklls:ej
+e/:////kkklllsj
+ekk://kkkklllej
+ekk/:kkkkkllsej
+.ek//:kkkkllsj
+.fkkkkkkkkllsj
+.fekklkllllsjj
+..fjjjjjjjjjj
+..jjlssseeejj
+..ymjjjsjjjgj
+..ynnnnjnpphj
+..ghhhhhhhhhj
+..flllllssefj
+...flsssseej
+..emjjjsjjjgj
+..ynnnnjppphj
+..jghhhhhhhhj
+...fllllssej
+...flsssseej
+...mjjjsjjjj
+...ynnnjpphj
+...ghhhhhhhj
+...fllllsefj
+....jlsseej
+...myjjsjjg
+...ynnnjnphj
+...ghhhhhhh
+....elllsfj
+....jlsseej
+.....jjsjj
+.......j
+`);
+
+  function pulse(t,a,b,c,d){
+   return Math.max(0,Math.min(1,(t-a)/(b-a),(d-t)/(d-c)));
+  }
+  function place(p,dx=0,dy=0,angle=0,ox=p.x+(p.w-1)/2,oy=p.y+(p.h-1)/2,sx=1,sy=sx){
+   if(sx<=0||sy<=0)return;
+   dx=Math.round(dx);dy=Math.round(dy);
+   const {x,y,w,h,pixels}=p;
+   if(!angle&&sx===1&&sy===1){
+    for(let j=0;j<h;j++){
+     const v=y+dy+j;
+     if(v<0||v>=size)continue;
+     for(let i=0;i<w;i++){
+      const color=pixels[j*w+i],u=x+dx+i;
+      if(color&&u>=0&&u<size)data[v*size+u]=color;
+     }
+    }
+    return;
+   }
+   const c=Math.cos(angle),s=Math.sin(angle);
+   const mx=(x+(w-1)/2-ox)*sx,my=(y+(h-1)/2-oy)*sy;
+   const cx=ox+dx+c*mx-s*my,cy=oy+dy+s*mx+c*my;
+   const rx=(Math.abs(w*sx*c)+Math.abs(h*sy*s))/2,ry=(Math.abs(w*sx*s)+Math.abs(h*sy*c))/2;
+   for(let j=Math.max(0,Math.floor(cy-ry));j<=Math.min(size-1,cy+ry);j++){
+    for(let i=Math.max(0,Math.floor(cx-rx));i<=Math.min(size-1,cx+rx);i++){
+     const u=Math.round((c*(i-cx)+s*(j-cy))/sx+(w-1)/2);
+     const v=Math.round((c*(j-cy)-s*(i-cx))/sy+(h-1)/2);
+     if(u<0||u>=w||v<0||v>=h)continue;
+     const color=pixels[v*w+u];
+     if(color)data[j*size+i]=color;
+    }
+   }
+  }
+
+  const {cos, round, min, PI:pi} = Math;
+  return function(frame = 0) {
+    data.fill(0);
+    const t = frame % 80;
+    const k=(t+39)%80,c=pulse(k,5,20,56,73),p=pulse(k,13,31,54,67),s=pulse(k,25,39,51,63);
+    place(branch);
+    place(shellLeft,0,0,.39*c,78,36);place(shellRight,0,0,-.39*c,78,36);
+    if(p>0){
+     const y=round((p-1)*49),scale=.21*p+.79*s;
+     place(wings,0,y,0,80,116,scale*(.9+.1*cos(k*pi/5)),.5+.5*scale);
+     place(butterfly,0,y,0,80,114,min(1,2*p),p);
+    }
+    ctx.putImageData(frameData, 0, 0);
+    return canvas;
+  };
+})();
+return cocoon_hi;
+},
+function(){
+const reflector_hi = (() => {
+  // 野外の反射望遠鏡　12fps・72コマ
+  const canvas = document.createElement("canvas");
+  const size = 160;
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const frameData = ctx.createImageData(size, size);
+  const data = new Uint32Array(frameData.data.buffer);
+  const palette = "9fc3dd 708daf e4faff 526b90 394f75 777d9e 5d597d ffffff f4fffa dbe7f2 b3c8dd 97a5c2 423858 23203b 2b3b60 202c4b 171c37 101124 f8fcff 393047 292136 807e93 625e72 a8aac0 e8f1ff 48445a 100e1c 1c1729 2754be 263a95 64beff 429dfb 2683c6 275c99 8be4fc e6ffff 9fddff bbf6ff 213f74 202567 2876df 161441 a95520 ffdc66 ffc438 eca02b 843728 ce771e 532136 fff29a 63c9f2 ffffe3 39a7e5 152248 fff5d7".split(" ").map(hex => {
+    const n = parseInt(hex, 16);
+    return (0xff000000 | (n >> 16) | (n & 0xff00) | ((n & 255) << 16)) >>> 0;
+  });
+  const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrs";
+  function layer(x, y, w, dots) {
+    const rows = dots.trim().split("\n");
+    const pixels = new Uint32Array(w * rows.length);
+    rows.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) {
+        if (row[i] !== ".") pixels[j * w + i] = palette[alphabet.indexOf(row[i])];
+      }
+    });
+    return { x, y, w, h: rows.length, pixels };
+  }
+
+  const tripod = layer(12, 75, 114, `
+................................................EEFEEEFEEFFFFFEEF
+.............................................EEE22222020000113344FEF
+............................................E00222220000011133444333F
+...........................................E0100222200001011334444433G
+..........................................E111002222000011113344444333G
+..........................................E111002222000001113444444334H
+..........................................E11110022200101111344444E334H
+.........................................E111115555555556555656555C3444G
+.........................................E1355587777778888899AAAAAB66CEH
+.........................................E1597777777777777777ABBBBB99BCH
+.........................................F169999877778889999ABBBBBBAABDH
+.........................................F15999987777888999AAABBBBBAABDH
+.........................................F599999877778999999ABBBB55ABBBC
+.........................................E59AA999877899999AAAB55555ABB5D
+........................................EFCAAA9A987789AAAAABB556555BBB6DG
+.......................................F0F369AAA98879AAAAAABB556666BB5DH1F
+.......................................F0G45AAAA777799AAAAABB556666BB5DH11G
+......................................E057FCBBBA99889AAAAAABB556666B55D961G
+.....................................E0577F3DDDAAA889ABBBBBB566CC66DDDH4961G
+....................................E0587IF4333CDDDDDDDDDDDDDDDDDDD44EH49AC1G
+....................................E057IIIG33331001133333444EFFFFF4EH944AAC1G
+...................................E058IIII7G344100133333444EEFFFFFEH99944BC1G
+..................................E0587III7A5GHH10013344444EEFFGGHHHI999A44A61F
+.................................F0698IIII955644GHHHHHHHHHHHHHHHH9IIIAAAB444AC1F
+.................................F067IIII8B55446CDEHIII956BB4G31699IIIAABA444AC1F
+................................E058IIII7A55446CDEEHIII956B54DF1C99IIIIBAAA44ABC1G
+...............................E059IIII7955446CDEEH5III956B54DF11CA9IIIIAAAA44BC1G
+..............................F0598III89B5444CD4EH06III955B54DEG11CAAIIIIAAAB44B61G
+..............................E699IIII8B5544CD4EHF16III955B54DFHG11CA9IIIAABB444561G
+.............................E058IIII8A554466D4EHF15III955B54DFH.F116AAIIIBBBB4445C1G
+............................E059IIII8955446CD4EH.F15III955B54DFH.G116AAIIIIBABB4455CG
+...........................F059IIII8A554456D4EH..E16III955B54DEH..G11CABIIIIABB5445C1G
+..........................F0699III8A554446D44H...F16IIIA55B64DEH...G11CBBIIIIBB5544BC1G
+..........................F068IIII9B554456D44H...E15IIIA5BB64DFH....G11CAAIIII555644AC3F
+.........................E059IIII8A554456D44H....E16IIIA5BB64DEH.....F116AAIII556B444AC3G
+........................E059IIII9A554456D44H.....E16IIIABB564DFH.....G11CABBIII6BBB444ACG
+.......................E059IIII9A554456D44H......F15IIIABB564DFH......G11CB5IIIIBBBA44AD3G
+.......................F599III9AB54446D334H......F16IIIABB564DFH.......G11C55IIIIBAAA449C3G
+......................E058IIIIAB654456D34H.......E16IIIABB564DFH........F11C5BIIIIAAAA44AC3G
+.....................F058IIII9B654456D34H........F15IIIBBB564DFH........G111655IIIBAA9444ACH
+....................F058IIII9B654456D34H.........E16IIIBAB564DFH.........G11C555IIIA99A444BCG
+....................F58IIIIAB664455D334H.........F16IIIBAB664DFH..........G11C55IIII99AA44BD3G
+...................E688IIIAA564445D334H..........F16IIIBAB664DFH...........F11CBBIIIIAAAB44BC4G
+..................E067IIIIA5664455D34H...........F16IIIAAB664DFH...........G111CA9IIIIABB544BCH
+.................F058IIIIA5664455D34H............F16IIIAA5664DFH............G111699IIIIB5BB44BCG
+.................E58IIIIA5C64455D334H............F16IIIAA5664DFH.............G33CAAAIII5BBB4445CG
+............5555668IIIIA5CC4456D334H.............F16IIIAA5664DFH..............G31CAAAIIIBBBB444D45666C
+...........598779C7IIIAB6C44455D34H..............F16IIIAA5664DFH...............F11CAAIIIIBBB544B59777BC
+...........689889A66IIA5CC4456D34H...............E16IIIA95664DFH...............G331CBAIIIIB555559878A6D
+...........58989A88B6A5CC4466D34H................F16III9A5664DFH................G1316ABIIII55588877A56D
+...........6999AA9ABBCCC4466D334H................55556556555566C.................G13CBB5III5589988A66CD
+...........CA9AAAAB5B9C4466D333H................597777778887778BC.................F13C555II578A99A666CD
+...........FCAABB55BA9A6666D34H.................6788989AA9889AB6D.................G133C555578A9AB66CCD
+...........F5CB5555B9A99BCD33H..................679AAB55BAABB56CD..................G333C58779AB556CCDCG
+..........F57ICD555AAAAAB5C33H..................68B56CC5B5666CCCD...................G3357789AB556CDD4ACG
+.........E57IIIIC5BAABBBB55CH...................CB5CDC556CCCCDC5D....................G57789B5655CDBB44ACG
+........E58IIII9ACAA5555565D.....................CDDDDDDDDDDDDDD......................67995CC55CDBBB444DFG
+........E57III995CCB6555C65D.....................F16III8B66C4DFH......................679BCC666DIBBAB444CH
+.......E57IIII9BCC4CD556C55D.....................F16III8B66C4DFH......................69BCC66DDIIIBBBB44ACG
+......JJJKJKJJJKK44CCD6C666D.....................F16III8B66C4DFH......................CB6CC6D55IIJJJKJKKJJKR
+...JJJLLLLLLLLLMMKJKD3DDDDD......................F16III8B66C4DFH.......................CDDDDC5JJJLLLLLLLLLLMKKK
+..JNNNLLLLLLLLLMMLLMR33H.........................F1JJJJJJJKJJKFH.........................G334JNNNLLLLLLLLLMMLLMR
+.JOBBBBBBBBBBBBBBNNLLR4H........................JJJLLLLLLLLLLMKKK.........................G4JOBBBBBBBBBBBBBBNNLLR
+.JOOOOOOOOOOOOOOOOONNQH........................JNNNLLLLLLLLLMMLLMK.........................GJOOOOOOOOOOOOOOOOOONQ
+.JONNNNNNNLLLLLLLLLMMQ........................JOBBBBBBBBBBBBBBNNNLR.........................JONNNNNNNNNNNLLLLMLMQ
+KNNNLNNLLLLLLLLLMMMMMPQ.......................JOOOOOOOOOOOOOOOOOONQ........................JNNNNNLLLLLLLLLLMMMMMMR
+KLLLLLLLLMMMMMMMMMMMPPQ.......................JONNNNNNNNLLLLLLLLMMQ........................KLLLLLLMMMLMMMMMMMMMPPQ
+.KLMMMMMPPPPPPPPPPPPJQ.......................KNNNLNNLLLLLLLLLLMMMMMR........................KLMMMMPPMMPPPPPPPPPJQ
+.KPPPPPJJJJJJJJJJJJKKQ.......................KLLLLLLLLLLMMMMMMMMMMPQ........................JPPPJJJJJJJJJJJKKKKKQ
+.KPPJJJJJJJKJKKKKKKKKQ........................KLLMMMMPPPPPPPPPPPPJQ.........................KPJJJJJJJJJJJKKKKKKRQ
+..RPJJJJJJJJJJJKKKKKQ.........................KPPPJJJJJJJJJJJJJKKKQ..........................RJJJJJJJJKJJJKKKKKQ
+...RQQMPJJJJJJJJJQQQ..........................RJJJJJJJJJJKKKKKKKKKQ...........................RQQPPJJJJJJJJJQQQ
+......RQQQQQQQQQQ..............................RJJJJJJJJJJJJKKKRKQ...............................QQQQQQQQQQQ
+................................................RQQPPPJJJJJJJJQQQ
+...................................................QQQQQQQQQQQ
+`);
+
+  const telescope = layer(12, 20, 118, `
+..........................5
+........................55866..........................EEF
+.......................58899AC.......................EE203FF
+.......................57889ADJJKJ555555555665556655E2200144G
+......................58789AABCL559899999999999999A9E220134EH
+......................67799AABDL577777777777799999AE002013EE3G
+......................69899AB5D57777777777777777778F102113EE4H
+......................68999AB5D57777777777777777777E112013EE4H
+......................58999AB5D58888889988989999999F112114EE4H
+.....................6A9999AB5668988999999999A999AAE112113EE4H
+......................69999AB5D69999AAAAAAAAAAABBBBF112114EE4H
+......................59999AB5D6BBABBBB55BBB5555555F312134FFEH
+......................68999AB5DCBB55555555566666666G312134FFEH
+......................6999AAB5DJ6B555555555565666566F12134FFH
+......................CAA9ABB6DJCDBBBBB5B5B555555555G30334FFH
+.......................6AAAB5DPPJPCDDDDDDDDDDDDDDDDDDGH34EHH
+.......................CABAB5DQQQQQQQQQQQQQQQQQQQQQQQQQHHH
+........................DDBDD.....E588778889ABB9CH
+..........................D.......5898778999ABBAAC
+..................................699877889AAB5ABD
+..................................599877899AB55A5D
+..................................599877999AB55B5D
+..................................59997899AA555A5D
+..................................5999789AAB566B5D
+..................................5AA988AAAB566B5D....................................................F
+....................555555556C....CAAA88AABB566B5D................................lllllllllggm...55EEE0FFF
+.............FSSSSSS6999AAABDSSTSSSSTTSSSTSSSTSTTTTSSSSSTSSSSSTSSSTSSTTSSSTTSTSTTTghhhihiiijkTTTTEE2222623FF
+..........EFE0SUUUUU59AAAAB5DUUUUUUUUUUUUUUUUUUUVUUUUUUUUUVUVUUUVVUVUUVUVVVVVUVVVVlhiiiiiijlmVVVE22255585664F
+........EE22SSSUUUUU59AAABB5DUUUVVUUVVUUVUVVVVUVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVlhihiiijjlmVVE2255787988956F
+.......E220SZZSaUUW5989AABBDWWWWWWWWWWWWXWWWWWWWWWWWWWXWWXXWXXWWWWWWWXWWWXXXWWWWWlhniihiijjmWWE2257788888FAABCF
+.......F22SZaSaUUUW588AABBBDYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYoYYYYooYooYoolhnhhiijjjmoE02577788EEE0FEF5CG
+......E22SZZaTaUUUW5889AAABDYYYYYYYYYYYYYYYYYYYoYoYoYoooYYYooYoooYooYooooooYooooolnnhhijjjjmoE2577778E2220003GBC
+.....E22SZZZaSUUUU58899AABDYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYoYYYYoooooYolnnhhhiiijmoE0257777E20000X134FDG
+.....F22SZZZaTaUUU5889AAABCYYYYYYYYbYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYlnnhhiiiijmE0257777E2200WWoWc44F6G
+....E02SZZZZaSabbb5889AAABDbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbblnnhhhiiiikE258877E2220WYYoooX44GC
+....E02SZZZZSaaaa588899AABDb77777777777777777777777777777777777777777777777YYYYlnnnhhhiiiimE258877E222WYoYoooocEGD
+...E00SaaZZZSaaaa5788999AADbbbbbbYYbbbbbbYbYYbbbYYYbYYbYYYYbYYYYYYYYYYYYYYYYYYYlpnnnhhiihiE158887E222WYYYYo7ooqc4GC
+...E00TaaZZZSZaaa67888999ADbbbbbbbbbbYbYYYYYbbYbYYbYYYbYYYYYYYYYYYYYYYYYYYYYYYYgpnnnnnhhhiE268987E222WYYY777ooorEHD
+...E00SaaZZZTZZZa678788899DbYbbYYbYYbYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYlpnppnnnnhhE25888E002WYY777777ooqc4G
+..E01SaUaZZZSZZZZ678777789DYYYYYYYYYYYYYYYYYYYYYYoYoooYoYoooooYYoYooooooooooooogpnppppnnnE158998E002Xbb777777ooorEHC
+..E11SUUaZZZSZZZZ678777778DoYoYoYYYYYYooooooooooooooooooooooooooooooooooooooooogpnpppppppE058998E00WYYb7777777oqqcHD
+..E01SaUaZZSZZZZZ678777778DYYYoooooooooooooooooooooooooooooooooooooooooooqqoqoolpnpppppppE06999E010WYY77777777oqWr3G
+.E111SaUaZZSZZZZZ578777778DooooooooooooooooooooooqooooqqqoooqqoqqoqoqqqqqqqqqoqgpnpppppnE105899E110WYY777777777oWr4HG
+.E11SUUUaZZSZZZZW678778889DoooooooqqoooqqoooqooqqoqqqqqqqqqqqqqqqqqqqqqqqqqqqqqlpnpppnnnF059999F01WYYb777777777qqqcHC
+.F11SUUUaZZSZZZZW688788999DbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbblnnpnnnnhE069999E11WYY77777777777qWrHD
+.E11TUUUaZZTZaaaX68888999ADqqqqqqqqqqqqqWqqqqqqqWqWWWqqWWWqWWWWWWWWWWWWWWWWWWWWlnnnnhhhhF069999F11XYYbbbbbbb7777qWrHD
+.F11TUUUaZZTZaaaX688899AAADWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWgnnnnnhhiF05999E111XYYbbbbbbbb7777Wr3G
+.F11SUUUUZZSZaaaX5889999AADXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXcXXcXXccXXgnnnnhhiiE25999E111WYYbbbbbbbbb7777r4H
+.F11TUUUaZZSaaaac588999AAADrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrlnnnhhhiiF25999F111XYYbbbbbbbbb777Wr4H
+.E11TUUUaZZTaaaaa588899A9ADaaaUaaaaUUaaUaUUUUaaUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUgnnnnhihiE25999F131XYYbbbbbbbbbb77Wr4H
+.F11SUUUUZZSaaaa6989999AAADUaUaUaaUUaaUUUUaUaaUUaUUUUUUUUUUUUUUUUUUUUUUUUUUUUUghnnnhhihiF25999F111XYbbbbbbbbbbb77WrEH
+.E11SUUUaZZSaaaaa689999AAADaaUUaUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUVVgnnhhhiiiE26999F111WYbbbbbbbbbbbb7Wr4H
+F33TVVUUUZZSaaaUa68969AAAADaUUaUaUUaUUUUVUUUUUUUVVVVVVVUUUVUVVVVVVVVVVUVVVVVVVVgnhghhhiF06AA99F11XoobbbbbbbbbbbbqWXrHD
+.F11TUUUUZZSaaaUa6879CAAAADUUUUUUUUUVUVUUVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVgnphkhiiiF269A9E131XbbbbbbbbbbbbbqWr4H
+.F13SUUUUZZTaaUUU6699BDAABDSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSlghhimhiiF259A9F111XYoobbbbbbbbbbqWrEH
+.F11SUUUUZZSaUUUU68CBDAAABDSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSgnkjmhiiiF2699AF131XoooYobbbbbbbbqWrEH
+.F13TUVUaaZTaUUUU689D9AAABDSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSgnhmhiiiiE269A9F113WYooYooobbbbbbWWr4H
+.F11TUVUUZZSUUUUU689AAABBBDSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSlnhhhiiiiF269A9F333XooooooooobbbbqWrEH
+.F13TUVUUaZTUVVUU698AAABBBDSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSlhniiijjjF26999F333XooooooooooobbWXrEH
+.F13SUVVUZZTUVVVV698AABBB5DSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSghniiiijjF259AA9F11WoooooooooqqqqWXrHD
+.F13TVVVUZZTVVVVV698ABBBB5DSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSginiijjjjE26AAA9F13XoqooooooooqqqWXrHD
+.F33dVVVUaZTVeVVV6A8BBB555DeSeeSSeSSSeeeSeSSSeSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSginjijjllF06AAA9F11cqqoooooooqqqWWVrHD
+.G333TUUUZZTVeeVe6A8BB5556DTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTginjjjlllG3369A9F311XoooooqoqqqqWXV4HH
+..F11TUUUZZTVeeee6B8B55556DTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTgjnjjjllllF069A9F311XqqooqqqqqqWWVVEH
+..F33TVUUaZTeeeee658555566DTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTljnljllllgF15AA99F11cqqqqqqqqqqWWVrHD
+..G33TVVUaZTeeeeT6B8B555656CTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTgjnljlllllF3CAA99F310XqqqqqqqqWWXVFHD
+...F11TUUaZdeeeeTT685B55566DTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTgnjllllllgF069A9G310XWqqqqqqqWWVVFH
+...F31TUUaZaTeeeTT68B555566DTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTgnjljllgglF16A998F102XqqqWWWWWXVFHD
+...G33dVUaZaTeeTTT68BB55566DTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTgnljlllllgG3CAA98G102cWqWqWWWXVVFHD
+....F30TUaZaTVeTTTC58B55566DTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTkjnjjllllggF069987F020cWWVWWXVVGHD
+....G30dUaZaTeeTTTT68B55556DTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTgnjjjllllgF1CA987G0201cWVVVVrFFHD
+.....F10TaZadVVVUVV68B55566DVVVVVVVVVVVeVVeVVeeeVVeeVeVVVeeeeeeeeeeeeeeeeeeeeeeeegnjjjllllgG4EC9878G2011rrWrrEFHDH
+.....G12daZaUTUVVVV68AAABBBBCVVVVVVeeVVVVVeeeVeeVVeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeegniiiiijjjjGE468789G01333r4EFHDH
+......G02dZaUTVVVVV68AAABBB5DbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbgniiijjjjjlmFEC8789AG144344EHCD
+.......F20daVdVVVVeC8AAABBB5DeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeSeeSeeeeeSkniiijjjjjlmGEEC789AAHHH4HHH6DH
+.......G213dUeTVVeeeCABBBBB5DeeeeeeeeeeeeeeeeeeeeeeeeeeeSeeeeSSSeeSSeeSeSSeSSSSSeSgiijjjjlllmSG44C8AAAAAAHB56DH
+........GH13ffTVSSSS6AB55556DSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSTTSTSgijjljllllmTTG33CDAABAB55DDH
+..........GHH4dfffff6B555565DfffffffffffffffffffffffffffffffffffffffffffffffffffffgjlllllllgmfffG34ECDDBDDDHH
+.............H......CDDDDDDDD.....................................................kmmmmmmmmmm....HH4FFFDGHHH
+...................................................................................................GHHFHHH
+......................................................................................................H
+`);
+
+  const axis = layer(49, 62, 39, `
+...................F
+.............EEEEE60FFFEEF
+...........EE5555586555604FF
+.........E5557777787778B66C3FF
+........E577778888899AAA88A621F
+......E55777778888F99AABA9996C1FG
+.....E58777777EEFE0FFFFAAA977AC23G
+....E5888777EE220000014FG9899ABC44G
+....5988777E222000g113344G89AABBCEH
+...E578877E222llllngglg444GAAB5BDE4G
+..E598877E002lphppppnhik4EEGB555BC44G
+..E57887E010lpphnngiiihhkEE3G55B5DEFH
+..598877E01lppppllhggkhijkE3G55555CFH
+.E58987E11lhphppphhhhjkijjk34G5566DEEG
+.E58888E11gpplnppnhiiijkllm34H666CDFFH
+.F57888F11lpnghhpnhhiijmlgm34H66CCDFGH
+.F57888E11lpnghhnphiiijmlgm34H666CDGGH
+.68788F31gnpgihhhhhiiijlmkgm4EH6C66DGH
+F167889F11gphghiihiiijlmkkm4EHCCCCDGFFH
+.F67889F11gphgiiiiiijjlmkkm44HCC66DGGH
+.F67899F33gnhkjiiijjjlgmkgm4EHCC66DFFH
+.F6899AG33kijjkjjljllgmmkgm4EHCC66DFFH
+.F699AAAF33kjllkmmlmmmmmkmF4HDCC66DFFH
+.G16AAAAG331kllljlmkgkmkmFFEHCC66DGFFH
+..FCAAAABG310klllggkkmmmFFFHDCC65DFFH
+..F06AABB5G102kmmmgmmmmFFGHDDC66DFEEH
+..G36ABB566G000133m444FFFHDDC666DFFEH
+...G4CBB6665GH0334344EFHHCDCC66DFFFH
+....F3C566555BGHHH4HHHHCCDDCC6DGFFH
+....G34CD5555BB555H666CDCDCCDDGFFFH
+.....GEFFC555BB5666666CDDDCDHGGGFH
+......GHEEDDDA56C66CCCDDDDDHHGGHH
+........GFFE4CDDDD6DDDDDGGHHHGH
+.........GH4444EEFDFFFFGGHHHHH
+...........GH3EFFGFFGGGGHHHH
+.............GHHHHHFHHHHHH
+...................H
+`);
+
+  const spark = layer(120, 8, 29, `
+..............g
+..............g
+..............g
+.............lgk
+.............lkm
+............lpgjk
+............llhgk
+...........lplhmlk
+...........gsnhhkk
+..........lpsnhhkjk
+.......lllpssshhikhglg
+lglllglppplssshhhikppiggggggk
+khggglgglgssssshhiigggggggmgm
+.khgihhhsssssssssiiiiiijlmkm
+..kigisssssssssssssiiijlmkm
+...kjkhhsssssssssiiiiijmkm
+....kmkhhhsssssiiiiiijmmm
+......kkhhisssiiiiijjmm
+.......gghhsssiiiijjmm
+.......gghiisiiijjilmm
+.......ggiiiiiijjjjlmm
+.......ggiiiijjjjjjlmm
+......ghgijjjmmmjlllmlk
+......ghgjjmmgmlkmllmkm
+......ggjlmlmm.mmlmgjkm
+......gkmmlm.....klmmmm
+......gmgmm.......mmgmm
+.....gjmm...........kmjk
+.....km...............mm
+`);
+
+  function pulse(t,a,b,c,d){
+   return Math.max(0,Math.min(1,(t-a)/(b-a),(d-t)/(d-c)));
+  }
+  function place(p,dx=0,dy=0,angle=0,ox=p.x+(p.w-1)/2,oy=p.y+(p.h-1)/2,sx=1,sy=sx){
+   if(sx<=0||sy<=0)return;
+   dx=Math.round(dx);dy=Math.round(dy);
+   const {x,y,w,h,pixels}=p;
+   if(!angle&&sx===1&&sy===1){
+    for(let j=0;j<h;j++){
+     const v=y+dy+j;
+     if(v<0||v>=size)continue;
+     for(let i=0;i<w;i++){
+      const color=pixels[j*w+i],u=x+dx+i;
+      if(color&&u>=0&&u<size)data[v*size+u]=color;
+     }
+    }
+    return;
+   }
+   const c=Math.cos(angle),s=Math.sin(angle);
+   const mx=(x+(w-1)/2-ox)*sx,my=(y+(h-1)/2-oy)*sy;
+   const cx=ox+dx+c*mx-s*my,cy=oy+dy+s*mx+c*my;
+   const rx=(Math.abs(w*sx*c)+Math.abs(h*sy*s))/2,ry=(Math.abs(w*sx*s)+Math.abs(h*sy*c))/2;
+   for(let j=Math.max(0,Math.floor(cy-ry));j<=Math.min(size-1,cy+ry);j++){
+    for(let i=Math.max(0,Math.floor(cx-rx));i<=Math.min(size-1,cx+rx);i++){
+     const u=Math.round((c*(i-cx)+s*(j-cy))/sx+(w-1)/2);
+     const v=Math.round((c*(j-cy)-s*(i-cx))/sy+(h-1)/2);
+     if(u<0||u>=w||v<0||v>=h)continue;
+     const color=pixels[v*w+u];
+     if(color)data[j*size+i]=color;
+    }
+   }
+  }
+  function oval(x,y,rx,ry,color){
+   x=Math.round(x);y=Math.round(y);
+   for(let j=-Math.floor(ry);j<=ry;j++){
+    if(y+j<0||y+j>=size)continue;
+    const half=Math.floor(rx*Math.sqrt(Math.max(0,1-(j/(ry||1))**2)));
+    for(let i=Math.max(0,x-half);i<=Math.min(size-1,x+half);i++)data[(y+j)*size+i]=color;
+   }
+  }
+  function glint(x,y,r=4){
+   if(r<=0)return;
+   oval(x,y,r,0,0xffbfffff);oval(x,y,0,r+1,0xffbfffff);
+   oval(x,y,Math.ceil(r*.42),Math.ceil(r*.42),0xffffffff);
+  }
+
+  const {sin, cos, round, PI:pi} = Math;
+  return function(frame = 0) {
+    data.fill(0);
+    const t = frame % 72;
+    const p=pulse(t,8,26,45,64),a=.39-.55*p-.45;
+    place(tripod);place(telescope,1,0,a,68,80);place(axis);place(spark,-1,2);
+    if(p>.9){
+     const r=round(2+sin(t*pi/5)),x=69+round(50*cos(a)+8*sin(a)),y=80+round(50*sin(a)-8*cos(a));
+     glint(133,26,5+2*r);oval(x,y,r+1,r+1,0xff38c4ff);glint(x,y,3+r);
+    }
+    ctx.putImageData(frameData, 0, 0);
+    return canvas;
+  };
+})();
+return reflector_hi;
+},
+function(){
+const dodge_hi = (() => {
+  // 攻撃をかわす　12fps・56コマ
+  const canvas = document.createElement("canvas");
+  const size = 160;
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const frameData = ctx.createImageData(size, size);
+  const data = new Uint32Array(frameData.data.buffer);
+  const palette = "863e29 6f1232 ff795b 9c1831 fc5046 e8363b 652d2b f5bf71 e2984c ffe8ad ce771e c52633 a95520 fff29a ffdc66 420f2b ffc438 c17136 843728 532136 a3502a 451d2b 271226 fff5d7 ffaa85 fff0d5 f8fcff ffffff e0ecfc 777d9e dbe7f2 5d597d 8984a6 b3c8dd a4afd1 c2d3e9 635476 423858 97a5c2 3e3652 23203b ffffe3 eca02b 807e93 625e72 100e1c 1c1729 292136 393047 48445a 101124 145041 3ab570 249459 66d888 202c4b 171c37 1c714d 10363a 0a1b2a 32883c 21643b a6e958 7bce43 124337 102636 50ae3c f4fffa 708daf 526b90 2b3b60 9fc3dd 394f75 a5efa0 ebffbc d5f97a fffff4".split(" ").map(hex => {
+    const n = parseInt(hex, 16);
+    return (0xff000000 | (n >> 16) | (n & 0xff00) | ((n & 255) << 16)) >>> 0;
+  });
+  const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+-*/:;()[]!%@_&";
+  function layer(x, y, w, dots) {
+    const rows = dots.trim().split("\n");
+    const pixels = new Uint32Array(w * rows.length);
+    rows.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) {
+        if (row[i] !== ".") pixels[j * w + i] = palette[alphabet.indexOf(row[i])];
+      }
+    });
+    return { x, y, w, h: rows.length, pixels };
+  }
+
+  const arrow = layer(1, 101, 87, `
+..............................................3
+...............................................3
+...............................................3B3
+3..............................................34433
+.3BBBBBBB3BBBB33................................B44533
+..B24444444422243...............................B4244433
+..3444444444444443..............................144244423
+...34NNNNN222222423..............................B4422222B3
+...3544442NNNNNN2241.............................B444NN22OOB3
+....34424222222NN2223............................34422NN22OPP33
+.....32422222222NN22233...........................322222NN22POO33
+.....122222222222NN22243..........................B2222222NN2POO233
+......B222222222222NN2443.........................3222222222NN2OO223
+......12222232222222NN2443.........................3O22222222NNN222231
+.......32222232222244NN4441........................B222OO222222NNN222231
+.......322222232222224NN4441.......................32222OO2222222NNN244433
+........1222222322222444444431......................3O22OO2222222222NN244431
+.........3222222322242244445551.....................3222222222222222222244441
+..000000012222222322224444455551000000060006666060001222222222222222222222444316
+..0777777732222222444444444455551888787888888888888883222222222222222222222245531
+..099AAAAA1222222224444444445555B1AACAAAACAACCAAAACAC322222222222224242222222255531
+..097ADDDED32222422444444445555BB31FEEEEEEEEEEEEEEEEEB2222222222224444444444455555B31
+..677CEEEE3333333333333333333355BFEEGEGEGGEGGEGGGGGGG32222222422424244444444455555B33FF
+..08HIJJJJJ3222244444444454555BBFJJJJJJJJJJJJJJJJJJJJ3242224222224444444444555555BBFF
+..6K00660632424444444444445555BF666666666666666666666B2444242224444444444455555BBFF
+..LMMMMMMM3244444444444445335BFMMMMMMMMMMMMMMMMMMMMMB24442424444444444443355555FF
+.........B244444444444455335BF......................344444444444444444333555BFF
+........B444444444444455335BF.......................B2444444444444433344455FF
+........344444444445455335BF.......................B444444444444433344455FF
+.......344444444444545335BF........................B4444444444433445455FF
+......B45444445444555335BF.........................344444444333444555FF
+......34544554545555335BF.........................34545444333444555FF
+.....B5555555555555335BF..........................345553335555455FF
+....35B5555555555533BBF...........................B555335555555FF
+....3BBBB5555555533BBF...........................BBB555555555FF
+...BB33BBB55B55533BBF............................3BBB5555BBFF
+..3BB333333333333BBF.............................BBB3B5BBFF
+..3333333333333333F.............................BB3333BFF
+.11FFFFFFFFFFFFFFF..............................3BB33FF
+................................................333FF
+...............................................BBFF
+...............................................1F
+`);
+
+  const dust = layer(-16, -11, 33, `
+....................Q
+.
+.............Y.............Q
+.........ZYZZQWWYa.......QQQQQ
+........YQRQQQQRRSW......QQQQQ
+.......YRSSQRQQQQQSW....QQQQQQQ
+.....RYRQQQQSQRQQQSZW....QQQQQ
+...RRRRRQQQQQQQQRSQSZd...QQQQQ
+..RRRRRRRQQQQRRRQSSZZd.....Q....Q
+.RRRRRRRRRQRRQQQSSSSZdWYWWa
+..RRRRRRRRQQQSSQQSQSYaQQQSZWa
+.TURRRRRQQQSSQQQSSQSSYdSSSSZZa
+.TUUURQRQQQQSQSSSSQZYdSSSSSSZZa
+.VUUUWQQQSSQQSQSSSSZZaQSSSSZZZd
+VXXXUYSQQQQSSSSSSZSZYdSSSSSZZYWd
+.VUXXWSSSSSSSZSZZZYYWdSSSSZZZYd
+.VXXXXaZZSSSSSSZYZZWdSSSZZZZYWd
+.bccXXXWSSSZZZYZYWWdSZZZZYYWWd
+..QcccccaZZYYZYYYWdYZYYYYWWdd
+...bcTTTcddadWddddddWdddddd
+....beeeVeeeed......d
+........e
+`);
+
+  const boot = layer(-11, -13, 30, `
+..66666666666666666L
+.697997777AAACC77788L
+688888HHHADfffgIHHHKKM
+68HHHHKKKCfGgACJKKK00M
+LKK000000CgCACCJ66666M
+.M6LLLLLLLIJJJJMMMMMM
+..MMMMMMMMMMMMMMMMMM
+..VVVVVVVVVVVVXbhhij
+..VXXXXXXXXXXXccVbihk
+..VUXXXXXXXXXXXXccbij
+..VUXXXXXXXXXXXXcccVb
+..VUXXXXXXXXXXXXXUUcce
+.lVUXXXXXXXXXXXccXUUccbk
+.lbUXXXcccccccccccccUUcbbk
+.lVXXXcccccTccTTcTTTTUUUUUbbbe
+.lbXcccTTTTTTTTTTTTTTTTTTcccTe
+.lVcTTTVTVTTVTTVVVVVVVVVVVVVbe
+.mbVVbbbbVbbbbbbbbbbbbebbeeebe
+lneeeeeeeeeeeeeeeeeeeeeeeeeeee
+.linmmmmmmmmmmmmmmmllmlllllmlj
+.ooooooooooooooooooooooooooooo
+.ooooooooooooooooooooooooooooo
+.ooooooooooooooooooooooooooooo
+`);
+
+  const jumper = layer(20, 44, 106, `
+.....................................................pvvpw
+................................................rvvpp%sssqpvvpvp
+..............................................vvs%%s%qqqsssssqqqpvw
+............................................vvs@s%qqqssssqsqssqss%qpvp
+..........................................vp%%ssqsqqqzzyyzzyzzzzzrqssqvp
+.........................................v%%ssqqsszzz-----------:zzzzqqqvvp
+........................................v%qqqss%zz+++---------------:zzrqsqp
+.......................................p%qsqsszz++----__-------------::zzzrrw
+......................................vssqssyy++---___-------------::::--:*rrp
+.....................................p%q%s%z++-+___+--+--------------::--::*rvpw
+....................................p%%%sqy++-__-++-+-+---------------::::::*rrrp
+...................................pssqszy+-+__--++---++-----------------::::z*qrw
+...................................pssssz+-+__++++++++-++------vpvpvvvvvvvvvpvw*rrpp
+..................................vqqsqy+-+__++-----+--++---vpv%%%%s%sssssssssqppvprw
+.................................vs%ssy+++__++-+---++----vvv@%%ssssqq______qqrqsssqppp
+.................................vsqsz+++__---+-+-----+vv@%%%ss_______vvvru_____qrqqqpw
+................................psqqz+++-_+++-+---++--v%%%s_____vtuututuuu[uuuut___rqqqpp
+................................vsqsy+--__-+----+-+-vv%ssq__vvttt[[![!!!!kkkkkkkkkuuorqqqw
+...............................rsqsy+--__-++-+-----vsssqr__tut!!![[kkkkkkkkkkkkkkkk[tutorrpp
+..............................vsssy+--__----------vssqr__tt!!![[kkkkkkkkkkkkkkkkkkkkkttuuoqrw
+..............................pssy+--__----------v%srr__t!![!kkkkkkkkkkkkkkkkkkkkkkkkkktuuorrw
+..............................pqz---__----------pssrv__!![[kkkkkkkkkkkkkkkkkkkkkkkkkkkkkttuuox
+.............................psz---__-----------psq__t!!![kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkktuuow
+............................psqz--:_-----------v%s__!!!!kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkuuow
+............................vsy-:::-----------v%s__![[[kkkkkkkkkkkkkjkkkkkkkkkk[[[[[[[tttjtttuox
+...........................pqy-:::::------s:--p%st![[kkkkkkkkkkkkkjjjjjkkkkk![[[[[[[[[tjjjjjtuuow
+...........................py-:::::::--:-ss:-v%su![!kkkkkkkkkkkkkjjjCjjjkk![[[[[[[[[[tjjjAjjjuuuo
+..........................pz::::::::::::ss:::p%su!!kkkkkkkkkkkkkkjjA&Ijj!![[[[[[[[[[[[jjA&Cjjtuuow
+.........................vsyyyy:y::::::ss:::psqt![kkkkkkkkkkkkkkjjA&&&Ijj!![[[[[[[[[[jjA&&&Ijjuuuo
+........................pszyzyyy:yyy::ss::::pst![kkkkkkkkkkkkkkkjjA&&&Ijj[[[[[[[[[[[tjjC&&&Ijjuuoow
+........................pyyzzzzzz///yssy:::psqt!kkkkkkkkkkkkkkkkjAf&&&GIj![[[[[[[[[[[jAf&&&GIjuuoox
+.......................vzzz*/////rrqssyyy:ypqt[kkkkkkkkkkkkkkkkkjA&&&&&Jj[[[[[[[[[[[[jA&&&&&Jjuuoox
+......................pz////rrrrrqrssyyzzzyput[[kkkkkkkkkkkkkkkkjCE&&&gJj[[[[[[[[[[[tjAD&&&gJjuuoox
+.....................vqqqqrrrrrqrrssz*z////pqu[[[kkkkkkkkkkkkkkjjCE&&&gJjj[[[[[[[[[[jjCE&&&gJjjuoox
+....................pqrrrrrrqrvssss////rvrvpvt[[[[kkkkkkkkkkkkk!jCE&&&gJj[[[[[[[[[[[[jCE&&&gJjuuuuo
+...................psrrrrsssssss*//rrrrrrqrwxt[[[[[kkkkkkkkkk!!!jCGG&GAJj[[[[[[[[[[ttjAGG&GgJjuuooo
+..................rsrqssssppvvvvvrrrrrqrrrrvvu[[[[[[kkkkkkkk[[[!jCGGGgAJj[[[[[[[[ttttjCGGggAJjuuooo
+................pprqvvvpxwxxxxwxvrvrrqrrpv3rqut[[[[[mkkkkk[[[[[[jjIggAJjj[[[[[m[tttttjjCggAJjjuooo
+...............pwwxxxxxx.......BpqrsssBBBB23rottt[[[[mmk[[[[[[[[jjIggAJjj[[[mmmmmmmttjjIggAJjjuuoo
+............................B3ppssBBBBO2OO22B3u[[t[[[[mmm[[[[[[[[jjICJjj[[mmmmmmmmmmmmjjIAJjjuuuoo
+..........................BB2v33BBOOO2222222223B3tt[t[[mmmmmm[[[[jjjJjjjmmmmmmmmmmmmmmjjjJjjjouooo
+........................B32vpqrr32O22222222222OO233tttt[mmmmmmmmmmjjjjjmmmmmmmmmmmmmmmmjjjjjuoooo
+......................BB22vrvvpvv1222222222222222223B3[[[mmmmmmmmmmmjmmmmmmmmmmmmmmmmmmmmj1uuoooo
+....................3B2Oppwxxxwwxx1122222222222222OOO23B3tmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm3Fuuoooo
+...................B22B33333BBB3BBBv12vvvvp22222222222OO23B3mmmmmmmmmmmmmmmmmmmmmmmmm333Fmoooto
+.................3BOOOOOOOOOOOOOOOOvvvssssspp2222O22222222O23B331mmmmmmmmmmmmmmm33333O24[[[[[(t[[[t
+...............BBOOOBO2222244224222vqsqsssqsqpp2222222222222222O233B333B3333333BOO2222[[(VVb((((((!tu
+.............BBOO2BOOOO22222444445Bvsqssyyzzzssp22222222222222222222222O2O22222222224[((VcXceVVb)))!!u
+...........3BOOOB3O22244444444455B3vssyy++++-*qsw22333322222222222222222222222222244[(((VVVbVXXceVbe!!u
+.........BOOO2BB224555B5555555555Bvszy-++-----z*w4443333333422242222222424242442244[(((VVUUcbcccVXXce!!u
+........BOO2B3455B33333BBBBBBB55BBvsz---+++++--/qw444443333333444442444444444444455[((VUUXXccbccbccce!!o
+......BB223345FFFFFFFFFB3133333333psy---+++-+--:*qw4444544433333334444444443333335[(VTUUXXccceccbcccce![u
+....B322111FFF2422242221FFFFFFFFFFvsy+--++------:/x45555555555333333353333333333B5tVXUXXccccTTecTbccTe![o
+..3341114444442422424444444444444vssz-----+---:::/qwFF5BB555555555333333333BBBBBBB[bXXXTceccTTVececcTe![o
+31111FFFFFFFF44442224444444444444vssz---------:::y*wss1FFF5BB5BBB5BBBBBBBBBBBBB33t)bcccee(ecTTbeTVbcTTe[to
+.............1FF444444444444OOO44vssz--------:::yz/qwsssz-1FFBBBBBBBBBBBBBB3333FF.t)eee()((eTVbeTVbcTTeto
+................1F444444OOOOO4555vssz:::---:-:yyy///xsssz----FFFB331333333333FF..[[))))))()eeeebTVecTTVeo
+..................1F44OOO545555Fvsqqzy:::::::y///qqTVVVsz-:----:1FFFFFFFFFFFFw..t]t)))))))))eeeeTVbbTVVeo
+....................1455555FFFF.vqsszyy:yy:///qVVVTUUUXbz-:::-::::::yyyzz/rrrxt[]((t!))))))))))!eeeeTVbe
+.....................1FFFFF.....psqqzzzy///VVVTRRRRR;;;;b::::::::::yyyyz*/rrvx(](((u!!!!)))))!!!!!!!eeeo
+...............................pqqqq*//TTTVRRRRRR;;;;;UUe::::::::::yyyzz*/rrvx((((((u!!!!!!!!!!!![[[[to
+...............................BwqqTTTT;;;;;;UUUUUUVXXXceyyy:::y::yyyzzz*/rrvx(((((((u[[!!!!!!![[[[tto
+..............................3BBwT;;;;U;UUVVVVVVVVXbcceq*yyy::yyyyyyzz*//rrvx((((((((uo[[[[[[[ttttoo
+.............................3B3FT;UUUUUXVTU;UUUUXUcTbeqqq*yyyyyyyyzz**////rvrw((((()))!oooootooooo
+............................1FFF.TXcccccVU;UUXXVVVXcTTbwqq*zzyyAAACACACrrrr66L666L(())!!!![[[o[to
+.................................bTTTTTTUXXUUXVXUXbcTTTbqqq/zzAEffffDfEIEEEEEEHHHKL)!!!!!![[[[to
+.................................6bTTTTXXXXXXXVXXXeTVbTTbbEEEAEffDDGEDGgIEEEE77778M)!!!!!!![[to
+.................................67beeVXXccXXXbXXXTXUUbcTTbEECffD0006GACJ8H88HHHHKM)!!!!![![[o
+.................................688HVcccccccccbXXVXXXeVVbTeHCfD0888KLCIJKHKKKKKK0M)!!!!![[[o
+.................................6HHHHVXccccccccVXbXXXVXUXeTeAfE688HKMIIJKK0KKKK00M))!!!![[o
+.................................LK00KVXccccTTTTbXcbXXVXXXeTVeeELHHH0MICJ0666666MM)!!!!![oo
+..................................MMM6bXXccccTTTTbXcbXbXXXeVbeGgCLMMMIIAJMLMMMMMxx!)!![[o
+...................................pvLVXXcccTVVVVbcTbXXbXXXbbeIACACIIJCJMMMpppwwxx)!!!oo
+...................................vvvVXccTTVVVVVbcceeccVXXebeMIJJJJJJJvvpppppwwwww!oo
+..................................vvssVXcTTVVVVVVVcTebbcbXXeeevvvvvvvvvssssssswwwwxo
+..................................pvvpVTTVTVVVVVVbcebVXTebccbrrvssssssspppppwwxwwwwx
+.................................vvppveeVVVVTVVVVeeebbcebVcTevvvvvvppppppwwwwwwxxxxx
+.................................pvvppvpeeVbVVVVVVbeeeeeebcTevvvvppppppwwwwxxxxxxxxxx
+................................pvvpppppppeeTVVVVbbeeeeeebeeepvvppppppwxxxxxxxxx
+................................wwxxxxxxxxxxeeTbVVbeeeeeee.xxxppwwwwwxxxxxx
+..............................................eeTbbeeeee......xxxxxxxx
+................................................eeeee
+`);
+
+  function pulse(t,a,b,c,d){
+   return Math.max(0,Math.min(1,(t-a)/(b-a),(d-t)/(d-c)));
+  }
+  function place(p,dx=0,dy=0,angle=0,ox=p.x+(p.w-1)/2,oy=p.y+(p.h-1)/2,sx=1,sy=sx){
+   if(sx<=0||sy<=0)return;
+   dx=Math.round(dx);dy=Math.round(dy);
+   const {x,y,w,h,pixels}=p;
+   if(!angle&&sx===1&&sy===1){
+    for(let j=0;j<h;j++){
+     const v=y+dy+j;
+     if(v<0||v>=size)continue;
+     for(let i=0;i<w;i++){
+      const color=pixels[j*w+i],u=x+dx+i;
+      if(color&&u>=0&&u<size)data[v*size+u]=color;
+     }
+    }
+    return;
+   }
+   const c=Math.cos(angle),s=Math.sin(angle);
+   const mx=(x+(w-1)/2-ox)*sx,my=(y+(h-1)/2-oy)*sy;
+   const cx=ox+dx+c*mx-s*my,cy=oy+dy+s*mx+c*my;
+   const rx=(Math.abs(w*sx*c)+Math.abs(h*sy*s))/2,ry=(Math.abs(w*sx*s)+Math.abs(h*sy*c))/2;
+   for(let j=Math.max(0,Math.floor(cy-ry));j<=Math.min(size-1,cy+ry);j++){
+    for(let i=Math.max(0,Math.floor(cx-rx));i<=Math.min(size-1,cx+rx);i++){
+     const u=Math.round((c*(i-cx)+s*(j-cy))/sx+(w-1)/2);
+     const v=Math.round((c*(j-cy)-s*(i-cx))/sy+(h-1)/2);
+     if(u<0||u>=w||v<0||v>=h)continue;
+     const color=pixels[v*w+u];
+     if(color)data[j*size+i]=color;
+    }
+   }
+  }
+  function oval(x,y,rx,ry,color){
+   x=Math.round(x);y=Math.round(y);
+   for(let j=-Math.floor(ry);j<=ry;j++){
+    if(y+j<0||y+j>=size)continue;
+    const half=Math.floor(rx*Math.sqrt(Math.max(0,1-(j/(ry||1))**2)));
+    for(let i=Math.max(0,x-half);i<=Math.min(size-1,x+half);i++)data[(y+j)*size+i]=color;
+   }
+  }
+  function line(x,y,u,v,w,color){
+   const n=Math.max(1,Math.ceil(Math.max(Math.abs(u-x),Math.abs(v-y))));
+   const r=(w-1)/2;
+   for(let j=0;j<=n;j++)oval(x+(u-x)*j/n,y+(v-y)*j/n,r,r,color);
+  }
+
+  const {sin, round, max, min, sqrt, PI:pi} = Math;
+  return function(frame = 0) {
+    data.fill(0);
+    const t = frame % 56;
+    const k=(t+23)%56,lift=sin(pi*max(0,min(1,(k-9)/27))),d=pulse(k,4,7,9,12)+pulse(k,34,36,37,43);
+    const x=round(7*lift),y=-round(34*lift);
+    if(k>=10&&k<36){
+     const u=round(10-64+(k-10)*191/26);
+     place(arrow,u,8,0,0,123,1,.79);
+     for(let j=100;j<149;j++){data.fill(0,j*size,j*size+10);data.fill(0,j*size+150,(j+1)*size);}
+    }
+    for(const s of [-1,1]){
+     const hx=78+x+s*12,hy=116+y,fx=78+x+s*round(15+15*lift),fy=138+y-round(18*sqrt(lift)),kx=hx+round(13*lift),ky=128+y-round(12*lift);
+     for(const [w,c] of [[17,0xff241110],[13,0xff603b2b],[7,0xff906b52]]){
+      line(hx,hy,kx,ky,w,c);line(kx,ky,fx,fy,w,c);
+     }
+     place(boot,fx,fy,-s*.56*lift,0,0);
+    }
+    place(jumper,x,y,0,77,120,1,1-.15*d);
+    if(k>=36&&k<46){
+     const v=(k-36)/10;
+     for(const s of [-1,1])place(dust,78+round(s*(30+25*v)),139-round(17*v),0,0,0,1-v);
+    }
+    ctx.putImageData(frameData, 0, 0);
+    return canvas;
+  };
+})();
+return dodge_hi;
+},
+function(){
+const deskshare_hi = (() => {
+  // 画面共有を始める　12fps・72コマ
+  const canvas = document.createElement("canvas");
+  const size = 160;
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  const frameData = ctx.createImageData(size, size);
+  const data = new Uint32Array(frameData.data.buffer);
+  const palette = "394f75 2b3b60 777d9e 5d597d ffffff bbf6ff f4fffa 423858 b3c8dd 23203b 97a5c2 202c4b 101124 171c37 e4faff dbe7f2 526b90 708daf 9fc3dd 2754be 263a95 8be4fc e6ffff 9fddff 429dfb 64beff 2876df 202567 161441 2683c6 275c99 39a7e5 63c9f2 213f74 152248 ce771e edffff eca02b fff29a a95520 ffffe3 ffc438 843728 32883c a6e958 d5f97a 7bce43 532136 1c714d 145041 66d888 3ab570 249459 50ae3c 21643b 102636 10363a 124337 0a1b2a e6fff5 0b5b73 10415a 31c2be 0f223e a5efa0 0e7d8e 62e4d2 a4f8da 159fa6".split(" ").map(hex => {
+    const n = parseInt(hex, 16);
+    return (0xff000000 | (n >> 16) | (n & 0xff00) | ((n & 255) << 16)) >>> 0;
+  });
+  const alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+-*/:;(";
+  function layer(x, y, w, dots) {
+    const rows = dots.trim().split("\n");
+    const pixels = new Uint32Array(w * rows.length);
+    rows.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) {
+        if (row[i] !== ".") pixels[j * w + i] = palette[alphabet.indexOf(row[i])];
+      }
+    });
+    return { x, y, w, h: rows.length, pixels };
+  }
+
+  const monitor = layer(10, 36, 90, `
+...........11111111111111111111111111111B1111B1B111111B1BBB11111B1BBB1B1BBBBBBB
+.......11111BB1B11B11BBB1BB1BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBDBBBD
+.....11B1B1HHHHHHHHHHHHHHHHHIIHIHIHHIIIHHHHHHHHHHHHHHHHHHHHHGGGGGGGGG0000000011DBBDBB
+....1E1GHHJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJKJJJJJJKKJJJKJJJKJJJJKKJJKKKJKJKK11BDGD
+...1EBHJJLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLMMMMMMMNNNNNNNNMMMMMMMMMMMMMMMOKJKBD0D
+..1EBHJMLLMMNNNNPPPPOOOOPPPNNNMMMMMNMNNNNNNNNNNNNNPPPPPPOOOOOOOPPPNNNNMMNNNNNPPPNNQRDC0D
+..1BGJMLLMB1B1BBBB11BBBBB1BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBDPOQQRDDC
+.1EBGJLL11GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG0G00GG00G0000G000000000000000000001BDJJSDC0D
+.1EBGJMBGGTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTUTTTUTTTTTTUU11CKSDC1C
+.1E1JMM1GV555555555L5LL5555555L5L55LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLWVU1CJQRCBC
+.1BGKMBHV55LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLWLLWWWLLLWLWLWWLWWWWWWWWWWWWWWWWWWX1CJSDCC
+1EBGJMBHT5555L5LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLWLWLLLWWLWLLWLWLWWWWVY1CKSCC0D
+1EBGJMBHT5L5555L55LL5LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLWLLLLLLLLLWWLWWWWWVX1CKSCC1C
+BEBGJMBHT5555555L5L5L5L55LLL5LLLLL5LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLWLLLLWWWWVX1CKSCCBC
+1EBGJMBHT5555555555L5555L555LLLLLLLLLL5LLLLLLLLLLLLLLLLLLL444444444LLLLLLLLWWWWWVY1CKSCCBC
+1EBGJMBHT5555555555555555555555L5LZ5LLL55LLLLLLLLLLLLLLLL44444444444LLLLLLLWWWWWVX1CKSCCBC
+1EBGKMBHTa5555555555555555555bZZZbcZZZbdLLL5LLLLLLLLLLLL4444444444444LLLLLWWWWWWLY1CKSCCBC
+1EBGJMBHTa5555555555555555bZbceeeeeeeeecZZd555LL5L5L5LL444444444444444LLLLLLLLLLLX1CRSCCDC
+BEBGKMBHTa555555555555555bcceeecccccccecccfdL5L555LL444444444444444444444444LLLLLY1CRSCCDC
+1EBGJMBHTa5555555555555ZbceeccccccccccccccccZdL5L4444444444444444444444444444LLLLX1CRSCCDC
+1EBGKMBHTa555555555555bceeeccccccccccccccccccfdLL44444444444444444444444444444LLLY1CRSCCDC
+1EBGJNBHTa55555555555bceecccccccccccccccccccccfdLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLY1CRSCCDC
+1EBGJNBHTa5555555555bccecccccccccccccccccccccccfdLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLY1CRSCCDC
+BIBGKNBHTLLLLLLLLLLLbceccccccccccccccccccccccccfgLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLY0CRSCCDC
+1IBGJNBITLLLLLLLLLLZccccccccccccccccccccccccccccfdLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLY1CRSCCDC
+BIBGJNBHTLLLLLLLLLbcccccccccccccccccccccccccccccfbdLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLY1CRSCCDC
+BIBGJNBHTLLLLLLLLLZccccccccccccccccccccccccccccccbgLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLY1CRSCCDC
+1IBGKNBHTLLLLLLLLLZccccccccccccccccccccccccccccccbgLLLLLLLLLLLLLLLLLLLLLLLLLLLLL5Y1CRSCCDC
+BIB0JNBHhiiiiiiiiiiccccccccccccccccccccccccccccccbbgLLLLLLLLLLLLLLLLLL55555555555X1CRSCCDC
+1IBGKNBHiiiiiiiiiiiiiiiccccccccccccccccccccccccccfbgLLLLLLLL555555555555555555555Y1CRSCCDC
+BIB0JNBIhjjjikiikijijkiiiicccccccccccccccccccccccbbg55555555555555555555555555555Y1CRSCCDC
+BIB0JNBIhikiiijjjkkikiijkiiiccccccccccccccccccccccbl55555555555555555555555555jjjj1CKSCCDC
+BIB0JNBHmmmmmmmmnmniijikkkkiiicccccccccccccccccccfbg55555555555555555555jjjjjjjjjj1CKSCCDC
+1IBGKNBHnoopppppppqmmmmnkkiikiiccccccccccccccccccfbZl5555555555555jjjjjjjjjjjjjjjj1CKSCCDC
+BIB0KNBHmppppppqqppooooonmnkkrkiiccccccccccccccccbbl555555555555jjjjjjjjjjjjhhhhst1CKSCCBC
+1IBGJMBHnpppppqppoooooooooonniiriicccccccccccccccbZl5555555555jjjjjkrrrhhhhhhhhsst1CKSCCBC
+BIB0KMBHmppqppppooooooooooooomnrriiccccccccccccccbZl55555555jjjjjkkkrrrrrhhshsssst1CJSCCBC
+1IB0JMBHmppppppoooooooooooooooonukiiccccccccccccbbZg55555hjjjjkkkkkrrrrrrrhhssssst1CJSCCBC
+1IB0KMBHmpqqppoooooooooooooooooopnnrisccccccccccbbbl555sjjjjkikkkkkkkrrrrrhhhsssvt1CJSCCBC
+BIB0KMBHmpqppooooooooooooooooooooopukrhvcccccccbbZl55sjjjjikkkkkkkkkkrrrrrrrhhssst1CJSCCBC
+1EB0KMBHnpppppoooooooooooooooooopoponuhrhscccccbbblhjjjjiikiikkkkkkkkkrrrrrrhhhsvt1CJSCCBC
+1EB0KMBHmppppoooooooooooooooooooppppppnrkkhsccbbfbjjjiiiiiikkikkkkkkkrkrrrrrrhhsvt1CJSCC1C
+1EB0KMDHnppppooooooooooooooooooopppppppnurhrvvbbhjjiiiiiiikikkkkkkkkkkrrrrrrhhhhst1CJSCC1C
+BEB0KMBGmppppoooooooooooooooopoppopppppppnukrrshjjiiiiiikikikkkkkkkkkkkrrrrrhhhhst1CJSCC1C
+BEB0JMBGnppppooooooooooooooooopooppppppppqqnuhjjiiiiiiikiiikkkkkkkkkrrrrrrhhhhhsstBCJSCC1C
+BEB0JMDGmppppoopoooooooooooooopppppppppppqqqhjjiiikiiiikkkkkkkkrrkrrttttttttttttttBCJSCC1C
+1EB0KMDGnpppppopmmmmmmmmoooopppppppppppqqqsjjiiiiiiikkikkkkkktttttttqpqmmmmnnnnnuwBCJSCC1C
+1EBGKMBGnpmmmmmmoopopoppmmmmmmpppppppppqqhjjikikikiikkkktttttpoppppppqmmmmmnmnnnuwBCKSCC1C
+BEB0KMBGnppppppppopppopopppopmmmmppppppqjjiikkkkkkkkttttooooopppppppqmmmmmmmnnnnuwBCKSCC1C
+1EB0KMDGnqqppppppppoopoppppppppppppqppsjjkikikkkktttooooooooppppqqqqqmmmmmmnnnnuuwBCKSCC1C
+BEB0KMBGnqqpqpppppppppppppppppppppppqhjjkkkkkktttooooooooopppqpqqqqqmmqmmmmnnnnnuwBCKSCC1C
+1EB0KMB0mqqqqqppppppppppppppppppqppphkkkkkrtttooooooooooppppppqqqqqqmmmmmmmnnnnnuwDCRSCC1C
+BEB0KMB0nqmqqqqqppppppppppppppqqpqqhkkrrtttooooooooooppppppppqqqqqqmqmmmmmmmmmmmmwDCRSCC1C
+BEB0KMD0mqmmmqqqqqqppqpppqpqqqqqqqhkrrttoooooooooooppppppppppqqqqmmmmmmmmnnnnnnuuwDCRSCC1C
+BEB0KMB0nmmmmqqqqqqqqqqqqqqqqqqqqhrrttooooooooopppppppppppppqmmmmmqqmmmmmnnnnnunuwDCRSCC1C
+BEB0KMB0nmmmmmmqqqqqqqqqqqqqqqqqshttoooooooopoppppppppppppmmmmqqqqmmmmmmmnnnnnnuuwDCRSCCBC
+BEB0KMB1nmmmmmnmmqqmqqqqqqqqqqqhvtooooooopppppppppppppppmmppqqqqqqqmmmmmnnmnnnnuuwDCRSCCBC
+BEB0KMD1nmmmnmnnnmmmmqqmqmmmmsvtoopopppppppppppppppppppppqpqqqqqqqmmmmmmmnnnnnuuuwDCRSCCBC
+BEB0KPDBnmnnnnnnnnnnnmmnmmmmvtoopppppppppppppppppppppppqpqpqqqqqqmqmmmmmmnnnnnuuwwCCSSCCBC
+BEB0RODBuwwwwwwwwwwwwwwwwwwvoppppppqpppppppppppppppppppppqqqqqqqqmmqmmmmnmnnnnuuwwCCSSCCBC
+BEB00KNDBvvttvttttttttttttnqqqqqqqqqqqqqqqqqqqpqqqpqqqqqqqqqqmmmmmmmmnnnnnnuuuuwwCCSSCCCDC
+BEB00KPDBDXYYXYYYYYYYYYYnuuuwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwCCCSSCCCDC
+BEB00ROQDCDCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCSSSCCCDC
+BEB000RLLLCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCSSSSCCCCDC
+BEB1110RSLLLLRRRSSSRRRRKKKJJJJJJJJKKKRRRRRRRRRRRRRRRRSSSSSSRRRRKKKKJJKKKKKRRRSSSSSSCCCCCDC
+BED1100000RSLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLSSSSSSSSCDDCCCCCDC
+BIGD01101011010001001000000000000000000000000001000001111111111111BBBBBBBDDBDDDDDCDCCCCDDC
+DGGD010000110110000100000000000000000000000000000001111111111111BBBBBBBBBDBDDDDCDCCCCCCDCC
+.BIB111111110110100000000000000000022222232332323223331111111111BBBBBBBBDBDDDDDCCCCCCCCCC
+.BED111111111111010000000000000000245555555555555555567111111111BBBBBBBBBDDDDjjCCCCCCCCDC
+.BHGD111111101111110010000000000036655555555555555555889111111B11BBBBBBBBDDDDjjCCCCCCCDCC
+.DGGGC11111111111011000000000000007A22222222232233333391111111111BBBBBBBBDDDDDDDDCCCCDCCC
+..BGG0D1111111111101001000000000000799999999999999999911111111111BBBBBBBBBDDDDDCCCCCDDCC
+..DG000DCCC11B11111111111111111111011011111111111111111B1B1BBBBBBBBBBDDDDDDDDCCCCCCDCCCC
+...D00011BBCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCDDDCCCCC
+....D0111BBBBDDDDDDDBBBB111101011111BBBBBBBBBBBBBBBDDDDDDDDDDDDBBBB111111111BBDDDDCCCC
+.....DC0BDDBBDDDDDDBBBB111111001111BBBBBBBBBBBBBBBDDDDDDDDDDDDDBBBB11111111BBBDDDCCCC
+.......DCCC1DCDDDDDDDBBBB11111111BBBBBDDDDDDDDDDDDDDDDCCCCCCDDDDDBBBB111BBBBBDDCCCC
+...........CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+...............................1EE3888F44FF88888A233333A391BC
+...............................1EE3888F44FF888AA22333332291BC
+...............................1E38888F64F8A8AAA23333332291BC
+...............................1E38888F4688AAAAA23373332391BC
+...............................BE38A48F66F8AAAA222373772391BC
+...............................BE38A488F68AAAAAA23377732391BC
+...............................BE38A488F688AAAA223377772391BC
+...............................BE38A4A8FF8AAAAA223377772391BC
+...............................BE3AA4A8FF8AAAAA223777772391BC
+..............................1EE7A242A8FAA222223377777339111D
+............................1B22222222232223223332322233223311BD
+..........................1B226F6FFF6FFFFFFFFFFFFFFFFFFFFFF83711BD
+.......................B112244666666666666666666666666F66FFFFF3371BBD
+.....................1B22244444444444444444444444444444446666644637G0BD
+...................1B326666666FFFFFFFFFFFFFFFFFFFFFFFF8F8FFF8FFFFFF3370BD
+................B12324444444444444444444444444444444444444444444444448337BBC
+................BG2F8A8AAAAAAA22AAAAAA22222A2222222222222222222222222222901C
+................BG3A222222223333323233333333333333333333333333373333733391BC
+................BG79999999999999999999999999999999999999999999999999999991BC
+................BG0000000GGGGHHIIIIIHHGGGGGGGGGG00000011BBBBBBBBBBB0001111BC
+................B01100000000GGGHHIIHHGGGG00G00000000111BBBBBDDDBBBB111111BBC
+................DCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+`);
+
+  const terminal = layer(103, 61, 47, `
+.........11111111111BB1B1111B111111B1B
+.....111122222222222232322222332323333BBBD
+....1E2226BBBBBBBBBBBBBBBBBBBBBBBBBBDA323HD
+...1E26BBBHHHHHHHHIHHHHHHHHHHHGGG0G01DBD87GD
+..1E26BGHHHGHHHGHHHHHGGHHGGGGGGGG0001001D830D
+.1E2F1HGGGGHGHGHHH22232223333GGG00xyz11BBDA70D
+.1E2BGGGGGGGGGHHH3FFFFFFFF8889G000y+-1BBBDC91C
+.1E2BGGGGHGGGGHHHH79999999999G0G00z--11BDDC9BC
+.12FBGGGGGGGGGHGHHHGHHHGGGGGGGG00001111BBDCA7D
+1E3BGGGGGGGGHHHHHHGGGHHGGGGGGGG000011BBBBDDD90D
+1E2BG0GGGGGGGGHGHHGGHHGGHGGGGG0000111BBBBDDC91C
+1E2BGGGGBBBBBBBBBBBBBBBBBBBBBBDBBBBBDBDBDDCC9BC
+1E2BG0BBG0G00G000000000000000000000101BDCDCC9BC
+1E2BG0BG0000000000000001110111011111111BCDCC9BC
+1E3BGBG0000000000000000001101101110111111CCC9BC
+1E2BGBGGGG000000000000000000000001110111BCCC9BC
+1E2BGBG000G00000000000000000001010011111BCCC9BC
+1E2BGBGG00G000G0000000000000000000111111BCCC9BC
+BE3BGBGGGGGGG0G0000000000000000000111111BCCC9DC
+1E3B0BGGG00G0000GG00GG000000000001111111BCCC9DC
+1E2BGBGGGGGG0GGGG00GGG0000000000011111111CCC9DC
+1I3B0BHGGGGGGG0G000G0GGG00000000111111111CCC9DC
+BI3BGBHGGGGGGGGGGGG0GG0G0G000000110111111CCC9DC
+1I2B0DHGGGGGGGGGGGGGGGGG0G00001011111111BCCC9DC
+1I3B0BGGGGGGGGGGGGGGGGGGGGG00110011101111CCC9DC
+BI2BGBHGGGGGGGGGGGGGGGGGGG000000001001111CCC9DC
+1I2B0BHGGGGGGGGGGGGGGGGG00000010011001101CCC9DC
+BI3BGDHGGGGGGGGGGGGGGGGGG0000000001111111CCC9DC
+BI2B0BHGGGGGGGGGGGGGGGGG00000000100101111CCC9DC
+BI2B0BHGGGGGGGGGGGGGGGGG00000000000011111CCC9DC
+1I2B0BHGGGGGGGGGGGGGGGG000000000110001101CCC9DC
+BI2BGBHGGGGGGGGGGGGGGG0000000000100001101CCC9DC
+1I3BGBHGGGGGGGGGGGGGGGG000000000101111101CCC9DC
+BI2B0BHGGGGGGGGGGGGGGGG000000000010101011CCC9DC
+BI2B0DHGGGGGGGGGGGGGGGG000000001101011101CCC9DC
+1I2B0BHGGGGGGGGGGGGGG0G000001000011101111CCC9BC
+BI2B0BHGGGGGGGGGG0GGG0G000010000111111111CCC9BC
+BE2B0BGGGGGGGGGGG0GGGG000000110001111111BCCC9BC
+BE3B0DHGGGGGGG0G00G000000101111111111111BCCC9BC
+BE3B0BHGGGG0GG0G00GG00000001001111111111BCCC9BC
+1E3B0BHGGGGG0GGGG000000000111111111111111CCC9BC
+BE3D0BGGG00G00GG000000001111111111111111BCCC91C
+BE3D0BGGGG0000G0000000001111111111111111BCCC91C
+BE2D0DG0G0000000000000001111111111111111BCCC91C
+BE3D0DG0G000000000000001111111111111111BBCCC91C
+BE3B0BG000000000000000111111111111BBB1B1BCCC91C
+1E3B0DG00000000000010111111111BBB1BBBBBBBCCC91C
+1E3B0BG0000000001100111111111BBBBBBBBBBBBCCC91C
+BE3D0D00000000010011111BB1BBB1BBBBBBBBBBDCCC91C
+BE3B0B0000010110111BBBBBBBBBBBBBBBBBBBBBDCCC91C
+BE3B0D000111111111BBBBBBBBBBBBBBBBBBBBBBDCCC91C
+BE3B0D0111111111BBBBBBBBBBBBBBBBBBBDDBBBDCCC91C
+BE3B0D011111111BBBBBBBBBBBBBDBBDBBBDBDDDDCCC91C
+BE3B0D111111111BBBBBBBDBBDBBDDDDBDDDDDDDCCCC91C
+1E2D0B1111111BBBBBDBBBBDDDDDDDDDDDDDDDDDCCCC91C
+BE3B0D1B11BBBDDDBBBDBDDDDDDDDDDDDDDDDDDDCCCC9BC
+BE3B0B1BBBBBDDDDDDDDDDDDDDDDDDDDDDCCDCDDCCCC9BC
+BE3D0B1BBBBDDDDDDDDDDDDDDDDDCCDCCCCDCCCCCCCC9BC
+BE3D0DBBBDDDDDDDDDDDDDCCDCDCDCCCCCCCCCCCCCCC9BC
+BE3D0CDDDDDDDDDDCCDDCCCCCCCCCCCCCCCCCCCCCCCC9BC
+BE3D00DDDCCDDCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC9BC
+BE3B01CCDCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC9DC
+BE3B0110CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCDDCCC9DC
+BE3B01000000000000000010111111111BBBBDDDCCCC9DC
+BE3B111100000000000000101111111B1BBBBDDDCCCC9DC
+BE3C111000000100000000000111111BBBBBDDDCCCCC9DC
+BH3AB010010100000022223332333111BBBBDDDDCCC39CC
+DGG3D1001111100002444444444467BBBBBDDDDDCCC9DCC
+.BI3D111110011103FFFFFF8FFF8889BBBBBDDDCCCC9DC
+.BE7AC1111011000072222223333391BBBBBDDDCCC39DC
+.BHG7AC1111101000199999999999111BBBDDCCCC39DCC
+.DG0078CCC0111111111111111BB1BBBBBDDDCCC29DCCC
+..D0017998CCCCCCCCCCCCCCCCCCCCCCCCCCC3999DDCC
+...D01BDD999999999999999999999999999991BBDCC
+....D1DDDBBB1101111BBBBBBBBDDDDDDBB11BBBDDC
+.....DCCCBBBB1111BBBDDDDDDDDCCCDDBBBBBCCCC
+.........DCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+`);
+
+  const viewPort = layer(109, 73, 35, `
+..VTTTTTTTTTTTTTTTTTTTTTTTTTTTTUU
+.V55LL5LLLLLLLLLLLLLLLLLLLLLLLWWWX
+T5LLLLLLLLLLLLLLWLLWWLWWLWWWWWWWWWX
+T555LLLLLLLLLLLLLLLLLLLLLLLWWWLWWVY
+T5LL5LLLLLLLLLLLLLLLLLLLWLWLLWWWWVY
+T5LL5LLL5LLLLLLLLLLLLLLLLLLLWWWWWVY
+T555555L5L5LLLLLLLLLLLLLL444444WWVY
+T55LL5L5LL55LL55LLLLLLLLL444444WWVY
+T5555555555L5555LLLLLLLL44444444WWX
+Ta5555555555L5L555L5LLL4444444444WY
+Ta555555555Z5555L5L555LLLLWWLWWWWWX
+Ta55555ZZZbcZZZZ55L5LL5LWLWWWLWWWLY
+Ta5555Zcccccccccd5555LLLLLLLLLLLLLX
+Ta555bcccccccccccdLLLLLLLLLLLLLLLLX
+TLLLbcccccccccccccdLLLLLLLLLLLLLLLY
+TLLZcccccccccccccccdLLLLLLLLLLLLLLY
+TLLcccccccccccccccccLLLLLLLLLLLLLLY
+TLbcccccccccccccccccgLLLLLLLLLLLLLY
+sLZcccccccccccccccccgLLLLLLLLLLLLLX
+sjjjjscccccccccccccclLLLLLLLLLLLLLY
+hkrrjjjjjccccccccccccLLLLLLLLLLLLLY
+hrkiiiiijjccccccccccZlLLLLLLLLLLLLY
+hrkiiiiiijjccccccccclLLLLLLLLLLLLLY
+hkiiiiiiiijjsccccccclLLLLLLLLLLLLLY
+stttttiiiiikkvccccccgLLLLLLLLLLLLLY
+npqpoovttiikkksccccZlLLLLLLLLLLLLLs
+mpqppoooovtkkkkvccblLLLLLLLLLLsssht
+mpppooooooovtkrrvbblLLLLLLLhsshhjjt
+mppoooooooooovtrrvlLLLLLLhhkjjjjhst
+mpppoooooooooootvhtLLLLhhjjjjrhssst
+nopooooooooooooootttLsjjjjkrrrhhhst
+nooooooooooooooopppvhjjkkkkkrrrhhst
+npoooooooooooooppphhjjkkkkkrrrrrhst
+nppoooooooooooopphjjikkkkkkkrrrrhst
+mppoopoooooopppohjjikiikkkkkrrrhhst
+mpppppooooppoosjjiiikkkkkrrrrhrtttt
+nppppopoopoophjjikiikkkkkttttttnnuw
+mpppppoppoppjjkikiikkttttppqqmmnnuw
+nppppppppopjjkkkkkkttooopppqmmmnnuw
+nqqqppppppjjkkkktttoooppppqqmmnnnuw
+nqqpppppphikrkttoooooopppqqqmmmnnuw
+nqqqqpqphikkttoooooooopppqqmmmnnnuw
+nmmqqqqhrrttooooooooppppqqmqmmmnnuw
+nmmqqqqsrt*ooooooooppqqqqqqmmmnnnuw
+nmmmmqsvt*ooooooopppqqqqqqqmmnmnnuw
+nmmmnhtoooooooppppppppqqqqmmmmnnnuw
+nmmnstoooooppppppppppqqqqqmmmmnnnuw
+unnvmopppppppppppppppqqqqqmmmnnnuuw
+.uwnppqqqqqpqqqqqqqqqqqmmmmmnnnuuuw
+.nuwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+`);
+
+  const dot0 = layer(-5, -5, 11, `
+.....B
+..111/B1B
+.1I//:yz0D
+.1/xa:++zC
+.1y;;:++-C
+By:::+++/-C
+.By++++(-C
+.Bz+(+//-C
+.D0z-/--BC
+..CCC-CCC
+.....C
+`);
+
+  const dot1 = layer(-5, -5, 11, `
+.....B
+..111TB1B
+.1ITTLUX0D
+.1TaaLWWXC
+.1U55LWWYC
+BULLLWWWTYC
+.BUWWWWVYC
+.BXWVWTTYC
+.D0XYTYYBC
+..CCCYCCC
+.....C
+`);
+
+  function pulse(t,a,b,c,d){
+   return Math.max(0,Math.min(1,(t-a)/(b-a),(d-t)/(d-c)));
+  }
+  function place(p,dx=0,dy=0,angle=0,ox=p.x+(p.w-1)/2,oy=p.y+(p.h-1)/2,sx=1,sy=sx){
+   if(sx<=0||sy<=0)return;
+   dx=Math.round(dx);dy=Math.round(dy);
+   const {x,y,w,h,pixels}=p;
+   if(!angle&&sx===1&&sy===1){
+    for(let j=0;j<h;j++){
+     const v=y+dy+j;
+     if(v<0||v>=size)continue;
+     for(let i=0;i<w;i++){
+      const color=pixels[j*w+i],u=x+dx+i;
+      if(color&&u>=0&&u<size)data[v*size+u]=color;
+     }
+    }
+    return;
+   }
+   const c=Math.cos(angle),s=Math.sin(angle);
+   const mx=(x+(w-1)/2-ox)*sx,my=(y+(h-1)/2-oy)*sy;
+   const cx=ox+dx+c*mx-s*my,cy=oy+dy+s*mx+c*my;
+   const rx=(Math.abs(w*sx*c)+Math.abs(h*sy*s))/2,ry=(Math.abs(w*sx*s)+Math.abs(h*sy*c))/2;
+   for(let j=Math.max(0,Math.floor(cy-ry));j<=Math.min(size-1,cy+ry);j++){
+    for(let i=Math.max(0,Math.floor(cx-rx));i<=Math.min(size-1,cx+rx);i++){
+     const u=Math.round((c*(i-cx)+s*(j-cy))/sx+(w-1)/2);
+     const v=Math.round((c*(j-cy)-s*(i-cx))/sy+(h-1)/2);
+     if(u<0||u>=w||v<0||v>=h)continue;
+     const color=pixels[v*w+u];
+     if(color)data[j*size+i]=color;
+    }
+   }
+  }
+  function oval(x,y,rx,ry,color){
+   x=Math.round(x);y=Math.round(y);
+   for(let j=-Math.floor(ry);j<=ry;j++){
+    if(y+j<0||y+j>=size)continue;
+    const half=Math.floor(rx*Math.sqrt(Math.max(0,1-(j/(ry||1))**2)));
+    for(let i=Math.max(0,x-half);i<=Math.min(size-1,x+half);i++)data[(y+j)*size+i]=color;
+   }
+  }
+  function glint(x,y,r=4){
+   if(r<=0)return;
+   oval(x,y,r,0,0xffbfffff);oval(x,y,0,r+1,0xffbfffff);
+   oval(x,y,Math.ceil(r*.42),Math.ceil(r*.42),0xffffffff);
+  }
+
+  const {cos, round, PI:pi} = Math;
+  return function(frame = 0) {
+    data.fill(0);
+    const t = frame % 72;
+    const k=(t+36)%72,link=pulse(k,3,24,52,69),show=pulse(k,23,32,47,56);
+    place(monitor);place(terminal);
+    const path=[[74,29],[87,23],[102,22],[115,25],[124,35],[127,49]];
+    for(let i=0;i<path.length*link;i++)place(k%18<3*i?dot1:dot0,...path[i]);
+    if(show)place(viewPort,0,0,0,126,97,1,show);
+    if(show===1)glint(138,78,6+round(2*cos(k*pi/4)));
+    ctx.putImageData(frameData, 0, 0);
+    return canvas;
+  };
+})();
+return deskshare_hi;
+}
+]);
