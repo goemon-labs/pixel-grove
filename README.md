@@ -22,7 +22,7 @@
 - **100% Pure JS Canvas, 12fps Animated, Zero Dependencies**  
   No external image files, no broken asset paths, no build step required. Just paste and draw.
 - **Export in Any Format from the Web Catalog**  
-  One-click **Copy JS**, **PNG (1x / 2x / 4x)**, **Sprite Sheet PNG**, **Animated GIF**, **HTML**, **JS**, or **Bulk ZIP**.
+  One-click **Copy JS**, **Copy SVG**, **PNG (1x / 2x / 4x)**, **Sprite Sheet PNG**, **Animated GIF**, **HTML**, **JS**, or **Bulk / Individual Download**.
 - **AI / Vibe-Coding Friendly**  
   Includes [`llms.txt`](./llms.txt) so coding agents (Claude Code, Cursor, Codex, etc.) can look up subjects and drop animated sprites straight into your app or game.
 - **Free & Commercial Use OK (CC0 1.0)**  

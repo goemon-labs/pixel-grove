@@ -318,10 +318,10 @@ select{
 .card:hover .card-label{display:none}
 .card:hover .card-quick{display:flex}
 .q-btn{
-  flex:1;height:21px;padding:0 3px;
+  flex:1;height:21px;padding:0 2px;
   border:1.5px solid var(--edge);background:var(--paper);color:var(--ink);
-  font:400 10px/1 var(--font-jp-px);white-space:nowrap;
-  display:inline-flex;align-items:center;justify-content:center;gap:2px;
+  font:400 10px/1 var(--font-px);white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;
 }
 .q-btn:hover{background:var(--accent);color:var(--accent-ink)}
 @media(hover:none){
@@ -814,6 +814,7 @@ footer{
 
   <div class="m-actions">
     <button class="px-btn primary" id="btnCopyJs"></button>
+    <button class="px-btn" id="btnCopySvg"></button>
     <select class="m-scale" id="exportScale" aria-label="Export scale">
       <option value="1">1x</option>
       <option value="2" selected>2x</option>
@@ -956,20 +957,25 @@ const TEXT = {
     dockDownload: n => `ダウンロード (${n})`,
     addToSelect: "+ 選択に追加",
     selectedMark: "✓ 選択中",
-    qPng: "↓PNG",
-    qCopy: "JSコピー",
+    qPng: "PNG",
+    qJs: "JS",
+    qSvg: "SVG",
+    qPngTip: "PNG画像を保存 (2x)",
+    qJsTip: "JSコードをコピー",
+    qSvgTip: "SVGコードをコピー (1コマ静止)",
     loading: "素材データを読み込み中…",
     empty: "条件に合う素材がありません。キーワードやカテゴリを変えてみてください。",
     loadErr: "素材を読み込めませんでした。",
     comingSoon: "準備中",
     materialCol: "素材",
-    copyJs: "JSをコピー",
-    png: "↓ PNG",
-    sheet: "↓ スプライトシート",
-    gif: "↓ 動くGIF",
+    copyJs: "JSコピー",
+    copySvg: "SVGコピー",
+    png: "PNG",
+    sheet: "スプライトシート",
+    gif: "動くGIF",
     gifMaking: "GIF作成中…",
-    html: "↓ HTML",
-    js: "↓ JS",
+    html: "HTML",
+    js: "JS",
     codeSummary: "描画コードを見る (HTML/JS)",
     codeHint: id => `使い方: <script> 内に貼るか、AIに「${id}(frame) を使って描画して」と渡すだけで動きます。`,
     toastCopied: "コピーしました！（CC0・商用利用OK）新作告知や使用作品の掲載連絡は 𝕏 @Goemon_Tokyo へ",
@@ -1059,20 +1065,25 @@ const TEXT = {
     dockDownload: n => `Download (${n})`,
     addToSelect: "+ Select",
     selectedMark: "✓ Selected",
-    qPng: "↓PNG",
-    qCopy: "Copy JS",
+    qPng: "PNG",
+    qJs: "JS",
+    qSvg: "SVG",
+    qPngTip: "Download PNG (2x)",
+    qJsTip: "Copy JS code",
+    qSvgTip: "Copy SVG (1 frame)",
     loading: "Loading sprites…",
     empty: "No matching sprites found.",
     loadErr: "Failed to load sprite catalog.",
     comingSoon: "Soon",
     materialCol: "Subject",
     copyJs: "Copy JS",
-    png: "↓ PNG",
-    sheet: "↓ Sprite Sheet",
-    gif: "↓ Animated GIF",
+    copySvg: "Copy SVG",
+    png: "PNG",
+    sheet: "Sprite Sheet",
+    gif: "Animated GIF",
     gifMaking: "Encoding…",
-    html: "↓ HTML",
-    js: "↓ JS",
+    html: "HTML",
+    js: "JS",
     codeSummary: "View Drawing Code (HTML/JS)",
     codeHint: id => `Paste into a <script> tag or pass ${id}(frame) directly to your AI coding tool.`,
     toastCopied: "Copied! (CC0 · Commercial OK) Follow @Goemon_Tokyo on X for new drops & showcase!",
@@ -1414,14 +1425,56 @@ async function quickDownloadPng(row, styleKey) {
   showToast(t().toastSaved);
 }
 
-async function quickCopyJs(row, styleKey) {
-  const part = await loadSpritePart(row, styleKey);
-  const js = buildJsHeader(row, part);
-  try { await navigator.clipboard.writeText(js); }
+async function copyText(str) {
+  try { await navigator.clipboard.writeText(str); }
   catch {
-    const ta = document.createElement("textarea"); ta.value = js;
+    const ta = document.createElement("textarea"); ta.value = str;
     document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove();
   }
+}
+
+function canvasToSvg(srcCanvas) {
+  const w = srcCanvas.width, h = srcCanvas.height;
+  const ctx = srcCanvas.getContext("2d", { willReadFrequently: true });
+  const data = ctx.getImageData(0, 0, w, h).data;
+  const hex2 = v => v.toString(16).padStart(2, "0");
+  const byColor = new Map();
+  for (let y = 0; y < h; y++) {
+    let x = 0;
+    while (x < w) {
+      const i = (y * w + x) * 4;
+      if (data[i + 3] < 128) { x++; continue; }
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      let end = x + 1;
+      while (end < w) {
+        const j = (y * w + end) * 4;
+        if (data[j + 3] < 128 || data[j] !== r || data[j + 1] !== g || data[j + 2] !== b) break;
+        end++;
+      }
+      const color = "#" + hex2(r) + hex2(g) + hex2(b);
+      let arr = byColor.get(color);
+      if (!arr) { arr = []; byColor.set(color, arr); }
+      arr.push(`M${x} ${y}h${end - x}v1h-${end - x}z`);
+      x = end;
+    }
+  }
+  const paths = [];
+  for (const [color, segs] of byColor) {
+    paths.push(`<path fill="${color}" d="${segs.join("")}"/>`);
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" shape-rendering="crispEdges">${paths.join("")}</svg>`;
+}
+
+async function quickCopyJs(row, styleKey) {
+  const part = await loadSpritePart(row, styleKey);
+  await copyText(buildJsHeader(row, part));
+  showToast(t().toastCopied);
+}
+
+async function quickCopySvg(row, styleKey) {
+  const part = await loadSpritePart(row, styleKey);
+  const cv = part.make()(0);
+  await copyText(canvasToSvg(cv));
   showToast(t().toastCopied);
 }
 
@@ -1531,6 +1584,7 @@ function renderStaticText() {
 
   // Detail modal buttons
   $("#btnCopyJs").innerHTML = svg(ICONS.copy) + `<span>${L.copyJs}</span>`;
+  $("#btnCopySvg").innerHTML = svg(ICONS.copy) + `<span>${L.copySvg}</span>`;
   $("#btnPng").textContent = L.png;
   $("#btnSheet").textContent = L.sheet;
   $("#btnGif").textContent = L.gif;
@@ -1689,12 +1743,15 @@ function renderPage() {
       const quick = document.createElement("div");
       quick.className = "card-quick";
       const qPng = document.createElement("button");
-      qPng.type = "button"; qPng.className = "q-btn"; qPng.textContent = L.qPng;
+      qPng.type = "button"; qPng.className = "q-btn"; qPng.textContent = L.qPng; qPng.title = L.qPngTip;
       qPng.onclick = e => { e.stopPropagation(); quickDownloadPng(row, activeStyle); };
-      const qCopy = document.createElement("button");
-      qCopy.type = "button"; qCopy.className = "q-btn"; qCopy.textContent = L.qCopy;
-      qCopy.onclick = e => { e.stopPropagation(); quickCopyJs(row, activeStyle); };
-      quick.append(qPng, qCopy);
+      const qJs = document.createElement("button");
+      qJs.type = "button"; qJs.className = "q-btn"; qJs.textContent = L.qJs; qJs.title = L.qJsTip;
+      qJs.onclick = e => { e.stopPropagation(); quickCopyJs(row, activeStyle); };
+      const qSvg = document.createElement("button");
+      qSvg.type = "button"; qSvg.className = "q-btn"; qSvg.textContent = L.qSvg; qSvg.title = L.qSvgTip;
+      qSvg.onclick = e => { e.stopPropagation(); quickCopySvg(row, activeStyle); };
+      quick.append(qPng, qJs, qSvg);
       foot.append(label, quick);
 
       card.append(chk, stage, foot);
@@ -2092,12 +2149,13 @@ function exportCodeFile(asHtml) {
 
 async function copyJsCode() {
   if (!activePart || !activeRow) return;
-  const js = buildJsHeader(activeRow, activePart);
-  try { await navigator.clipboard.writeText(js); }
-  catch {
-    const ta = document.createElement("textarea"); ta.value = js;
-    document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove();
-  }
+  await copyText(buildJsHeader(activeRow, activePart));
+  showToast(t().toastCopied);
+}
+
+async function copySvgCode() {
+  if (!activePart) return;
+  await copyText(canvasToSvg(activePart.cv));
   showToast(t().toastCopied);
 }
 
@@ -2529,6 +2587,7 @@ document.querySelectorAll(".bg-dot").forEach(btn => {
   };
 });
 $("#btnCopyJs").onclick = copyJsCode;
+$("#btnCopySvg").onclick = copySvgCode;
 $("#btnPng").onclick = exportPng;
 $("#btnSheet").onclick = exportSpriteSheet;
 $("#btnGif").onclick = exportGif;
