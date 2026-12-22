@@ -1,7 +1,7 @@
 # Pixel Grove
 
-**Zero images. 15,000 animated pixel art sprites in pure JavaScript (CC0).**  
-**画像ファイル0枚。HTML/JSのコードだけで動くドット絵 15,000点（無料・商用利用OK）。**
+**Zero images. 20,000 animated pixel art sprites in pure JavaScript (CC0).**  
+**画像ファイル0枚。HTML/JSのコードだけで動くドット絵 20,000点（無料・商用利用OK）。**
 
 [![Live Catalog](https://img.shields.io/badge/Live%20Catalog-Browse%20Sprites-ffe073?style=for-the-badge&labelColor=25253d)](https://goemon-labs.github.io/pixel-grove/)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0%201.0-127554?style=for-the-badge&labelColor=25253d)](./LICENSE)
@@ -17,7 +17,7 @@
 
 ## Highlights / 特徴
 
-- **3,000 Subjects × 5 Art Styles = 15,000 Sprites (Complete)**  
+- **4,000 Subjects × 5 Art Styles = 20,000 Sprites (Complete)**  
   `8-bit` / `16-bit` / `1-bit (Monochrome)` / `Hi-Bit` / `Isometric` — all drawn consistently per style (not simple resizes or recolors).
 - **100% Pure JS Canvas, 12fps Animated, Zero Dependencies**  
   No external image files, no broken asset paths, no build step required. Just paste and draw.
