@@ -128,6 +128,8 @@ canvas{image-rendering:pixelated;user-select:none;display:block}
 .px-btn.x-btn:hover:not(:disabled){background:#313552;color:#ffffff}
 :root[data-night] .px-btn.x-btn{background:#f2f3ff;color:#10121f;border-color:#f2f3ff;box-shadow:2px 2px 0 #5b669c}
 :root[data-night] .px-btn.x-btn:hover:not(:disabled){background:#d8ddff;color:#10121f}
+.px-btn.line-btn{background:#06c755;color:#ffffff;border-color:var(--edge)}
+.px-btn.line-btn:hover:not(:disabled){background:#05b04b;color:#ffffff}
 .count-dot{
   display:inline-flex;align-items:center;justify-content:center;
   min-width:16px;height:16px;padding:0 4px;
@@ -527,13 +529,30 @@ body:has(dialog[open]){overflow:hidden}
 .pick[aria-pressed=true] span{color:var(--ink)}
 .pick:disabled{opacity:.45;cursor:default;background:var(--soft)}
 
-.m-actions{
-  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
-  padding:10px 14px;border-top:1.5px solid var(--line);
+.m-panel{border-top:1.5px solid var(--line)}
+.m-row{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 14px;border-top:1px dashed var(--line);
 }
+.m-row:first-child{border-top:0}
+.m-row.is-share{background:var(--soft)}
+.m-row-label{
+  width:52px;flex:none;
+  font:400 11.5px/1 var(--font-jp-px);color:var(--dim);
+  white-space:nowrap;
+}
+.m-row-btns{
+  flex:1;min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.m-row-btns .px-btn{height:30px;padding:0 10px;font-size:11.5px}
 .m-scale{
-  height:32px;padding:0 24px 0 8px;border:2px solid var(--edge);background-color:var(--soft);
-  font:700 11.5px/1 var(--font-px);cursor:pointer;
+  height:30px;padding:0 24px 0 8px;border:2px solid var(--edge);background-color:var(--soft);
+  font:400 11.5px/1 var(--font-jp-px);cursor:pointer;box-shadow:2px 2px 0 var(--edge);
+}
+.m-scale:hover{background-color:var(--cursor-bg)}
+@media(max-width:560px){
+  .m-row{flex-direction:column;align-items:stretch;gap:5px}
+  .m-row-label{width:auto}
 }
 .m-code{border-top:1.5px solid var(--line)}
 .m-code summary{padding:9px 14px;cursor:pointer;font:400 12.5px/1 var(--font-jp-px);user-select:none}
@@ -608,7 +627,7 @@ body:has(dialog[open]){overflow:hidden}
 
 /* Toast */
 #toast{
-  position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(18px);
+  position:fixed;inset:auto auto 18px 50%;margin:0;transform:translateX(-50%) translateY(18px);
   z-index:999;opacity:0;pointer-events:none;
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
   max-width:min(94vw,660px);padding:9px 14px;
@@ -616,6 +635,7 @@ body:has(dialog[open]){overflow:hidden}
   font-size:12.5px;font-weight:600;
   transition:opacity .18s,transform .18s;
 }
+#toast[popover]:not(:popover-open){display:none}
 #toast.show{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 body.has-selection #toast.show{bottom:72px}
 .toast-cta{
@@ -812,19 +832,35 @@ footer{
 
   <div class="m-picks" id="mPicks"></div>
 
-  <div class="m-actions">
-    <button class="px-btn primary" id="btnCopyJs"></button>
-    <button class="px-btn" id="btnCopySvg"></button>
-    <select class="m-scale" id="exportScale" aria-label="Export scale">
-      <option value="1">1x</option>
-      <option value="2" selected>2x</option>
-      <option value="4">4x</option>
-    </select>
-    <button class="px-btn" id="btnPng"></button>
-    <button class="px-btn" id="btnSheet"></button>
-    <button class="px-btn" id="btnGif"></button>
-    <button class="px-btn" id="btnHtml"></button>
-    <button class="px-btn" id="btnJs"></button>
+  <div class="m-panel">
+    <div class="m-row">
+      <span class="m-row-label" id="mLabelCode"></span>
+      <div class="m-row-btns">
+        <button class="px-btn primary" id="btnCopyJs"></button>
+        <button class="px-btn" id="btnCopySvg"></button>
+        <button class="px-btn" id="btnHtml"></button>
+        <button class="px-btn" id="btnJs"></button>
+      </div>
+    </div>
+    <div class="m-row">
+      <span class="m-row-label" id="mLabelImage"></span>
+      <div class="m-row-btns">
+        <button class="px-btn" id="btnShareImg"></button>
+        <button class="px-btn" id="btnPng"></button>
+        <button class="px-btn" id="btnGif"></button>
+        <button class="px-btn" id="btnSheet"></button>
+        <select class="m-scale" id="exportScale" aria-label="Export image size"></select>
+      </div>
+    </div>
+    <div class="m-row is-share">
+      <span class="m-row-label" id="mLabelShare"></span>
+      <div class="m-row-btns">
+        <button class="px-btn" id="btnShareLink"></button>
+        <a class="px-btn x-btn" id="btnShareX" target="_blank" rel="noopener noreferrer"></a>
+        <a class="px-btn line-btn" id="btnShareLine" target="_blank" rel="noopener noreferrer"></a>
+        <button class="px-btn" id="btnShareNative" hidden></button>
+      </div>
+    </div>
   </div>
 
   <details class="m-code" id="mCodeWrap">
@@ -881,7 +917,7 @@ footer{
 </dialog>
 
 <!-- Toast -->
-<div id="toast" role="status" aria-live="polite">
+<div id="toast" popover="manual" role="status" aria-live="polite">
   <span id="toastMsg"></span>
   <a class="toast-cta" href="https://x.com/Goemon_Tokyo" target="_blank" rel="noopener noreferrer" id="toastCta"></a>
 </div>
@@ -901,6 +937,7 @@ const STYLES = [
 ];
 const CMP_STYLES = ["8bit", "16bit", "mono", "hi", "iso"];
 const STYLE_MAP = Object.fromEntries(STYLES.map(s => [s.key, s]));
+const SHARE_ORIGIN = "https://goemon-labs.github.io/pixel-grove";
 const PNG_BULK_LIMIT = 300;
 const GIF_BULK_LIMIT = 30;
 const DIRECT_DL_LIMIT = 10;
@@ -968,14 +1005,33 @@ const TEXT = {
     loadErr: "素材を読み込めませんでした。",
     comingSoon: "準備中",
     materialCol: "素材",
+    rowCode: "コード",
+    rowImage: "画像",
+    rowShare: "シェア",
     copyJs: "JSコピー",
     copySvg: "SVGコピー",
     png: "PNG",
     sheet: "スプライトシート",
     gif: "動くGIF",
     gifMaking: "GIF作成中…",
-    html: "HTML",
-    js: "JS",
+    html: "HTML保存",
+    js: "JS保存",
+    scaleOpts: [
+      ["1", "サイズ 1x (原寸)"],
+      ["2", "サイズ 2x (標準)"],
+      ["4", "サイズ 4x (大)"]
+    ],
+    scaleTip: "PNG・動くGIF・スプライトシートを保存するときの拡大サイズ",
+    shareLink: "URLコピー",
+    shareImg: "画像コピー",
+    shareX: "でシェア",
+    shareLine: "LINE",
+    shareNative: "共有",
+    shareTweetText: (name, styleLabel) => `「${name}」の動くドット絵（${styleLabel}）✨\n無料・商用利用OK（CC0）／全5画風 — Pixel Grove\n#PixelGrove #ドット絵`,
+    shareLineText: (name, styleLabel) => `「${name}」の動くドット絵（${styleLabel}・無料CC0）`,
+    toastLinkCopied: "共有URLをコピーしました！SNSやチャットに貼るとドット絵カードが表示されます",
+    toastImgCopied: "画像をコピーしました！Xやチャットにそのまま貼り付けできます",
+    toastImgFallback: "この環境では画像の直接コピーに未対応のため、PNGファイルとして保存しました",
     codeSummary: "描画コードを見る (HTML/JS)",
     codeHint: id => `使い方: <script> 内に貼るか、AIに「${id}(frame) を使って描画して」と渡すだけで動きます。`,
     toastCopied: "コピーしました！（CC0・商用利用OK）新作告知や使用作品の掲載連絡は 𝕏 @Goemon_Tokyo へ",
@@ -1076,14 +1132,33 @@ const TEXT = {
     loadErr: "Failed to load sprite catalog.",
     comingSoon: "Soon",
     materialCol: "Subject",
+    rowCode: "Code",
+    rowImage: "Image",
+    rowShare: "Share",
     copyJs: "Copy JS",
     copySvg: "Copy SVG",
     png: "PNG",
     sheet: "Sprite Sheet",
     gif: "Animated GIF",
     gifMaking: "Encoding…",
-    html: "HTML",
-    js: "JS",
+    html: "HTML File",
+    js: "JS File",
+    scaleOpts: [
+      ["1", "Size 1x (Orig)"],
+      ["2", "Size 2x (Std)"],
+      ["4", "Size 4x (Lg)"]
+    ],
+    scaleTip: "Export image scale for PNG, Animated GIF, and Sprite Sheet",
+    shareLink: "Copy URL",
+    shareImg: "Copy Image",
+    shareX: "Post",
+    shareLine: "LINE",
+    shareNative: "Share",
+    shareTweetText: (name, styleLabel) => `"${name}" animated pixel art (${styleLabel}) ✨\nFree & CC0 in 5 styles — Pixel Grove\n#PixelGrove #pixelart`,
+    shareLineText: (name, styleLabel) => `"${name}" animated pixel art (${styleLabel}, Free CC0)`,
+    toastLinkCopied: "Share URL copied! Paste it on X, Discord, or chat to show this sprite card.",
+    toastImgCopied: "Image copied! Paste it directly into X, Discord, or Slack.",
+    toastImgFallback: "Direct image copy isn't available here — downloaded as PNG instead.",
     codeSummary: "View Drawing Code (HTML/JS)",
     codeHint: id => `Paste into a <script> tag or pass ${id}(frame) directly to your AI coding tool.`,
     toastCopied: "Copied! (CC0 · Commercial OK) Follow @Goemon_Tokyo on X for new drops & showcase!",
@@ -1161,8 +1236,12 @@ const ICONS = {
   cross:"M2 4L4 2L10 8L16 2L18 4L12 10L18 16L16 18L10 12L4 18L2 16L8 10Z",
   left: "M12 2L15 5L10 10L15 15L12 18L4 10Z",
   copy: "M6 2H17V14H15V4H6ZM3 6H14V18H3ZM5 8V16H12V8Z",
-  dl:   "M9 1H11V10H14V8H16V11H14V13H12V15H8V13H6V11H4V8H6V10H9ZM2 14H4V17H16V14H18V19H2Z"
+  dl:   "M9 1H11V10H14V8H16V11H14V13H12V15H8V13H6V11H4V8H6V10H9ZM2 14H4V17H16V14H18V19H2Z",
+  link: "M8 4H14V6H16V11H14V13H11V11H14V6H8V8H6V6H8ZM6 7H9V9H6V14H12V12H14V14H12V16H6V14H4V9H6ZM7 9H13V11H7Z",
+  img:  "M2 3H18V17H2ZM4 5V15H16V5ZM6 7H9V10H6ZM5 14V12H7V11H9V12H11V10H13V9H15V14Z",
+  share:"M13 2H17V6H13V5H9V8H7V12H9V15H13V14H17V18H13V17H8V14H7V12H3V8H7V6H8V3H13Z"
 };
+const X_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`;
 const svg = p => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${p}"/></svg>`;
 const num = id => String(id).padStart(4, "0");
 const norm = s => s.normalize("NFKC").toLowerCase().replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 96));
@@ -1216,6 +1295,7 @@ let painted = [];
 let showcaseItems = [];
 let selectedItems = new Map(); // key "n:style" -> { n, style }
 let rowByNum = new Map();
+let rowByKey = new Map();
 let activeRow = null;
 let activeVariant = "16bit";
 let activePart = null;
@@ -1582,7 +1662,10 @@ function renderStaticText() {
   $("#mStep").innerHTML = svg(ICONS.step) + "<span>1F</span>";
   $("#mStep").title = L.stepLabel;
 
-  // Detail modal buttons
+  // Detail modal buttons (Code / Image / Share rows)
+  $("#mLabelCode").textContent = L.rowCode;
+  $("#mLabelImage").textContent = L.rowImage;
+  $("#mLabelShare").textContent = L.rowShare;
   $("#btnCopyJs").innerHTML = svg(ICONS.copy) + `<span>${L.copyJs}</span>`;
   $("#btnCopySvg").innerHTML = svg(ICONS.copy) + `<span>${L.copySvg}</span>`;
   $("#btnPng").textContent = L.png;
@@ -1590,6 +1673,19 @@ function renderStaticText() {
   $("#btnGif").textContent = L.gif;
   $("#btnHtml").textContent = L.html;
   $("#btnJs").textContent = L.js;
+  const scSel = $("#exportScale");
+  const prevScale = scSel.value || "2";
+  scSel.innerHTML = "";
+  for (const [val, label] of L.scaleOpts) scSel.add(new Option(label, val));
+  scSel.value = prevScale;
+  scSel.title = L.scaleTip;
+  $("#btnShareLink").innerHTML = svg(ICONS.link) + `<span>${L.shareLink}</span>`;
+  $("#btnShareImg").innerHTML = svg(ICONS.img) + `<span>${L.shareImg}</span>`;
+  $("#btnShareX").innerHTML = X_SVG + `<span>${L.shareX}</span>`;
+  $("#btnShareLine").textContent = L.shareLine;
+  $("#btnShareLine").hidden = lang !== "ja";
+  $("#btnShareNative").innerHTML = svg(ICONS.share) + `<span>${L.shareNative}</span>`;
+  $("#btnShareNative").hidden = !navigator.share;
   $("#mCodeSummary").textContent = L.codeSummary;
 
   // Bulk DL dialog labels
@@ -1873,6 +1969,45 @@ function copyCanvas(dest, src) {
   c.drawImage(src, 0, 0);
 }
 
+function buildShareUrl(row, styleKey) {
+  const base = `${SHARE_ORIGIN}/s/${row.key}/`;
+  return styleKey && styleKey !== "16bit" ? `${base}?style=${encodeURIComponent(styleKey)}` : base;
+}
+
+function syncItemUrl(row, styleKey) {
+  if (row && styleKey) {
+    document.title = `${displayName(row)} (${STYLE_MAP[styleKey][lang]}) — Pixel Grove`;
+  } else {
+    document.title = t().title;
+  }
+  try {
+    const u = new URL(location.href);
+    if (row) {
+      u.searchParams.set("item", row.key);
+      if (styleKey && styleKey !== "16bit") u.searchParams.set("style", styleKey);
+      else u.searchParams.delete("style");
+    } else {
+      u.searchParams.delete("item");
+      u.searchParams.delete("style");
+    }
+    history.replaceState(null, "", u.pathname + u.search + u.hash);
+  } catch {}
+}
+
+function updateShareControls() {
+  if (!activeRow) return;
+  const L = t();
+  const shareUrl = buildShareUrl(activeRow, activeVariant);
+  const name = displayName(activeRow);
+  const styleLabel = STYLE_MAP[activeVariant][lang];
+  const tweetText = L.shareTweetText(name, styleLabel);
+  const lineText = L.shareLineText(name, styleLabel);
+
+  $("#btnShareLink").title = shareUrl;
+  $("#btnShareX").href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent(shareUrl)}`;
+  $("#btnShareLine").href = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(lineText)}`;
+}
+
 function updateModalHeader() {
   if (!activeRow || !activePart) return;
   const L = t();
@@ -1886,6 +2021,8 @@ function updateModalHeader() {
   $("#mStage").classList.toggle("is-mono", activeVariant === "mono");
   $("#mCodeHint").textContent = L.codeHint(activePart.id);
   $("#mCodePre").textContent = activePart.code;
+  updateShareControls();
+  syncItemUrl(activeRow, activeVariant);
   syncSelectionUI();
 }
 
@@ -1926,6 +2063,8 @@ async function openModal(row, styleKey) {
   }
 
   if (!dialog.open) { dialog.showModal(); dialog.focus({ preventScroll: true }); }
+  updateShareControls();
+  syncItemUrl(row, styleKey);
   syncSelectionUI();
 
   const loadOne = async sk => {
@@ -2157,6 +2296,81 @@ async function copySvgCode() {
   if (!activePart) return;
   await copyText(canvasToSvg(activePart.cv));
   showToast(t().toastCopied);
+}
+
+async function copyShareLink() {
+  if (!activeRow) return;
+  await copyText(buildShareUrl(activeRow, activeVariant));
+  showToast(t().toastLinkCopied);
+}
+
+function buildShareImageBlob() {
+  const src = activePart.cv;
+  const scale = Math.max(2, Math.ceil(256 / Math.max(src.width, src.height)));
+  const out = document.createElement("canvas");
+  out.width = src.width * scale;
+  out.height = src.height * scale;
+  const ctx = out.getContext("2d");
+  const bg = $("#mStage").dataset.bg;
+  if (bg === "light" || (bg === "checker" && activeVariant === "mono")) {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, out.width, out.height);
+  } else if (bg === "dark") {
+    ctx.fillStyle = "#121526";
+    ctx.fillRect(0, 0, out.width, out.height);
+  }
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(src, 0, 0, out.width, out.height);
+  return new Promise(resolve => out.toBlob(resolve, "image/png"));
+}
+
+async function copySpriteImage() {
+  if (!activePart) return;
+  const blob = await buildShareImageBlob();
+  if (!blob) return;
+  try {
+    if (!navigator.clipboard || typeof ClipboardItem === "undefined") throw new Error("unsupported");
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+    showToast(t().toastImgCopied);
+  } catch {
+    triggerDownload(`${activePart.id}_share.png`, blob);
+    showToast(t().toastImgFallback);
+  }
+}
+
+async function runNativeShare() {
+  if (!activeRow || !navigator.share) return;
+  const L = t();
+  const shareUrl = buildShareUrl(activeRow, activeVariant);
+  const name = displayName(activeRow);
+  const styleLabel = STYLE_MAP[activeVariant][lang];
+  try {
+    await navigator.share({
+      title: `${name} (${styleLabel}) — Pixel Grove`,
+      text: L.shareLineText(name, styleLabel),
+      url: shareUrl
+    });
+  } catch {}
+}
+
+function openFromUrl() {
+  if (location.hash === "#showcase") return;
+  const params = new URLSearchParams(location.search);
+  const raw = (params.get("item") || params.get("sprite") || params.get("id") || "").trim();
+  if (!raw) return;
+  const row = rowByKey.get(raw.toLowerCase()) || (/^\d+$/.test(raw) ? rowByNum.get(Number(raw)) : null);
+  if (!row) return;
+  const reqStyle = (params.get("style") || "").trim().toLowerCase();
+  const targetStyle = (STYLE_MAP[reqStyle] && row.group.ready[reqStyle])
+    ? reqStyle
+    : (row.group.ready["16bit"] ? "16bit" : CMP_STYLES.find(sk => row.group.ready[sk]));
+  if (!targetStyle) return;
+  if (!compareMode && activeStyle !== targetStyle) {
+    activeStyle = targetStyle;
+    renderStaticText();
+    applyFilter();
+  }
+  openModal(row, targetStyle);
 }
 
 /* ZIP Builder supporting both UTF-8 strings and Uint8Array binary (PNG) */
@@ -2459,16 +2673,29 @@ async function runBulkDownload() {
    Toast & Showcase
    ========================================================= */
 let toastTimer = null;
+function hideToast() {
+  const el = $("#toast");
+  el.classList.remove("show");
+  setTimeout(() => {
+    if (!el.classList.contains("show") && typeof el.hidePopover === "function") {
+      try { el.hidePopover(); } catch {}
+    }
+  }, 200);
+}
 function showToast(msg) {
   const el = $("#toast");
   $("#toastMsg").textContent = msg;
+  if (typeof el.showPopover === "function") {
+    try { el.hidePopover(); } catch {}
+    try { el.showPopover(); } catch {}
+  }
   el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 5500);
+  toastTimer = setTimeout(hideToast, 5500);
 }
 $("#toast").addEventListener("mouseenter", () => clearTimeout(toastTimer));
 $("#toast").addEventListener("mouseleave", () => {
-  toastTimer = setTimeout(() => $("#toast").classList.remove("show"), 2500);
+  toastTimer = setTimeout(hideToast, 2500);
 });
 
 function escapeHtml(s) {
@@ -2513,6 +2740,7 @@ function renderShowcaseList() {
 
 function syncRoute() {
   const isShowcase = location.hash === "#showcase";
+  if (isShowcase && dialog.open) dialog.close();
   $("#catalogView").hidden = isShowcase;
   $("#showcaseView").hidden = !isShowcase;
   $("#showcaseBtn").classList.toggle("active", isShowcase);
@@ -2572,7 +2800,7 @@ for (const bar of [$("#pagerTop"), $("#pagerBottom")]) {
 // Detail modal bindings
 $("#mClose").onclick = () => dialog.close();
 dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
-dialog.onclose = () => { activeRow = null; activePart = null; $("#mCodeWrap").open = false; };
+dialog.onclose = () => { activeRow = null; activePart = null; $("#mCodeWrap").open = false; syncItemUrl(null); };
 $("#mPrev").onclick = () => moveModal(-1);
 $("#mNext").onclick = () => moveModal(1);
 $("#mStep").onclick = () => { if (!paused) togglePlay(); tick++; drawModalFrame(); };
@@ -2593,6 +2821,9 @@ $("#btnSheet").onclick = exportSpriteSheet;
 $("#btnGif").onclick = exportGif;
 $("#btnHtml").onclick = () => exportCodeFile(true);
 $("#btnJs").onclick = () => exportCodeFile(false);
+$("#btnShareLink").onclick = copyShareLink;
+$("#btnShareImg").onclick = copySpriteImage;
+$("#btnShareNative").onclick = runNativeShare;
 
 // Bulk DL modal bindings
 $("#dlClose").onclick = () => dlDialog.close();
@@ -2663,9 +2894,11 @@ window.pixelCatalog = data => {
     });
   });
   rowByNum = new Map(allItems.map(r => [r.n, r]));
+  rowByKey = new Map(allItems.map(r => [r.key.toLowerCase(), r]));
   totalSprites = allItems.reduce((sum, r) => sum + Object.keys(r.group.ready).length, 0);
   renderStaticText();
   applyFilter();
+  openFromUrl();
 };
 
 window.pixelShowcase = items => {
