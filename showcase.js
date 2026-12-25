@@ -16,6 +16,18 @@
 // }
 window.pixelShowcase([
   {
+    title: "Pixel Grove ガチャ",
+    titleEn: "Pixel Grove Gacha",
+    url: "https://wakame.dev/pixel-grove-gacha/",
+    type: "game",
+    description: "Pixel Groveの動くドット絵（全80種・5段階レアリティ）が当たるガチャゲーム。毎日1回10連、結果をシェアするともう1回10連引けて、図鑑コンプリートを目指せます。",
+    descriptionEn: "A daily gacha game featuring 80 animated pixel sprites from Pixel Grove across 5 rarity tiers (N to UR). Pull 10 a day plus a bonus 10-pull on share to complete the collection.",
+    author: "@wakame29713",
+    authorUrl: "https://x.com/wakame29713",
+    styles: ["16bit"],
+    date: "2026-12-26"
+  },
+  {
     title: "くじランブル",
     titleEn: "Kuji Rumble",
     url: "https://kuji.hicage.com/",
